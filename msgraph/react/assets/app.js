@@ -102,6 +102,23 @@ function VirtList({
   }, renderRow(it))))));
 }
 
+// F6: suggestions use the same virtualized list as the reference tab. Small
+// lists still work; large catalogs (free models) no longer render all rows.
+function SuggestList({
+  items,
+  renderRow
+}) {
+  if (!items || !items.length) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "suggest"
+  }, /*#__PURE__*/React.createElement(VirtList, {
+    items: items,
+    rowHeight: 34,
+    height: 170,
+    renderRow: renderRow
+  }));
+}
+
 // ---------- i18n ----------
 const I18N = {
   de: {
@@ -1045,15 +1062,15 @@ function ConsolePanel({
     value: llmModel,
     placeholder: t.llm_model_ph,
     onChange: e => setModel(e.target.value)
-  }), cat && /*#__PURE__*/React.createElement("div", {
-    className: "suggest"
-  }, cat.free.map(m => /*#__PURE__*/React.createElement("div", {
-    className: "s",
-    key: m,
-    onClick: () => setModel(m)
-  }, m, " ", /*#__PURE__*/React.createElement("span", {
-    className: "badge"
-  }, t.llm_free)))), llmProv === 'nous' && /*#__PURE__*/React.createElement("p", {
+  }), cat && /*#__PURE__*/React.createElement(SuggestList, {
+    items: cat.free,
+    renderRow: m => /*#__PURE__*/React.createElement("div", {
+      className: "s",
+      onClick: () => setModel(m)
+    }, m, " ", /*#__PURE__*/React.createElement("span", {
+      className: "badge"
+    }, t.llm_free))
+  }), llmProv === 'nous' && /*#__PURE__*/React.createElement("p", {
     className: "hint"
   }, t.llm_free_hint), /*#__PURE__*/React.createElement("label", {
     className: "lbl"
@@ -1116,13 +1133,13 @@ function ConsolePanel({
     placeholder: "/me",
     value: epq,
     onChange: e => onEpInput(e.target.value)
+  }), /*#__PURE__*/React.createElement(SuggestList, {
+    items: sug,
+    renderRow: s => /*#__PURE__*/React.createElement("div", {
+      className: "s",
+      onClick: () => selectEndpoint(s)
+    }, s.method, " ", s.path)
   }), /*#__PURE__*/React.createElement("div", {
-    className: "suggest"
-  }, sug.map((s, i) => /*#__PURE__*/React.createElement("div", {
-    className: "s",
-    key: i,
-    onClick: () => selectEndpoint(s)
-  }, s.method, " ", s.path))), /*#__PURE__*/React.createElement("div", {
     className: "llm-row"
   }, /*#__PURE__*/React.createElement("label", {
     className: "lbl"

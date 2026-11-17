@@ -77,6 +77,17 @@ function VirtList({ items, rowHeight = 58, height = 480, renderRow }) {
   );
 }
 
+// F6: suggestions use the same virtualized list as the reference tab. Small
+// lists still work; large catalogs (free models) no longer render all rows.
+function SuggestList({ items, renderRow }) {
+  if (!items || !items.length) return null;
+  return (
+    <div className="suggest">
+      <VirtList items={items} rowHeight={34} height={170} renderRow={renderRow} />
+    </div>
+  );
+}
+
 // ---------- i18n ----------
 const I18N = {
   de: {
@@ -674,13 +685,11 @@ async function graphCall(path, token) {
             <input className="epinput" value={llmModel} placeholder={t.llm_model_ph}
               onChange={e => setModel(e.target.value)} />
             {cat && (
-              <div className="suggest">
-                {cat.free.map((m) => (
-                  <div className="s" key={m} onClick={() => setModel(m)}>
-                    {m} <span className="badge">{t.llm_free}</span>
-                  </div>
-                ))}
-              </div>
+              <SuggestList items={cat.free} renderRow={m => (
+                <div className="s" onClick={() => setModel(m)}>
+                  {m} <span className="badge">{t.llm_free}</span>
+                </div>
+              )} />
             )}
             {llmProv === 'nous' && <p className="hint">{t.llm_free_hint}</p>}
             <label className="lbl">{prov.label} {t.llm_key}</label>
@@ -725,9 +734,9 @@ async function graphCall(path, token) {
           <p className="hint">{t.llm_hint}</p>
           <label className="lbl">{t.endpoint}</label>
           <input className="epinput" placeholder="/me" value={epq} onChange={e => onEpInput(e.target.value)} />
-          <div className="suggest">
-            {sug.map((s, i) => <div className="s" key={i} onClick={() => selectEndpoint(s)}>{s.method} {s.path}</div>)}
-          </div>
+          <SuggestList items={sug} renderRow={s => (
+            <div className="s" onClick={() => selectEndpoint(s)}>{s.method} {s.path}</div>
+          )} />
 
           {/* Live-Test. Token bleibt im Browser; ohne Token ist der Pfad
               tot und sagt das auch. Der Aufruf nutzt den oben gewählten
