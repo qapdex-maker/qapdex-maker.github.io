@@ -10,8 +10,11 @@ name: Site CI
 #   2. Er trigguerte nur auf macrohard/**. Alle msgraph-Commits sind ohne CI
 #      durchgegangen, darunter 11 an einem Tag.
 #
-# Der Deploy-Job bleibt unveraendert: `path: '.'` laedt das ganze Repo hoch,
-# und das ist fuer ein Pages-Repo mit mehreren Seiten richtig.
+# Deployment macht seit 2026-11-22 der eingebaute "pages build and
+# deployment"-Workflow (Pages source: Branch main, Pfad /). Der fruehere
+# deploy-Job in dieser Datei lief zusaetzlich und scheiterte wiederholt mit
+# "No artifacts named github-pages were found" — die Actions-API lieferte
+# das gerade hochgeladene Artefakt nicht zurueck. Ein Deploy-Pfad genuegt.
 
 on:
   push:
@@ -111,35 +114,5 @@ jobs:
 
       - name: Doku gegen Repository pruefen
         # Jede Zahl in der README ist eine Behauptung. Diese vergleicht sie mit
-        # den echten Dateien — inklusive der Zusicherung, dass dieser Workflow
-        # das tut, was die README ueber ihn behauptet.
+        # den echten Dateien.
         run: bash scripts/check-docs.sh
-
-  deploy:
-    needs: lint-and-test
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

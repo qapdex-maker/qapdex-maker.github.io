@@ -56,7 +56,10 @@ hasnt "CI hat keinen paths:-Filter"                   "$(code | grep -cE '^\s*pa
 has  "Gate laeuft in der CI"                          "$(code | grep -c 'deploy-hygiene')"
 has  "Kompilat wird in der CI geprueft"               "$(code | grep -c 'build_appjs.sh')"
 has  "msgraph-Tests laufen in der CI"                 "$(code | grep -c 'tests/\*.test.mjs')"
-has  "Deploy haengt weiter an den Tests"              "$(code | grep -cE '^\s*needs: lint-and-test')"
+# Seit 2026-11-22 deployt nur der eingebaute "pages build and deployment"-
+# Workflow. Zwei parallele Deploy-Pfaede hatten wiederholt den Fehler
+# "No artifacts named github-pages were found" geliefert.
+hasnt "CI deployet nicht selbst"                      "$(code | grep -c 'actions/deploy-pages')"
 
 echo
 echo "=== Gate laeuft mit Exit 0? ==="
