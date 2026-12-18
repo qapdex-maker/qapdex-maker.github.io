@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>qapdex Portal v2 — Preview Notizen</title>
+<meta name="description" content="Notizen und Status zur v2-Preview-Fassung des qapdex-Portals."/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0b; --paper:#f4f2ec; --surface:#fff; --muted:#5b5b60;
+    --accent:#ff3d5a; --accent-2:#2b6cff; --line:#0a0a0b; --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    line-height:1.55;padding:22px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .topbar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    border:3px solid var(--line);background:var(--surface);padding:14px 18px;
+    box-shadow:5px 5px 0 var(--ink);border-radius:14px;margin-bottom:28px;
+  }
+  .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);border:2px solid var(--line);box-shadow:2px 2px 0 var(--ink);flex:0 0 auto}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.04em;text-transform:uppercase}
+  .spacer{margin-left:auto}
+  a.btn, .btn{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    text-transform:uppercase;border:2px solid var(--line);background:var(--surface);
+    padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);
+    transition:transform .12s,box-shadow .12s,background .15s;
+  }
+  a.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  a.btn.accent{background:var(--accent);color:#fff}
+  a.btn.dark{background:var(--ink);color:var(--paper)}
+  header.hero{border:3px solid var(--line);background:var(--surface);padding:30px 28px;border-radius:18px;box-shadow:7px 7px 0 var(--ink);margin-bottom:24px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.0;letter-spacing:-.045em;text-transform:uppercase;margin-bottom:14px}
+  h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .lede{max-width:800px;font-size:17px;color:#2b2b2f}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;text-transform:uppercase;border:2px solid var(--line);background:var(--paper);padding:6px 10px;border-radius:999px}
+  .pill.live{background:#d9f7d9}
+  .pill.warn{background:#ffe3e6}
+  .pill.blue{background:#dce6ff}
+  section{margin-top:26px;border:3px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;box-shadow:5px 5px 0 var(--ink)}
+  h2{font-family:"Space Grotesk",sans-serif;font-size:24px;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
+  h3{font-family:"Space Grotesk",sans-serif;font-size:17px;margin:18px 0 8px}
+  p,li{font-size:15px}
+  ul{padding-left:22px}
+  li{margin:6px 0}
+  code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--paper);border:1.5px solid var(--line);padding:1px 5px;border-radius:5px}
+  pre{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--ink);color:#f4f2ec;padding:16px 18px;border-radius:12px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:0;color:inherit;padding:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .card{border:2px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+  .card .t{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:-.02em}
+  .card .d{font-size:13px;color:#44444a;margin-top:4px}
+  .card .s{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;text-transform:uppercase;margin-top:10px}
+  .s.live{color:#146b2a}
+  .s.soon{color:#8a4b00}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{text-align:left;border:2px solid var(--line);padding:9px 11px;vertical-align:top}
+  th{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase}
+  tr:nth-child(even) td{background:#faf8f2}
+  .note{font-family:"IBM Plex Mono",monospace;font-size:12px;background:#fff3b0;border:2px dashed var(--line);padding:12px 14px;border-radius:10px;margin-top:14px}
+  footer{margin:26px 0 8px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+  @media (max-width:600px){body{padding:12px}section{padding:18px}header.hero{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand">qapdex · Preview Notizen</span>
+    <span class="spacer"></span>
+    <a class="btn" href="index.html">Zum Preview</a>
+    <a class="btn dark" href="/">Original</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Status · 18.12.2026</div>
+    <h1>V2-Preview <span>dokumentiert</span></h1>
+    <p class="lede">Dies ist der Preview-Bereich für die neue Portal-Fassung. Das Original läuft unverändert unter <a href="/"><strong>qapdex-maker.github.io</strong></a>. Hier findest du den Stand, was gebaut wurde, was noch offen ist und wie du den Preview aktualisierst.</p>
+    <div class="meta">
+      <span class="pill live">Preview aktiv</span>
+      <span class="pill blue">13 Projekte</span>
+      <span class="pill blue">5 Kategorien</span>
+      <span class="pill warn">1 Projekt geplant</span>
+      <span class="pill">DE/EN</span>
+      <span class="pill">Filter</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Kurzstatus</h2>
+    <p>Die v2 ist eine eigenständige Preview unter <a href="index.html"><strong>/v2/</strong></a>. Die Original-Fassung (v1) bleibt auf dem Root-URL unangetastet. Der Preview enthält eine neu aufgebaute Kartenauflistung, Kategorie-Filter, eine vollständige DE/EN-Umschaltung und ein responsives Layout.</p>
+    <div class="grid">
+      <div class="card"><div class="t">Live</div><div class="d">12 Projekte sind als live markiert; die wichtigen Projekt- und Unterseiten wurden auf HTTP 200 geprüft.</div><div class="s live">Funktioniert</div></div>
+      <div class="card"><div class="t">Geplant</div><div class="d">EXiL 126 ist als „geplant“ markiert; die Seite <a href="exil/">exil/</a> existiert, der Inhalt ist noch nicht final.</div><div class="s soon">Offen</div></div>
+      <div class="card"><div class="t">Preview</div><div class="d">Die Fassung ist als Entwurf markiert und sollte nicht als produktives Finale gelten.</div><div class="s soon">Entwurf</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was gebaut ist</h2>
+    <ul>
+      <li><strong>Projektliste:</strong> 13 Karten in fünf Kategorien, inklusive CatPop und PEPEMEME mit eigenen Beschreibungen.</li>
+      <li><strong>Filter:</strong> Alle, Self-hosted App, Dev Tools, Microsoft, Meme / Token und Event. Die Filter aktualisieren die Karten ohne Seitenreload.</li>
+      <li><strong>Sprache:</strong> DE/EN-Umschaltung für Karten und statischen Textelemente; der Button zeigt den nächsten Sprachwechsel.</li>
+      <li><strong>Responsiv:</strong> ein Spaltenlayout unter 600 px, zwei Spalten von 601–900 px, drei Spalten ab 901 px. Der Header ist unter 600 px nicht mehr sticky und bricht sauber um.</li>
+      <li><strong>Technik:</strong> sauberes HTML mit geöffneten und geschlossenen Tags, ein CSS-Block, ein Script-Block, keine doppelten IDs, keine verwaisten Platzhalter.</li>
+      <li><strong>Links:</strong> interne und externe Projektlinks wurden geprüft; alle wichtigen Unterseiten antworten mit 200.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Getestet am 18.12.2026</h2>
+    <ul>
+      <li>Desktop 1440 px: 13 Karten, 6 Filter, Filter „Dev Tools“ zeigt 6 Karten, Sprachwechsel DE/EN funktioniert.</li>
+      <li>Mobile 390 px: 13 Karten einspaltig, keine horizontale Überlappung, Header umbricht sauber.</li>
+      <li>Breitesten getesteten Breiten: 320, 360, 390, 600, 768, 900 und 1440 px — ohne horizontales Überlaufen.</li>
+      <li>Keine JavaScript-Console-Fehler und keine Page-Errors beim Laden.</li>
+      <li>Geprüfte Links: <code>expo/</code>, <code>idun/</code>, <code>msgraph/react/</code>, <code>jsmol/</code>, <code>jsmol/reaction.html</code>, <code>macrohard/</code>, <code>catpop/</code>, <code>exil/</code>, <code>awesome-selfhosted/</code> — alle HTTP 200.</li>
+    </ul>
+    <div class="note">Hinweis: Die Prüfung erfolgte gegen die statische Datei und die Live-URL. GitHub Pages kann nach einem Push kurzzeitig auf einen alten Stand zeigen; warte dann ca. 30–60 Sekunden und gebe die Seite neu laden.</div>
+  </section>
+
+  <section>
+    <h2>Bekannte Punkte / nächste Schritte</h2>
+    <ul>
+      <li><strong>Asymmetrische letzte Zeile:</strong> 13 Karten in drei Spalten lassen auf Desktop eine letzte Zeile mit einem Eintrag. Das ist kosmetisch; alternativ count-basiertes Layout oder eine feste Card-Anzahl.</li>
+      <li><strong>Inhalte sind hart im JS:</strong> neue Projekte werden als Objekt im <code>pages</code>-Array in <code>index.html</code> ergänzt. Name, Kategorie, Status (<code>live</code>/<code>soon</code>), DE/EN-Beschreibung und Link sind Pflicht.</li>
+      <li><strong>Marquee:</strong> die Kategorie-Leiste ist dekorativ und schneidet auf Mobilgeräten bewusst ab.</li>
+      <li><strong>Keine Analytics/Cookies:</strong> der Preview trackt nichts und verlangt keine Login-Daten.</li>
+      <li><strong>Offene Inhalte:</strong> EXiL 126 hat noch keine endgültigen Termin-/Ortsdaten; CatPop/PEPEMEME sind als Linktree-/Meme-Seiten verlinkt, ohne eigene Inhalte dupliziert.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>So aktualisierst du den Preview</h2>
+    <ol>
+      <li><code>v2/index.html</code> im Editor öffnen und im <code>pages</code>-Array das neue Projekt ergänzen.</li>
+      <li>Kartenanzahl und Kategorien im Hero ggf. anpassen (statische Zahlen, nicht automatisch).</li>
+      <li>Lokal prüfen: Datei im Browser öffnen, Filter und DE/EN testen; für ein automatisches Testen kann Playwright verwendet werden.</li>
+      <li>Änderung committen und nach <code>main</code> pushen. GitHub Pages baut den Preview automatisch neu.</li>
+      <li>Nach dem Build prüfen: <a href="index.html">/v2/</a> öffnen, Kennzeichnung „Entwurf“ prüfen und das Original auf <a href="/">/</a> vergleichen.</li>
+    </ol>
+    <pre><code>cd &lt;repo&gt;
+# v2/index.html bearbeiten
+git status
+git add v2/index.html v2/notes.html v2/NOTES.md v2/README.md
+git commit -m "feat(portal): update v2 preview"
+git push origin main</code></pre>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <table>
+      <tr><th>Was</th><th>Link</th><th>Status</th></tr>
+      <tr><td>Preview v2</td><td><a href="index.html">https://qapdex-maker.github.io/v2/</a></td><td><span class="s live">aktiv</span></td></tr>
+      <tr><td>Original v1</td><td><a href="/">https://qapdex-maker.github.io/</a></td><td><span class="s live">unverändert</span></td></tr>
+      <tr><td>Diese Notizen</td><td><a href="notes.html">https://qapdex-maker.github.io/v2/notes.html</a></td><td><span class="s live">diese Seite</span></td></tr>
+      <tr><td>Technische Notizen</td><td><a href="NOTES.md">/v2/NOTES.md</a></td><td><span class="s live">Markdown</span></td></tr>
+      <tr><td>Kurz-Readme</td><td><a href="README.md">/v2/README.md</a></td><td><span class="s live">Markdown</span></td></tr>
+      <tr><td>GitHub-Repo</td><td><a href="https://github.com/qapdex-maker/qapdex-maker.github.io" target="_blank" rel="noopener">qapdex-maker/qapdex-maker.github.io</a></td><td><span class="s live">öffentlich</span></td></tr>
+    </table>
+  </section>
+
+  <footer>
+    qapdex-maker · v2-Preview-Notizen · 18.12.2026 · Diese Seite ist Teil der Preview und nicht die Original-Fassung.
+  </footer>
+</div>
+</body>
+</html>
