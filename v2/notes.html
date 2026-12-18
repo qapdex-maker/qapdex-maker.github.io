@@ -54,7 +54,10 @@
   ul{padding-left:22px}
   li{margin:6px 0}
   code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--paper);border:1.5px solid var(--line);padding:1px 5px;border-radius:5px}
-  pre{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--ink);color:#f4f2ec;padding:16px 18px;border-radius:12px;overflow:auto;margin:12px 0}
+  pre{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--ink);color:#f4f2ec;padding:16px 18px;border-radius:12px;overflow:auto;margin:12px 0;max-width:100%}
+  pre code{background:none;border:0;color:inherit;padding:0;white-space:pre-wrap;word-break:break-word}
+  .table-wrap{overflow-x:auto;margin-top:12px}
+  table{min-width:560px}
   pre code{background:none;border:0;color:inherit;padding:0}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
   .card{border:2px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
@@ -160,6 +163,7 @@ git push origin main</code></pre>
 
   <section>
     <h2>Links</h2>
+    <div class="table-wrap">
     <table>
       <tr><th>Was</th><th>Link</th><th>Status</th></tr>
       <tr><td>Preview v2</td><td><a href="index.html">https://qapdex-maker.github.io/v2/</a></td><td><span class="s live">aktiv</span></td></tr>
@@ -169,6 +173,7 @@ git push origin main</code></pre>
       <tr><td>Kurz-Readme</td><td><a href="README.md">/v2/README.md</a></td><td><span class="s live">Markdown</span></td></tr>
       <tr><td>GitHub-Repo</td><td><a href="https://github.com/qapdex-maker/qapdex-maker.github.io" target="_blank" rel="noopener">qapdex-maker/qapdex-maker.github.io</a></td><td><span class="s live">öffentlich</span></td></tr>
     </table>
+    </div>
   </section>
 
   <footer>
