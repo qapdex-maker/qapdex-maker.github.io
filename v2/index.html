@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de" class="lang-de v2">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Preview der neuen qapdex-Portal-Fassung. Das Original läuft unter /." name="description"/>
+<title>qapdex.com — Portal v2 (Preview)</title>
+<!-- Kein impliziter /favicon.ico-Request: leeres Inline-Icon, kein Binärasset. -->
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0b; --paper:#f4f2ec; --surface:#ffffff; --muted:#5b5b60;
+    --accent:#ff3d5a; --accent-2:#2b6cff; --line:#0a0a0b;
+    --maxw:1240px; --glow:0 0 0 rgba(0,0,0,0);
+  }
+  html.v2{ --accent:#ff3d5a; --accent-2:#2b6cff; }
+  body.v2{
+    font-family:"Space Grotesk","Inter",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5;
+    display:block; overflow-x:hidden;
+    background-image:
+      linear-gradient(rgba(10,10,11,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,10,11,.05) 1px, transparent 1px);
+    background-size:56px 56px, 56px 56px;
+    background-position:center top;
+  }
+  body.v2 h1,h2,h3,.display{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em;line-height:1.02;font-weight:700}
+  body.v2 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  body.v2 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+  body.v2 a{color:inherit;text-decoration:none}
+
+  /* topbar: floating capsule */
+  body.v2 header.v2bar{
+    position:sticky; top:14px; z-index:60; margin:0 auto; width:min(1240px,94vw);
+    display:flex; align-items:center; gap:18px;
+    background:rgba(244,242,236,.82); backdrop-filter:blur(12px);
+    border:2px solid var(--line); border-radius:999px; padding:10px 14px 10px 20px;
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  body.v2 .brand2{font-weight:700; font-size:19px; letter-spacing:-.04em; display:flex; align-items:center; gap:10px; text-transform:uppercase}
+  body.v2 .mark2{width:26px;height:26px;border-radius:8px;background:var(--accent);border:2px solid var(--line);box-shadow:2px 2px 0 var(--ink)}
+  body.v2 nav.v2links{display:flex; gap:20px; font-size:14px; font-weight:600; margin-left:auto}
+  body.v2 nav.v2links a{padding:4px 0; border-bottom:3px solid transparent; transition:border-color .15s}
+  body.v2 nav.v2links a:hover{border-color:var(--ink)}
+  body.v2 .v2actions{display:flex; gap:10px; align-items:center}
+  body.v2 .vbtn{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; text-transform:uppercase;
+    border:2px solid var(--line); background:var(--surface); border-radius:999px; padding:8px 14px; cursor:pointer;
+    box-shadow:3px 3px 0 var(--ink); transition:transform .12s, box-shadow .12s, background .15s;
+  }
+  body.v2 .vbtn:hover{transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink)}
+  body.v2 .vbtn:active{transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink)}
+  body.v2 .vbtn.accent{background:var(--accent); color:#fff}
+  body.v2 .vbtn.lang{background:var(--ink); color:var(--paper)}
+
+  /* hero */
+  body.v2 .v2hero{padding:70px 0 20px}
+  body.v2 .v2hero .grid{display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center}
+  body.v2 .v2tag{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.12em;
+    background:var(--accent-2); color:#fff; border:2px solid var(--line); border-radius:999px; padding:6px 14px; margin-bottom:22px;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  body.v2 .v2tag .pulse{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  body.v2 h1.v2title{font-size:clamp(44px,7.4vw,92px); text-transform:uppercase}
+  body.v2 h1.v2title .em{color:transparent; -webkit-text-stroke:2px var(--ink)}
+  body.v2 .v2lead{font-size:clamp(16px,1.5vw,19px); color:var(--muted); max-width:52ch; margin:22px 0 30px}
+  body.v2 .v2cta{display:flex; gap:14px; flex-wrap:wrap}
+  body.v2 .vbig{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:"IBM Plex Mono",monospace; font-size:14px; font-weight:600; text-transform:uppercase;
+    background:var(--ink); color:var(--paper); border:2px solid var(--line); border-radius:999px;
+    padding:14px 26px; box-shadow:5px 5px 0 var(--accent); cursor:pointer; transition:transform .12s, box-shadow .12s;
+  }
+  body.v2 .vbig:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--accent)}
+  body.v2 .vbig.ghost{background:var(--surface); color:var(--ink); box-shadow:5px 5px 0 var(--line)}
+  body.v2 .vbig.ghost:hover{box-shadow:7px 7px 0 var(--accent-2)}
+  body.v2 .v2meta{display:flex; gap:26px; flex-wrap:wrap; margin-top:40px; padding-top:22px; border-top:2px solid rgba(10,10,11,.18)}
+  body.v2 .v2meta div{min-width:120px}
+  body.v2 .v2meta b{display:block; font-size:28px; letter-spacing:-.04em}
+  body.v2 .v2meta span{font-family:"IBM Plex Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--muted)}
+
+  /* hero visual: stacked cards, skewed */
+  body.v2 .v2visual{position:relative; perspective:1200px; min-height:420px}
+  body.v2 .v2card{
+    position:absolute; border:2px solid var(--line); border-radius:18px; background:var(--surface);
+    box-shadow:6px 6px 0 var(--line); padding:20px;
+  }
+  body.v2 .v2card.a{inset:0 0 90px 0; transform:rotate(-6deg) translateZ(0); background:var(--accent); color:#fff}
+  body.v2 .v2card.b{inset:60px 0 60px 90px; transform:rotate(4deg); background:var(--paper)}
+  body.v2 .v2card.c{inset:110px 110px 0 110px; transform:rotate(-2deg); background:var(--ink); color:var(--paper)}
+  body.v2 .v2card .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; opacity:.85}
+  body.v2 .v2card.a .big{font-size:54px; font-weight:700; letter-spacing:-.05em; margin-top:18px}
+  body.v2 .v2card.b .rows{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+  body.v2 .v2card.b .row{height:14px; border-radius:999px; background:rgba(10,10,11,.14)}
+  body.v2 .v2card.c .big{font-size:22px; margin-top:16px; line-height:1.15}
+  body.v2 .v2card.c .bar{height:10px; border-radius:999px; background:var(--accent); margin-top:14px}
+  body.v2 .v2card.c .bar.alt{background:var(--accent-2); width:70%}
+  body.v2 .v2card.c .bar.alt2{background:#ffd166; width:45%}
+  @media (max-width:980px){
+    body.v2 .v2hero .grid{grid-template-columns:1fr}
+    body.v2 .v2visual{min-height:340px; margin-top:10px}
+    body.v2 .v2card.b{inset:40px 0 40px 40px}
+    body.v2 .v2card.c{inset:80px 40px 0 80px}
+  }
+
+  /* marquee */
+  body.v2 .v2marquee{margin:56px 0 0; overflow:hidden; border-top:2px solid var(--line); border-bottom:2px solid var(--line); background:var(--surface); padding:18px 0; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  body.v2 .v2track{display:flex; gap:44px; width:max-content; animation:v2scroll 40s linear infinite; align-items:center}
+  body.v2 .v2track span{display:flex; align-items:center; gap:12px; font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; text-transform:uppercase; white-space:nowrap}
+  body.v2 .v2track i{width:10px;height:10px;display:block;background:var(--accent);border:2px solid var(--line)}
+  @keyframes v2scroll{to{transform:translateX(-50%)}}
+
+  /* section header */
+  body.v2 .v2sec{padding:90px 0 0}
+  body.v2 .v2sechead{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:34px}
+  body.v2 .v2kicker{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:var(--accent)}
+  body.v2 h2.v2h2{font-size:clamp(34px,5vw,60px); text-transform:uppercase; margin-top:10px}
+  body.v2 .v2sub{color:var(--muted); max-width:56ch; font-size:16.5px}
+
+  /* grid of cards */
+  body.v2 .v2grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  body.v2 .v2item{
+    background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:24px;
+    box-shadow:6px 6px 0 var(--line); transition:transform .16s, box-shadow .16s;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  body.v2 .v2item:hover{transform:translate(-3px,-3px) rotate(-.4deg); box-shadow:10px 10px 0 var(--accent)}
+  body.v2 .v2item .v2top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  body.v2 .v2ico{width:46px;height:46px;border-radius:12px; border:2px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:19px}
+  body.v2 .v2cat{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; background:var(--accent-2); color:#fff; border:2px solid var(--line); border-radius:999px; padding:4px 10px}
+  body.v2 .v2item h3{font-size:24px; text-transform:uppercase}
+  body.v2 .v2item p{font-size:14.5px; color:var(--muted)}
+  body.v2 .v2item .v2foot{margin-top:auto; padding-top:14px; border-top:2px dashed rgba(10,10,11,.25); display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:11px; text-transform:uppercase}
+  body.v2 .v2item .live{color:var(--accent)}
+  body.v2 .v2item .soon{color:var(--muted)}
+  body.v2 .v2item.later{background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 12px,#eae6db 12px,#eae6db 24px)}
+  body.v2 .v2item.later .v2ico{background:var(--paper); color:var(--muted)}
+
+  /* feature band */
+  body.v2 .v2band{margin:90px 0 0; border:2px solid var(--line); border-radius:24px; background:var(--ink); color:var(--paper); padding:52px; display:grid; grid-template-columns:1.3fr .7fr; gap:36px; align-items:center; box-shadow:10px 10px 0 var(--accent)}
+  body.v2 .v2band blockquote{margin:0; font-size:clamp(24px,3vw,38px); letter-spacing:-.035em; line-height:1.15; font-weight:700}
+  body.v2 .v2who{display:flex; align-items:center; gap:16px; margin-top:26px; color:#bdbdbd; font-size:15px}
+  body.v2 .v2av{width:52px;height:52px;border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; border:2px solid var(--paper)}
+  body.v2 .v2chips{display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end}
+  body.v2 .v2chip{border:2px solid var(--paper); border-radius:999px; padding:10px 18px; font-family:"IBM Plex Mono",monospace; font-size:12px; text-transform:uppercase}
+  body.v2 .v2chip b{color:var(--accent-2)}
+  @media (max-width:900px){
+    body.v2 .v2band{grid-template-columns:1fr; padding:36px}
+    body.v2 .v2chips{justify-content:flex-start}
+  }
+
+  /* hint + footer */
+  body.v2 .v2hint{padding:40px 0 0}
+  body.v2 .v2box{border:2px dashed var(--line); border-radius:18px; background:var(--surface); padding:22px 26px; font-size:15px}
+  body.v2 .v2box code{font-family:"IBM Plex Mono",monospace; font-size:13px; background:var(--paper); border:2px solid var(--line); border-radius:8px; padding:2px 8px}
+  body.v2 footer.v2foot{margin-top:90px; border-top:2px solid var(--line); background:var(--ink); color:var(--paper); padding:40px 0}
+  body.v2 footer.v2foot .wrap{display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between}
+  body.v2 footer.v2foot .fb{font-weight:700; font-size:22px; text-transform:uppercase; letter-spacing:-.03em}
+  body.v2 footer.v2foot .flinks{display:flex; gap:22px; flex-wrap:wrap; font-family:"IBM Plex Mono",monospace; font-size:12px; text-transform:uppercase}
+  body.v2 footer.v2foot .flinks a:hover{color:var(--accent-2)}
+  body.v2 footer.v2foot .copy{font-family:"IBM Plex Mono",monospace; font-size:11px; color:#9a9a9a; width:100%}
+  body.v2 .v2topline{display:inline-flex; align-items:center; gap:12px; margin-top:18px}
+
+  @media (prefers-reduced-motion:reduce){
+    body.v2 *{animation:none!important; transition:none!important}
+  }
+
+  /* v2 preview: category filter */
+  body.v2 .v2filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  body.v2 .v2filters .v2chip{cursor:pointer;transition:transform .12s,background .15s,color .15s,box-shadow .12s}
+  body.v2 .v2filters .v2chip:hover{transform:translate(-1px,-1px)}
+  body.v2 .v2filters .v2chip.active{background:var(--accent);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  body.v2 .v2item[hidden]{display:none}
+  body.v2 .v2filters-note{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin:-8px 0 18px}
+  @media (max-width:900px){
+    body.v2 .v2grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    body.v2 .v2grid{grid-template-columns:1fr}
+    body.v2 header.v2bar{position:static;width:auto;max-width:none;min-width:0;margin:0;padding:8px 10px;gap:8px;border-radius:0;flex-wrap:wrap}
+    body.v2 .brand2{font-size:16px;gap:6px;flex:0 0 auto}
+    body.v2 .mark2{width:22px;height:22px}
+    body.v2 .vbtn{padding:6px 9px;font-size:10px}
+    body.v2 nav.v2links{order:3;width:100%;min-width:0;margin:6px 0 0 0;gap:12px;font-size:12px}
+    body.v2 .v2actions{order:2;margin-left:auto;flex:0 0 auto}
+  }
+</style>
+</head>
+<body class="v2">
+
+
+<header class="v2bar">
+  <a class="brand2" href="#top"><span class="mark2"></span>qapdex</a>
+  <nav class="v2links">
+    <a href="#top" data-de="Start" data-en="Home">Start</a>
+    <a href="#featured" data-de="Hervorheben" data-en="Featured">Hervorheben</a>
+    <a href="#pages" data-de="Seiten" data-en="Pages">Seiten</a>
+    <a href="#extend" data-de="Erweitern" data-en="Expand">Erweitern</a>
+  </nav>
+  <div class="v2actions">
+    <a class="vbtn" href="/">Original</a>
+    <button class="vbtn lang" id="v2lang">EN</button>
+    <a class="vbtn accent" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="v2hero">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <span class="v2tag"><span class="pulse"></span><span data-de="Portal · v2 · Entwurf" data-en="Portal · v2 · Draft">Portal · v2 · Entwurf</span></span>
+          <h1 class="v2title" data-de="Alle deine Seiten.<br><span class='em'>Ein Ort.</span>" data-en="All your pages.<br><span class='em'>One place.</span>">Alle deine Seiten.<br><span class="em">Ein Ort.</span></h1>
+          <p class="v2lead" data-de="Deine Self-hosted Deployments, Dev-Tools und Dokumentation — sortiert, durchsuchbar und mit ruhigen Karten statt Lärm. Neue Projekte tauchen automatisch auf." data-en="Your self-hosted deployments, dev tools and documentation — organized, searchable, with calm cards instead of noise. New projects appear automatically.">Deine Self-hosted Deployments, Dev-Tools und Dokumentation — sortiert, durchsuchbar und mit ruhigen Karten statt Lärm. Neue Projekte tauchen automatisch auf.</p>
+          <div class="v2cta">
+            <a class="vbig" href="#pages" data-de="Seiten erkunden →" data-en="Browse pages →">Seiten erkunden →</a>
+            <a class="vbig ghost" href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="Auf GitHub" data-en="GitHub">Auf GitHub</a>
+          </div>
+          <div class="v2meta">
+            <div><b>13</b><span data-de="Projekte" data-en="Projects">Projekte</span></div>
+            <div><b>5</b><span data-de="Kategorien" data-en="Categories">Kategorien</span></div>
+            <div><b>DE/EN</b><span data-de="Sprachwechsel" data-en="Language">Sprachwechsel</span></div>
+          </div>
+        </div>
+        <div class="v2visual" aria-hidden="true">
+          <div class="v2card a"><span class="lbl">Deployment</span><div class="big">v2<br>Portal</div></div>
+          <div class="v2card b"><span class="lbl">Builds</span><div class="rows"><div class="row"></div><div class="row"></div><div class="row" style="width:80%"></div><div class="row" style="width:60%"></div></div></div>
+          <div class="v2card c"><span class="lbl" style="color:#9ad">Status</span><div class="big" data-de="Alles läuft." data-en="All systems go.">Alles läuft.</div><div class="bar"></div><div class="bar alt"></div><div class="bar alt2"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v2marquee" aria-hidden="true">
+    <div class="v2track">
+      <span><i></i>Self-hosted</span><span><i></i>Dev Tools</span><span><i></i>Microsoft</span><span><i></i>Meme / Token</span><span><i></i>Event</span><span><i></i>Soon</span><span><i></i>Antigravity · Termux</span><span><i></i>MakerOS</span>
+    </div>
+  </div>
+
+  <section class="v2sec" id="featured">
+    <div class="wrap">
+      <div class="v2sechead">
+        <div>
+          <div class="v2kicker">★ Featured Deployment</div>
+          <h2 class="v2h2">selfhost.os</h2>
+        </div>
+        <p class="v2sub" data-de="Stack-Builder für Self-hosted Anwendungen — der Einstieg in deine Deployment-Landschaft." data-en="Stack builder for self-hosted applications — the entry point to your deployment landscape.">Stack-Builder für Self-hosted Anwendungen — der Einstieg in deine Deployment-Landschaft.</p>
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center">
+        <a class="vbig" href="https://qapdex-maker.github.io/awesome-selfhosted/" target="_blank" rel="noopener" data-de="Öffnen →" data-en="Open →">Öffnen →</a>
+        <span class="v2chip"><b>Self-hosted App</b></span>
+        <span class="v2chip"><b>live</b></span>
+        <span class="v2chip" data-de="<b>App-Archiv / Stack-Builder</b>" data-en="<b>App archive / stack builder</b>"><b>App-Archiv / Stack-Builder</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2sec" id="pages">
+    <div class="wrap">
+      <div class="v2sechead">
+        <div>
+          <div class="v2kicker" data-de="Seiten &amp; Deployments" data-en="Pages &amp; Deployments">Seiten &amp; Deployments</div>
+          <h2 class="v2h2" data-de="Alles auf einen Blick" data-en="At a glance">Alles auf einen Blick</h2>
+        </div>
+        <p class="v2sub" data-de="Filter nach Kategorie, Karte anklicken — jede Karte führt zu ihrem Ort." data-en="Filter by category, click a card — each one leads to its place.">Filter nach Kategorie, Karte anklicken — jede Karte führt zu ihrem Ort.</p>
+      <div class="v2filters" id="v2filters" role="group" aria-label="Filter nach Kategorie"></div>
+      </div>
+      <div class="v2grid" id="v2grid"><!-- Karten per JS --></div>
+      <noscript><p class="v2sub" style="padding:16px 0;border:2px dashed var(--line)">Bitte JavaScript aktivieren, um die Projektkarten anzuzeigen.</p></noscript>
+    </div>
+  </section>
+
+  <section class="v2sec" id="extend" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="v2sechead">
+        <div>
+          <div class="v2kicker" data-de="Erweitern" data-en="Extend">Erweitern</div>
+          <h2 class="v2h2" data-de="Neue Projekte, wenig Aufwand" data-en="New projects, little effort">Neue Projekte, wenig Aufwand</h2>
+        </div>
+        <p class="v2sub" data-de="Ein neues Objekt in der Projektliste im Skript reicht — Karten, Filter und Sprachumschaltung passen sich automatisch an." data-en="Adding one new object to the project list is enough — cards, filters and language switching adapt automatically.">Ein neues Objekt in der Projektliste im Skript reicht — Karten, Filter und Sprachumschaltung passen sich automatisch an.</p>
+      </div>
+      <div class="v2box">
+        <strong data-de="So geht's:" data-en="How it works:">So geht's:</strong>
+        <span data-de=" Einfach ein neues Projekt-Objekt in die Liste unten im Skript einfügen, mit Name, Kategorie, Status (live oder geplant) und Link. Der Rest erledigt das Layout." data-en=" Just add a new project object to the list at the bottom of the script, with name, category, status (live or planned) and link. The layout handles the rest."> Einfach ein neues Projekt-Objekt in die Liste unten im Skript einfügen, mit Name, Kategorie, Status (live oder geplant) und Link. Der Rest erledigt das Layout.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="v2foot">
+  <div class="wrap">
+    <div class="fb">qapdex.com</div>
+    <div class="flinks">
+      <a href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="GitHub" data-en="GitHub">GitHub</a>
+      <a href="#pages" data-de="Seiten" data-en="Pages">Seiten</a>
+      <a href="#extend" data-de="Erweitern" data-en="Expand">Erweitern</a>
+      <a href="#top" data-de="Nach oben" data-en="Back to top">Nach oben</a>
+      <a href="notes.html">Notizen</a>
+      <a href="/">Original</a>
+    </div>
+    <div class="copy" data-de="© 2026 qapdex-maker — Entwurf v2, strukturiertes Portal für Self-hosted Deployment." data-en="© 2026 qapdex-maker — v2 draft, structured portal for self-hosted hosting.">© 2026 qapdex-maker — Entwurf v2, strukturiertes Portal für Self-hosted Deployment.</div>
+  </div>
+</footer>
+
+<script>
+  // ===== v2: Projektliste, Filter und Sprachumschaltung =====
+  var pages=[
+    {name:'selfhost.os', cat:'Self-hosted App', status:'live',
+      desc:{de:'Stack-Builder für Self-hosted Anwendungen.', en:'stack builder for self-hosted applications.'},
+      href:'https://qapdex-maker.github.io/awesome-selfhosted/'},
+    {name:'Expo Landing', cat:'Dev Tools', status:'live',
+      desc:{de:'Landingpage zu Expo: Build, Simulator-Prüfung, Builds und Updates in einem Arbeitsfluss.', en:'Landing page for Expo: build, simulator validation, builds and updates in one workflow.'},
+      href:'expo/'},
+    {name:'idun console', cat:'Self-hosted App', status:'live',
+      desc:{de:'Azure AI Foundry Client + Multi-LLM-Console, selbst gehostet.', en:'Azure AI Foundry client + multi-LLM console, self-hosted.'},
+      href:'idun/'},
+    {name:'Graph Metadata Hub', cat:'Microsoft', status:'live',
+      desc:{de:'Microsoft Graph Metadaten als interaktiver React-Hub mit Console und Breaking-Change-Radar.', en:'Microsoft Graph metadata as an interactive React hub with console and breaking-change radar.'},
+      href:'msgraph/react/'},
+    {name:'dotnet-skills', cat:'Dev Tools', status:'live',
+      desc:{de:'.NET/C# Agent-Skills inkl. .NET 11 Preview Telemetrie.', en:'.NET/C# agent skills, incl. .NET 11 preview telemetry.'},
+      href:'https://github.com/qapdex-maker/dotnet-skills'},
+    {name:'ubuntu-termux', cat:'Dev Tools', status:'live',
+      desc:{de:'PRoot Ubuntu 24.04 Gast für glibc-Tooling auf Android/Termux.', en:'PRoot Ubuntu 24.04 guest for glibc tooling on Android/Termux.'},
+      href:'https://github.com/qapdex-maker/ubuntu-termux'},
+    {name:'antigravity-cli-termux', cat:'Dev Tools', status:'live',
+      desc:{de:'Google Antigravity CLI für Termux — glibc-Launcher über PRoot.', en:'Google Antigravity CLI for Termux — glibc launcher via PRoot.'},
+      href:'https://github.com/qapdex-maker/Antigravity-Termux-CLI'},
+    {name:'CatPop', cat:'Meme / Token', status:'live',
+      desc:{de:'Meme- und Ankündigungsseite für die Community.', en:'Meme and announcement page for the community.'},
+      href:'catpop/'},
+    {name:'PEPEMEME', cat:'Meme / Token', status:'live',
+      desc:{de:'Linktree-Backup für die PEPEMEME-Community.', en:'Linktree backup for the PEPEMEME community.'},
+      href:'https://linktr.ee/PEPEMEM'},
+    {name:'EXiL 126', cat:'Event', status:'soon',
+      desc:{de:'Neue Party — Datum, Ort und Gästeliste folgen.', en:'New party — date, place and guest list to follow.'},
+      href:'exil/'},
+    {name:'JSmol Workbench', cat:'Dev Tools', status:'live',
+      desc:{de:'Molekül-Viewer mit PDB/CIF/MOL, Bänder- und Kugelmodus, ohne Backend.', en:'Molecule viewer with PDB/CIF/MOL, cartoon and spacefill modes, no backend.'},
+      href:'jsmol/'},
+    {name:'Reaktions-Sandbox', cat:'Dev Tools', status:'live',
+      desc:{de:'SMILES-Eingabe in drei JSmol-Instanzen nebeneinander.', en:'SMILES input into three JSmol instances side by side.'},
+      href:'jsmol/reaction.html'},
+    {name:'MakerOS', cat:'Self-hosted App', status:'live',
+      desc:{de:'Windows-Style Desktop OS im Browser mit 26 Apps, PWA und Darkmode.', en:'Windows-style desktop OS in browser with 26 apps, PWA and dark mode.'},
+      href:'macrohard/'}
+  ];
+
+  var lang='de';
+  var filter='all';
+  var grid=document.getElementById('v2grid');
+  var filters=document.getElementById('v2filters');
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function categories(){
+    var out=['all'];
+    pages.forEach(function(p){ if(out.indexOf(p.cat)<0) out.push(p.cat); });
+    return out;
+  }
+
+  function renderFilters(){
+    var cats=categories();
+    var html='<button type="button" class="v2chip'+(filter==='all'?' active':'')+'" data-filter="all">'+(lang==='de'?'Alle':'All')+'</button>';
+    cats.slice(1).forEach(function(c){
+      html+='<button type="button" class="v2chip'+(filter===c?' active':'')+'" data-filter="'+esc(c)+'">'+esc(c)+'</button>';
+    });
+    filters.innerHTML=html;
+    Array.prototype.forEach.call(filters.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        filter=b.getAttribute('data-filter');
+        renderFilters();
+        render();
+      });
+    });
+  }
+
+  function render(){
+    var list=filter==='all' ? pages : pages.filter(function(p){ return p.cat===filter; });
+    var h='';
+    list.forEach(function(p){
+      var soon=p.status==='soon';
+      var label=soon?(lang==='de'?'geplant':'planned'):'live';
+      h+='<a class="v2item'+(soon?' later':'')+'" href="'+esc(p.href)+'" data-cat="'+esc(p.cat)+'"'+
+        (p.href.indexOf('http')===0?' target="_blank" rel="noopener"':'')+'>'+
+        '<div class="v2top"><div class="v2ico">'+esc((p.name||'?').slice(0,1).toUpperCase())+'</div>'+
+        '<span class="v2cat">'+esc(p.cat)+'</span></div>'+
+        '<h3>'+esc(p.name)+'</h3>'+
+        (p.desc[lang]?'<p>'+esc(p.desc[lang])+'</p>':'')+
+        '<div class="v2foot"><span class="'+(soon?'soon':'live')+'">'+label+'</span><span>↗</span></div>'+
+        '</a>';
+    });
+    grid.innerHTML=h;
+  }
+
+  function applyLang(){
+    document.querySelectorAll('[data-de][data-en]').forEach(function(el){
+      var val=el.getAttribute(lang==='de'?'data-de':'data-en');
+      if(el.tagName==='H1'){ el.innerHTML=val; }
+      else { el.textContent=val; }
+    });
+    document.getElementById('v2lang').textContent=(lang==='de')?'EN':'DE';
+    renderFilters();
+    render();
+  }
+
+  document.getElementById('v2lang').addEventListener('click', function(){
+    lang=(lang==='de')?'en':'de';
+    applyLang();
+  });
+
+  applyLang();
+</script>
+</body>
+</html>
