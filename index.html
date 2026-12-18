@@ -185,9 +185,35 @@
     *{animation:none!important;transition:none!important}
     .trail{display:none}
   }
+
+  /* ============ v2 PREVIEW ANNOUNCEMENT ============ */
+  .preview-bar{background:var(--accent-2);border-bottom:3px solid var(--line);position:relative;z-index:55}
+  .preview-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .preview-dot{width:10px;height:10px;border:2px solid var(--line);background:var(--accent);border-radius:50%;flex:0 0 auto;animation:pulse 1.6s ease-in-out infinite}
+  .preview-text{margin:0;font-size:13px;line-height:1.35}
+  .preview-text strong{text-transform:uppercase}
+  .preview-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;text-transform:uppercase;background:var(--ink);color:var(--paper);border:3px solid var(--line);padding:8px 12px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
+  .preview-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent);background:var(--accent);color:#fff}
+  .preview-btn{background:var(--accent-2);color:var(--ink)}
+  .preview-btn:hover{background:var(--accent);color:#fff}
+  @media (max-width:760px){
+    .preview-bar .wrap{flex-wrap:wrap;gap:8px}
+    .preview-text{font-size:12px}
+    .preview-cta{margin-left:0}
+  }
 </style>
 </head>
 <body>
+<div class="preview-bar" id="previewBar">
+  <div class="wrap">
+    <span class="preview-dot" aria-hidden="true"></span>
+    <p class="preview-text">
+      <strong data-de="Neu:" data-en="New:">Neu:</strong>
+      <span data-de="Die v2-Preview ist neu gestaltet — 13 Projekte, Filter, DE/EN." data-en="The v2 preview has been redesigned — 13 projects, filters, EN/DE.">Die v2-Preview ist neu gestaltet — 13 Projekte, Filter, DE/EN.</span>
+    </p>
+    <a class="preview-cta" href="/v2/" data-de="V2 ansehen →" data-en="See v2 →">V2 ansehen →</a>
+  </div>
+</div>
 <div class="trail" id="trail"></div>
 <div class="scanlines"></div>
 
@@ -220,6 +246,7 @@
         <div class="cta">
           <a class="btn accent" href="#pages" data-de="Seiten erkunden" data-en="Explore pages">Seiten erkunden</a>
           <a class="btn" href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="Auf GitHub" data-en="On GitHub">Auf GitHub</a>
+          <a class="btn preview-btn" href="/v2/" data-de="v2 Preview →" data-en="v2 preview →">v2 Preview →</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -298,6 +325,7 @@
     <div class="fbrand">qapdex.com</div>
     <div class="flinks">
       <a href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="GitHub" data-en="GitHub">GitHub</a>
+      <a href="/v2/" data-de="v2 Preview" data-en="v2 preview">v2 Preview</a>
       <a href="#pages" data-de="Seiten" data-en="Pages">Seiten</a>
       <a href="#add" data-de="Erweitern" data-en="Extend">Erweitern</a>
       <a href="#top" data-de="Nach oben" data-en="Back to top">Nach oben</a>
