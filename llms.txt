@@ -1,0 +1,24 @@
+# qapdex-maker.github.io
+
+## idun
+
+- [idun landing + console](/idun/)
+- [idun-sdk](https://github.com/qapdex-maker/idun-sdk)
+- [idun-playground](https://qapdex-maker.github.io/idun-playground/)
+- [Expo 2027 plan](/expo/EXPO2027_ZUKUNFT.md)
+- [GitMCP idun-sdk](https://gitmcp.io/qapdex-maker/idun-sdk)
+- [GitMCP idun-playground](https://gitmcp.io/qapdex-maker/idun-playground)
+
+## Pages
+
+- [Portal root](/)
+- [Expo 2027](/expo/)
+- [macrohard](/macrohard/)
+- [Jmol](/jsmol/)
+- [MS Graph React](/msgraph/react/)
+
+## Documentation
+
+- [idun-sdk README](https://github.com/qapdex-maker/idun-sdk/blob/main/README.md)
+- [idun-sdk CHANGELOG](https://github.com/qapdex-maker/idun-sdk/blob/main/CHANGELOG.md)
+- [idun-playground llms.txt](https://qapdex-maker.github.io/idun-playground/llms.txt)

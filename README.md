@@ -11,7 +11,7 @@ https://docs.github.com/de/pages/quickstart
 ## Seiten
 - Portal-Root `index.html` = Portal
 - `macrohard/` = MakerOS — Neo-Brutalist Windows-Style Desktop OS (25 Apps, v2.11.55, Mobile-optimiert)
-- `idun/` = idun console
+- `idun/` = idun landing + console
 - `msgraph/react/` = Graph Metadata Hub (5 Tabs + Skizzen-Panel)
 - `catpop/` = CatPop Meme/Announcement
 - `pepemem/` = MEMEPEPE Linktree-Backup

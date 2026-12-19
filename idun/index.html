@@ -66,11 +66,11 @@
       filter:drop-shadow(0 0 24px rgba(255,46,136,.55)); animation:h1glow 5s ease-in-out infinite;}
     @keyframes h1glow{0%,100%{filter:drop-shadow(0 0 18px rgba(255,46,136,.45))}50%{filter:drop-shadow(0 0 38px rgba(45,226,230,.6))}}
 
-    .intro{margin:8px 0 0; font-family:"JetBrains Mono",monospace; font-size:clamp(13px,2.4vw,17px); color:var(--muted)}
+    .intro{margin:8px 0 0; font-family:"JetBrains Mono",monospace; font-size:clamp(13px,2.4vw,17px); color:var(--muted); text-shadow:0 2px 18px rgba(0,0,0,.95), 0 0 32px rgba(0,0,0,.75)}
     .intro span{display:inline-block; opacity:0; transform:translateY(14px); animation:rise .6s forwards}
     @keyframes rise{to{opacity:1; transform:none}}
     .intro .k{color:var(--cyan)} .intro .p{color:var(--pink)} .intro .o{color:var(--orange)}
-    .tag{margin:18px 0 34px; max-width:620px; color:#d9c7f5; font-size:15px; line-height:1.6; opacity:0; animation:rise .7s .9s forwards}
+    .tag{margin:18px 0 34px; max-width:620px; color:#d9c7f5; font-size:15px; line-height:1.6; opacity:0; animation:rise .7s .9s forwards; text-shadow:0 2px 18px rgba(0,0,0,.95), 0 0 32px rgba(0,0,0,.75)}
 
     /* ===== IDUN-40 device ===== */
     .device{position:relative; margin:0 auto; max-width:760px;
@@ -152,6 +152,26 @@
     .chip.live{color:var(--cyan); border-color:rgba(45,226,230,.45)}
     .chip.demo{color:var(--pink); border-color:rgba(255,46,136,.45)}
 
+    /* ===== landing / booth ===== */
+    .landing{display:grid; grid-template-columns:1.15fr .85fr; gap:18px; margin:0 0 34px}
+    .panel{border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:20px;
+      background:rgba(13,2,26,.62); backdrop-filter:blur(4px)}
+    .kicker{font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:2px;
+      text-transform:uppercase; color:var(--cyan); margin:0 0 10px}
+    .install{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7;
+      color:#d9c7f5; background:#05010f; border:1px solid rgba(45,226,230,.25);
+      border-radius:12px; padding:14px 16px; white-space:pre-wrap}
+    .install .cmd{color:var(--cyan)}
+    .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .section-label{font-family:"JetBrains Mono",monospace; font-size:11px;
+      letter-spacing:2px; text-transform:uppercase; color:var(--cyan); margin:38px 0 14px}
+    .station-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .footer-links{display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+      margin-top:14px; font-family:"JetBrains Mono",monospace; font-size:12px}
+    .footer-links a{color:var(--cyan); text-decoration:none}
+    .footer-links a:hover{text-decoration:underline}
+    @media(max-width:760px){ .landing{grid-template-columns:1fr} }
+
     footer{margin-top:48px; text-align:center; color:var(--muted); font-family:"JetBrains Mono",monospace; font-size:12px}
     a.il{color:var(--cyan); text-decoration:none} a.il:hover{text-decoration:underline}
   </style>
@@ -174,7 +194,26 @@
     </a>
     <h1>IDUN</h1>
     <p class="intro" id="intro"></p>
-    <p class="tag">A neon-outrun console for the NatureLM-Idun-5-MoE agent. Watch it reason and call tools on the IDUN-40 — then bring your own Azure AI Foundry resource, or just explore the recorded demo. Tenant-agnostic by design.</p>
+    <p class="tag">idun-sdk is the thin, dependency-free Python client + CLI that brings Azure AI Foundry agents and 17 LLM providers to any device — from Android/Termux to notebook clusters — with an honest support matrix.</p>
+
+    <section class="landing" aria-label="Get started">
+      <div class="panel">
+        <p class="kicker">Install</p>
+        <div class="install"><span class="cmd">pip install idun-sdk</span>
+idun --help</div>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px">Stdlib-only; runs on Android/Termux and notebooks. No account required for the recorded demo.</p>
+      </div>
+      <div class="panel">
+        <p class="kicker">Status</p>
+        <div class="badges">
+          <span class="chip live">387 offline tests</span>
+          <span class="chip live">17 providers</span>
+          <a class="chip" href="https://github.com/qapdex-maker/idun-sdk/actions" target="_blank" rel="noopener">CI</a>
+          <a class="chip" href="https://gitmcp.io/qapdex-maker/idun-sdk" target="_blank" rel="noopener">GitMCP</a>
+        </div>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px">Honest support matrix: Declared vs. Live; <code>verify</code> makes real calls.</p>
+      </div>
+    </section>
 
     <!-- IDUN-40 device -->
     <div class="device">
@@ -203,7 +242,7 @@
       <a class="card" href="https://github.com/qapdex-maker/idun-sdk" target="_blank" rel="noopener">
         <div class="nm">idun-sdk</div>
         <div class="ds">Stdlib-only client + CLI for NatureLM-Idun-5-MoE — 17-provider registry, retro console, MCP server.</div>
-        <div class="mt"><span class="chip live">SDK 1.0.34</span><span class="chip">Python ≥3.8</span></div>
+        <div class="mt"><span class="chip live">SDK 1.0.35</span><span class="chip">Python ≥3.9</span></div>
       </a>
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/" target="_blank" rel="noopener">
         <div class="nm">idun-playground</div>
@@ -217,6 +256,31 @@
       </a>
     </div>
 
+    <div class="section-label">Booth stations — deep links</div>
+    <div class="station-grid">
+      <a class="card" href="https://qapdex-maker.github.io/idun-playground/playground.html" target="_blank" rel="noopener">
+        <div class="nm">A · Agent in your pocket</div>
+        <div class="ds">Live/offline agent trajectory with tool calls; recorded fallback.</div>
+        <div class="mt"><span class="chip demo">Playground</span><span class="chip">Trajectory</span></div>
+      </a>
+      <a class="card" href="https://qapdex-maker.github.io/idun-playground/matrix_app.html" target="_blank" rel="noopener">
+        <div class="nm">B · 17 providers, one console</div>
+        <div class="ds">PocketPal bridge / SDK matrix; live vs. skip, no token needed.</div>
+        <div class="mt"><span class="chip live">Matrix</span><span class="chip">17 providers</span></div>
+      </a>
+      <a class="card" href="https://qapdex-maker.github.io/idun-playground/matrix.html" target="_blank" rel="noopener">
+        <div class="nm">C · Docs × Questions</div>
+        <div class="ds">Matrix demo over brought-in documents; offline answer path.</div>
+        <div class="mt"><span class="chip demo">Matrix</span><span class="chip">Offline</span></div>
+      </a>
+      <a class="card" href="https://qapdex-maker.github.io/idun-playground/diff.html" target="_blank" rel="noopener">
+        <div class="nm">D · AI reviewed your PR</div>
+        <div class="ds">Side-by-side trace diff / review demo; cached findings fallback.</div>
+        <div class="mt"><span class="chip live">Review</span><span class="chip">Diff</span></div>
+      </a>
+    </div>
+    <p style="margin:14px 0 0; color:var(--muted); font-size:13px">Expo 2027 showcase: <a class="il" href="https://qapdex-maker.github.io/idun-playground/expo.html" target="_blank" rel="noopener">Contoso Expo 2027</a>.</p>
+
     <a class="badge ignite" href="https://qapdex-maker.github.io/idun-playground/ignite.html" target="_blank" rel="noopener" style="margin-top:28px;display:inline-flex">
       <svg class="mslogo" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
         <rect x="0" y="0" width="7" height="7" fill="#f25022"/>
@@ -227,7 +291,15 @@
       IGNITE 2026 RECAP →
     </a>
 
-    <footer>Built with the Idun SDK · <a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></footer>
+    <footer>
+      <div>Built with the Idun SDK · <a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></div>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/expo/">Expo 2027</a>
+        <a href="https://gitmcp.io/qapdex-maker/idun-sdk" target="_blank" rel="noopener">GitMCP SDK</a>
+        <a href="https://gitmcp.io/qapdex-maker/idun-playground" target="_blank" rel="noopener">GitMCP Playground</a>
+      </div>
+    </footer>
   </div>
 
   <script>
