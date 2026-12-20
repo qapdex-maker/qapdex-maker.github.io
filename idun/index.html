@@ -72,6 +72,26 @@
     .intro .k{color:var(--cyan)} .intro .p{color:var(--pink)} .intro .o{color:var(--orange)}
     .tag{margin:18px 0 34px; max-width:620px; color:#d9c7f5; font-size:15px; line-height:1.6; opacity:0; animation:rise .7s .9s forwards; text-shadow:0 2px 18px rgba(0,0,0,.95), 0 0 32px rgba(0,0,0,.75)}
 
+    /* ===== language + copy ===== */
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .lang-btn{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.08em;
+      color:var(--cyan);background:rgba(13,2,26,.65);border:1px solid rgba(45,226,230,.45);
+      border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 0 18px rgba(45,226,230,.18);
+      transition:transform .12s ease,border-color .12s ease,color .12s ease}
+    .lang-btn:hover{transform:translateY(-1px);color:#fff;border-color:var(--cyan)}
+    .lang-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .install-row{display:flex;gap:10px;align-items:stretch}
+    .install-row .install{flex:1;min-width:0}
+    .copy-btn{flex:0 0 auto;align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:12px;
+      font-weight:700;color:var(--ink);background:rgba(45,226,230,.12);border:1px solid rgba(45,226,230,.45);
+      border-radius:10px;padding:10px 14px;cursor:pointer;white-space:nowrap;
+      transition:background .12s ease,border-color .12s ease,transform .12s ease}
+    .copy-btn:hover{background:rgba(45,226,230,.22);border-color:var(--cyan);transform:translateY(-1px)}
+    .copy-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .copy-status{display:block;min-height:16px;margin-top:6px;font-family:"JetBrains Mono",monospace;
+      font-size:11px;color:var(--cyan)}
+    @media(max-width:520px){.install-row{flex-direction:column}.copy-btn{width:100%}}
+
     /* ===== IDUN-40 device ===== */
     .device{position:relative; margin:0 auto; max-width:760px;
       border-radius:26px; padding:16px 16px 14px;
@@ -182,7 +202,10 @@
   <div class="scan"></div>
 
   <div class="wrap">
-    <div class="badge"><span class="dot"></span> IDUN · AZURE AI FOUNDRY AGENT</div>
+    <div class="topline">
+      <div class="badge"><span class="dot"></span> IDUN · AZURE AI FOUNDRY AGENT</div>
+      <button id="langBtn" class="lang-btn" type="button" aria-pressed="false">DE</button>
+    </div>
     <a class="badge ignite" href="https://ignite.microsoft.com/" target="_blank" rel="noopener">
       <svg class="mslogo" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
         <rect x="0" y="0" width="7" height="7" fill="#f25022"/>
@@ -194,24 +217,28 @@
     </a>
     <h1>IDUN</h1>
     <p class="intro" id="intro"></p>
-    <p class="tag">idun-sdk is the thin, dependency-free Python client + CLI that brings Azure AI Foundry agents and 17 LLM providers to any device — from Android/Termux to notebook clusters — with an honest support matrix.</p>
+    <p class="tag" data-de="idun-sdk ist ein schlanker, möglichst abhängigkeitsfreier Python-Client + CLI, der Azure-AI-Foundry-Agenten und 17 LLM-Anbieter auf jedes Gerät bringt — von Android/Termux bis Notebook-Clustern — mit einer ehrlichen Support-Matrix." data-en="idun-sdk is the thin, dependency-free Python client + CLI that brings Azure AI Foundry agents and 17 LLM providers to any device — from Android/Termux to notebook clusters — with an honest support matrix.">idun-sdk is the thin, dependency-free Python client + CLI that brings Azure AI Foundry agents and 17 LLM providers to any device — from Android/Termux to notebook clusters — with an honest support matrix.</p>
 
     <section class="landing" aria-label="Get started">
       <div class="panel">
-        <p class="kicker">Install</p>
-        <div class="install"><span class="cmd">pip install idun-sdk</span>
+        <p class="kicker" data-de="Installation" data-en="Install">Install</p>
+        <div class="install-row">
+          <div class="install" id="installText"><span class="cmd">pip install idun-sdk</span>
 idun --help</div>
-        <p style="margin:12px 0 0; color:var(--muted); font-size:13px">Stdlib-only; runs on Android/Termux and notebooks. No account required for the recorded demo.</p>
+          <button id="copyInstall" class="copy-btn" type="button">Copy</button>
+        </div>
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px" data-de="Nur Standardbibliothek; läuft auf Android/Termux und in Notebooks. Für das aufgezeichnete Demo brauchst du kein Konto." data-en="Stdlib-only; runs on Android/Termux and notebooks. No account required for the recorded demo.">Stdlib-only; runs on Android/Termux and notebooks. No account required for the recorded demo.</p>
       </div>
       <div class="panel">
         <p class="kicker">Status</p>
         <div class="badges">
-          <span class="chip live">387 offline tests</span>
-          <span class="chip live">17 providers</span>
+          <span class="chip live" data-de="387 Offline-Tests" data-en="387 offline tests">387 offline tests</span>
+          <span class="chip live" data-de="17 Anbieter" data-en="17 providers">17 providers</span>
           <a class="chip" href="https://github.com/qapdex-maker/idun-sdk/actions" target="_blank" rel="noopener">CI</a>
           <a class="chip" href="https://gitmcp.io/qapdex-maker/idun-sdk" target="_blank" rel="noopener">GitMCP</a>
         </div>
-        <p style="margin:12px 0 0; color:var(--muted); font-size:13px">Honest support matrix: Declared vs. Live; <code>verify</code> makes real calls.</p>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px" data-de="Ehrliche Support-Matrix: Deklariert vs. Live; <code>verify</code> führt echte Anrufe durch." data-en="Honest support matrix: Declared vs. Live; <code>verify</code> makes real calls.">Honest support matrix: Declared vs. Live; <code>verify</code> makes real calls.</p>
       </div>
     </section>
 
@@ -220,7 +247,7 @@ idun --help</div>
       <div class="dev-top">
         <span class="led"></span>
         <span class="brand">IDUN-40</span>
-        <span class="slot"><span class="cart"></span> CARTRIDGE · idun-sdk v1.0.34</span>
+        <span class="slot"><span class="cart"></span> CARTRIDGE · idun-sdk v1.0.35</span>
         <span class="pad"><span class="cross"></span><span class="btn a"></span><span class="btn b"></span></span>
       </div>
 
@@ -241,45 +268,45 @@ idun --help</div>
     <div class="grid-cards">
       <a class="card" href="https://github.com/qapdex-maker/idun-sdk" target="_blank" rel="noopener">
         <div class="nm">idun-sdk</div>
-        <div class="ds">Stdlib-only client + CLI for NatureLM-Idun-5-MoE — 17-provider registry, retro console, MCP server.</div>
+        <div class="ds" data-de="Client + CLI ohne Standardbibliotheks-Abhängigkeiten für NatureLM-Idun-5-MoE — Registry mit 17 Anbietern, Retro-Konsole, MCP-Server." data-en="Stdlib-only client + CLI for NatureLM-Idun-5-MoE — 17-provider registry, retro console, MCP server.">Stdlib-only client + CLI for NatureLM-Idun-5-MoE — 17-provider registry, retro console, MCP server.</div>
         <div class="mt"><span class="chip live">SDK 1.0.35</span><span class="chip">Python ≥3.9</span></div>
       </a>
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/" target="_blank" rel="noopener">
         <div class="nm">idun-playground</div>
-        <div class="ds">Live tool-agent trajectory playground (dark Foundry look). Step-by-step demo replay, no backend, no account.</div>
+        <div class="ds" data-de="Playground für Live-Tool-Agent-Trajektorien (dunkles Foundry-Look). Demo-Replay Schritt für Schritt, ohne Backend und ohne Konto." data-en="Live tool-agent trajectory playground (dark Foundry look). Step-by-step demo replay, no backend, no account.">Live tool-agent trajectory playground (dark Foundry look). Step-by-step demo replay, no backend, no account.</div>
         <div class="mt"><span class="chip demo">Demo live</span><span class="chip">GitHub Pages</span></div>
       </a>
       <a class="card" href="https://github.com/qapdex-maker/foundry-agent-webapp" target="_blank" rel="noopener">
         <div class="nm">foundry-agent-webapp</div>
-        <div class="ds">Web application with Entra ID authentication, integrated with Azure AI Foundry Agents.</div>
+        <div class="ds" data-de="Web-App mit Entra-ID-Authentifizierung, integriert mit Azure AI Foundry Agents." data-en="Web application with Entra ID authentication, integrated with Azure AI Foundry Agents.">Web application with Entra ID authentication, integrated with Azure AI Foundry Agents.</div>
         <div class="mt"><span class="chip">Entra ID</span><span class="chip">fork</span></div>
       </a>
     </div>
 
-    <div class="section-label">Booth stations — deep links</div>
+    <div class="section-label" data-de="Booth-Stations — direkte Links" data-en="Booth stations — deep links">Booth stations — deep links</div>
     <div class="station-grid">
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/playground.html" target="_blank" rel="noopener">
-        <div class="nm">A · Agent in your pocket</div>
-        <div class="ds">Live/offline agent trajectory with tool calls; recorded fallback.</div>
+        <div class="nm" data-de="A · Agent in deiner Tasche" data-en="A · Agent in your pocket">A · Agent in your pocket</div>
+        <div class="ds" data-de="Live/offline-Agent-Trajektorie mit Tool-Aufrufen; aufgezeichneter Fallback." data-en="Live/offline agent trajectory with tool calls; recorded fallback.">Live/offline agent trajectory with tool calls; recorded fallback.</div>
         <div class="mt"><span class="chip demo">Playground</span><span class="chip">Trajectory</span></div>
       </a>
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/matrix_app.html" target="_blank" rel="noopener">
-        <div class="nm">B · 17 providers, one console</div>
-        <div class="ds">PocketPal bridge / SDK matrix; live vs. skip, no token needed.</div>
+        <div class="nm" data-de="B · 17 Anbieter, eine Konsole" data-en="B · 17 providers, one console">B · 17 providers, one console</div>
+        <div class="ds" data-de="PocketPal-Brücke / SDK-Matrix; live vs. übersprungen, kein Token nötig." data-en="PocketPal bridge / SDK matrix; live vs. skip, no token needed.">PocketPal bridge / SDK matrix; live vs. skip, no token needed.</div>
         <div class="mt"><span class="chip live">Matrix</span><span class="chip">17 providers</span></div>
       </a>
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/matrix.html" target="_blank" rel="noopener">
-        <div class="nm">C · Docs × Questions</div>
-        <div class="ds">Matrix demo over brought-in documents; offline answer path.</div>
+        <div class="nm" data-de="C · Docs × Fragen" data-en="C · Docs × Questions">C · Docs × Questions</div>
+        <div class="ds" data-de="Matrix-Demo mit eingebrachten Dokumenten; offline-Antwortpfad." data-en="Matrix demo over brought-in documents; offline answer path.">Matrix demo over brought-in documents; offline answer path.</div>
         <div class="mt"><span class="chip demo">Matrix</span><span class="chip">Offline</span></div>
       </a>
       <a class="card" href="https://qapdex-maker.github.io/idun-playground/diff.html" target="_blank" rel="noopener">
-        <div class="nm">D · AI reviewed your PR</div>
-        <div class="ds">Side-by-side trace diff / review demo; cached findings fallback.</div>
+        <div class="nm" data-de="D · KI hat deinen PR geprüft" data-en="D · AI reviewed your PR">D · AI reviewed your PR</div>
+        <div class="ds" data-de="Side-by-side-Trace-Diff / Review-Demo; zwischengespeicherte Findings als Fallback." data-en="Side-by-side trace diff / review demo; cached findings fallback.">Side-by-side trace diff / review demo; cached findings fallback.</div>
         <div class="mt"><span class="chip live">Review</span><span class="chip">Diff</span></div>
       </a>
     </div>
-    <p style="margin:14px 0 0; color:var(--muted); font-size:13px">Expo 2027 showcase: <a class="il" href="https://qapdex-maker.github.io/idun-playground/expo.html" target="_blank" rel="noopener">Contoso Expo 2027</a>.</p>
+    <p style="margin:14px 0 0; color:var(--muted); font-size:13px" data-de='Expo-2027-Schauplatz: <a class="il" href="https://qapdex-maker.github.io/idun-playground/expo.html" target="_blank" rel="noopener">Contoso Expo 2027</a>.' data-en='Expo 2027 showcase: <a class="il" href="https://qapdex-maker.github.io/idun-playground/expo.html" target="_blank" rel="noopener">Contoso Expo 2027</a>.'>Expo 2027 showcase: <a class="il" href="https://qapdex-maker.github.io/idun-playground/expo.html" target="_blank" rel="noopener">Contoso Expo 2027</a>.</p>
 
     <a class="badge ignite" href="https://qapdex-maker.github.io/idun-playground/ignite.html" target="_blank" rel="noopener" style="margin-top:28px;display:inline-flex">
       <svg class="mslogo" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -292,7 +319,7 @@ idun --help</div>
     </a>
 
     <footer>
-      <div>Built with the Idun SDK · <a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></div>
+      <div><span data-de="Gebaut mit dem Idun SDK · " data-en="Built with the Idun SDK · ">Built with the Idun SDK · </span><a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></div>
       <div class="footer-links">
         <a href="/llms.txt">llms.txt</a>
         <a href="/expo/">Expo 2027</a>
@@ -308,10 +335,20 @@ idun --help</div>
         h+=`<span style="position:absolute;left:${x}%;top:${y}%;width:${r}px;height:${r}px;border-radius:50%;background:#fff;opacity:${a};box-shadow:0 0 6px #fff"></span>`;}
       s.innerHTML=h;})();
 
-    (function(){const el=document.getElementById('intro');
-      const parts=[{t:'Introducing ',c:''},{t:'Idun',c:'k'},{t:' on the ',c:''},{t:'IDUN-40',c:'p'},{t:' — a ',c:''},{t:'neon agent console',c:'o'}];
-      let html='',i=0; parts.forEach(p=>{const cls=p.c?`class="${p.c}"`:''; html+=`<span style="animation-delay:${i*0.12}s" ${cls}>${p.t}</span>`; i++;});
-      el.innerHTML=html;})();
+    (function(){
+      const el=document.getElementById('intro');
+      const INTRO={
+        en:[['Introducing ',''],['Idun','k'],[' on the ',''],['IDUN-40','p'],[' — a ',''],['neon agent console','o']],
+        de:[['Einführung: ',''],['Idun','k'],[' auf der ',''],['IDUN-40','p'],[' — einer ',''],['neon-agent-Konsole','o']]
+      };
+      window.__renderIntro=function(){
+        const lang=document.documentElement.lang==='de'?'de':'en';
+        const parts=INTRO[lang]; let html='',i=0;
+        parts.forEach(p=>{const t=p[0], c=p[1]; const cls=c?`class="${c}"`:''; html+=`<span style="animation-delay:${i*0.12}s" ${cls}>${t}</span>`; i++;});
+        el.innerHTML=html;
+      };
+      window.__renderIntro();
+    })();
 
     (function(){const trace=document.getElementById('trace');
       function row(cls,text){const d=document.createElement('div');d.className='row';
@@ -339,6 +376,67 @@ idun --help</div>
         const f=script[idx++];f(next);}
       row('think','› IDUN-40 online — watching the agent work');
       setTimeout(next,500);})();
+  </script>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('copyInstall');
+      var status=document.getElementById('copyStatus');
+      if(!btn||!status) return;
+      var timer=null;
+      function lang(){return document.documentElement.lang==='de'?'de':'en';}
+      function reset(){
+        btn.textContent=lang()==='de'?'Kopieren':'Copy';
+        status.textContent='';
+      }
+      function fallback(text){
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        var ok=false;
+        try{ok=document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      btn.addEventListener('click', function(){
+        var text=document.getElementById('installText').innerText;
+        function done(){
+          status.textContent=lang()==='de'?'Befehl kopiert':'Command copied';
+          btn.textContent=lang()==='de'?'Kopiert':'Copied';
+          if(timer) clearTimeout(timer);
+          timer=setTimeout(reset,2200);
+        }
+        function fail(){status.textContent=lang()==='de'?'Kopieren fehlgeschlagen':'Copy failed';}
+        if(navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(text).then(done,function(){ if(fallback(text)) done(); else fail(); });
+        } else if(fallback(text)) done(); else fail();
+      });
+      window.__copyReset=reset;
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var KEY='idun_lang';
+      function apply(l){
+        l=(l==='de')?'de':'en';
+        document.documentElement.lang=l;
+        document.querySelectorAll('[data-de][data-en]').forEach(function(el){
+          el.innerHTML=el.getAttribute('data-'+l);
+        });
+        var b=document.getElementById('langBtn');
+        if(b){b.textContent=(l==='de')?'EN':'DE'; b.setAttribute('aria-pressed', l==='en');}
+        if(window.__copyReset) window.__copyReset();
+        if(window.__renderIntro) window.__renderIntro();
+        document.title=(l==='de')?'Idun — IDUN-40 Neon-Agent-Konsole':'Idun — IDUN-40 Neon Agent Console';
+      }
+      document.getElementById('langBtn').addEventListener('click', function(){
+        var cur=document.documentElement.lang==='en'?'de':'en';
+        localStorage.setItem(KEY,cur);
+        apply(cur);
+      });
+      apply(localStorage.getItem(KEY)||'en');
+    })();
   </script>
 </body>
 </html>
