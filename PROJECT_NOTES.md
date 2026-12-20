@@ -1,9 +1,26 @@
 # PROJECT_NOTES — qapdex-maker.github.io (Portal + msgraph/react)
 
-Stand: 2026-10-07 (Cloud-Skizzen-404 behoben, Push-Tip `a6d48d2`).
-Letztes Push-Tip: `a6d48d2`; lokaler und remote `main` waren nach dem Push identisch.
-Ältere Sessions: `macrohard/SESSION-2026-09-26.md` (Protokoll).
+Stand: 2026-12-19 (zusätzlich zum 2026-10-07-Stand). Letzter Push-Tip am 19.12.:
+keiner — die lokalen Commits `c1f43a1` sind noch nicht gepusht; GitHub lehnt
+mit 401 ab. Ältere Sessions: `macrohard/SESSION-2026-09-26.md` (Protokoll).
 Detaillierter Fahrplan + tiefe Bereiche: siehe ROADMAP.md (im Repo-Root).
+
+## Session 2026-12-19 — `/idun/` Landing + Push-Blocker
+
+- `c1f43a1` lokal: `/idun/` Landing mit Install-Snippet, `387 Tests`,
+  `17 Provider`, CI/GitMCP-Links, 4 Booth-Deep-Links (`playground.html`,
+  `matrix_app.html`, `matrix.html`, `diff.html`), Footer mit `/llms.txt`,
+  `/expo/`, GitMCP-Links; `llms.txt` neu; `expo/EXPO2027_ZUKUNFT.md`
+  überführt/aktualisiert.
+- Lokal über HTTP geprüft: 1 Landing, 4 Stationen, 1 llms-Link. `deploy-hygiene`
+  grün, `node --test` 6/6. `check-docs.sh` scheitert an einem unabhängigen
+  macrohard-Testzahl-Fehler (Doku 347 vs. real 46/44307), nicht an diesen
+  Änderungen.
+- GitHub-Push am 19.12. versucht (Site `main`): 401 „Invalid username or
+  token“; nichts gepusht. Der `GITHUB_MCP_TOKEN` in `/opt/data/.env` ist nicht
+  Git-fähig/ungültig. Neuer Git-fähiger PAT nötig.
+- Nächster Schritt: neuen Git-fähigen Token hinterlegen, Site `main` pushen;
+  dann PyPI 1.0.35 (idun-sdk) nach GitHub-Push/Bescheid.
 
 ## Datenquellen (msgraph/react)
 - **Specs + Type-Mappings**: `qapdex-maker/metadata` (Branch `main`, ~4 MB) — nur
