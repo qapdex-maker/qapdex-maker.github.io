@@ -27,7 +27,7 @@ Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 13 
 | 3 | idun console | Self-hosted App | live | `idun/` |
 | 4 | Graph Metadata Hub | Microsoft | live | `msgraph/react/` |
 | 5 | dotnet-skills | Dev Tools | live | https://github.com/qapdex-maker/dotnet-skills |
-| 6 | ubuntu-termux | Dev Tools | live | https://github.com/qapdex-maker/ubuntu-termux |
+| 6 | Termux-Ubuntu-LTS | Dev Tools | live | https://github.com/qapdex-maker/Termux-Ubuntu-LTS |
 | 7 | antigravity-cli-termux | Dev Tools | live | https://github.com/qapdex-maker/Antigravity-Termux-CLI |
 | 8 | CatPop | Meme / Token | live | `catpop/` |
 | 9 | PEPEMEME | Meme / Token | live | https://linktr.ee/PEPEMEM |
