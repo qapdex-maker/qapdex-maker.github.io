@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="de" data-theme="default">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ring (RNG) — Solana Meme Token | qapdex-maker</title>
-<meta name="description" content="Ring (RNG) ist ein Solana-Memecoin in der Heaven-Pair. Seite mit echten DexTools-Daten: Preis, Liquidität, Halter, Pool und Kaufweg."/>
-<meta name="theme-color" content="#f4efe2"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<meta name="description" content="Ring (RNG) ist ein Solana-Memecoin in der Heaven-Pair. Seite mit echten DexTools-Daten: Preis, Liquidität, Halter, Pool und Kaufweg.">
+<meta name="theme-color" content="#f4efe2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f4efe2;
@@ -90,6 +90,11 @@
   .theme-btn{display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:2px solid var(--ink); border-radius:999px; padding:8px 12px; font-family:var(--font-mono); font-size:11.5px; font-weight:600; text-transform:uppercase; cursor:pointer; box-shadow:var(--shadow-sm)}
   .theme-btn:hover{transform:translate(-1px,-1px); box-shadow:var(--shadow)}
   .theme-btn .sw{width:14px; height:14px; border-radius:50%; border:2px solid var(--ink); background:var(--yellow)}
+  .lang-switch{display:inline-flex; align-items:center; gap:0; border:2px solid var(--ink); border-radius:999px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow-sm)}
+  .lang-switch button{border:0; background:transparent; color:var(--muted); padding:8px 11px; font-family:var(--font-mono); font-size:11.5px; font-weight:600; cursor:pointer; transition:background .15s ease, color .15s ease}
+  .lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+  .lang-switch button:hover{background:var(--yellow-2)}
+  .lang-switch button[aria-pressed="true"]:hover{background:var(--ink)}
 
   /* ---------- Hero ---------- */
   .hero{position:relative; padding:58px 0 44px; overflow:hidden}
@@ -304,30 +309,30 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
+<a class="skip" href="#main" data-de="Zum Inhalt springen" data-en="Skip to content">Zum Inhalt springen</a>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
     <div class="ticker-group">
-      <span><i class="dot"></i></span><span><b>$RNG</b> Ring</span>
-      <span>Preis <b>$0.000002041</b></span>
-      <span>Liquidität <b>$6.35K</b></span>
-      <span>Halter <b>3</b></span>
-      <span>24H Vol <b class="hl">$0</b></span>
-      <span>MCap <b>$3.18K</b></span>
-      <span>DEXTscore <b>20/100</b></span>
-      <span>Pool-Alter <b>1J 4M</b></span>
+      <span><i class="dot"></i></span><span data-de="&lt;b&gt;$RNG&lt;/b&gt; Ring" data-en="&lt;b&gt;$RNG&lt;/b&gt; Ring" data-html="1"><b>$RNG</b> Ring</span>
+      <span data-de="Preis &lt;b&gt;$0.000002041&lt;/b&gt;" data-en="Price &lt;b&gt;$0.000002041&lt;/b&gt;" data-html="1">Preis <b>$0.000002041</b></span>
+      <span data-de="Liquidität &lt;b&gt;$6.35K&lt;/b&gt;" data-en="Liquidity &lt;b&gt;$6.35K&lt;/b&gt;" data-html="1">Liquidität <b>$6.35K</b></span>
+      <span data-de="Halter &lt;b&gt;3&lt;/b&gt;" data-en="Holders &lt;b&gt;3&lt;/b&gt;" data-html="1">Halter <b>3</b></span>
+      <span data-de='24H Vol &lt;b class="hl"&gt;$0&lt;/b&gt;' data-en='24H Vol &lt;b class="hl"&gt;$0&lt;/b&gt;' data-html="1">24H Vol <b class="hl">$0</b></span>
+      <span data-de="MCap &lt;b&gt;$3.18K&lt;/b&gt;" data-en="MCap &lt;b&gt;$3.18K&lt;/b&gt;" data-html="1">MCap <b>$3.18K</b></span>
+      <span data-de="DEXTscore &lt;b&gt;20/100&lt;/b&gt;" data-en="DEXTscore &lt;b&gt;20/100&lt;/b&gt;" data-html="1">DEXTscore <b>20/100</b></span>
+      <span data-de="Pool-Alter &lt;b&gt;1J 4M&lt;/b&gt;" data-en="Pool age &lt;b&gt;1J 4M&lt;/b&gt;" data-html="1">Pool-Alter <b>1J 4M</b></span>
       <span>Heaven / Solana</span>
     </div>
     <div class="ticker-group">
-      <span><i class="dot"></i></span><span><b>$RNG</b> Ring</span>
-      <span>Preis <b>$0.000002041</b></span>
-      <span>Liquidität <b>$6.35K</b></span>
-      <span>Halter <b>3</b></span>
-      <span>24H Vol <b class="hl">$0</b></span>
-      <span>MCap <b>$3.18K</b></span>
-      <span>DEXTscore <b>20/100</b></span>
-      <span>Pool-Alter <b>1J 4M</b></span>
+      <span><i class="dot"></i></span><span data-de="&lt;b&gt;$RNG&lt;/b&gt; Ring" data-en="&lt;b&gt;$RNG&lt;/b&gt; Ring" data-html="1"><b>$RNG</b> Ring</span>
+      <span data-de="Preis &lt;b&gt;$0.000002041&lt;/b&gt;" data-en="Price &lt;b&gt;$0.000002041&lt;/b&gt;" data-html="1">Preis <b>$0.000002041</b></span>
+      <span data-de="Liquidität &lt;b&gt;$6.35K&lt;/b&gt;" data-en="Liquidity &lt;b&gt;$6.35K&lt;/b&gt;" data-html="1">Liquidität <b>$6.35K</b></span>
+      <span data-de="Halter &lt;b&gt;3&lt;/b&gt;" data-en="Holders &lt;b&gt;3&lt;/b&gt;" data-html="1">Halter <b>3</b></span>
+      <span data-de='24H Vol &lt;b class="hl"&gt;$0&lt;/b&gt;' data-en='24H Vol &lt;b class="hl"&gt;$0&lt;/b&gt;' data-html="1">24H Vol <b class="hl">$0</b></span>
+      <span data-de="MCap &lt;b&gt;$3.18K&lt;/b&gt;" data-en="MCap &lt;b&gt;$3.18K&lt;/b&gt;" data-html="1">MCap <b>$3.18K</b></span>
+      <span data-de="DEXTscore &lt;b&gt;20/100&lt;/b&gt;" data-en="DEXTscore &lt;b&gt;20/100&lt;/b&gt;" data-html="1">DEXTscore <b>20/100</b></span>
+      <span data-de="Pool-Alter &lt;b&gt;1J 4M&lt;/b&gt;" data-en="Pool age &lt;b&gt;1J 4M&lt;/b&gt;" data-html="1">Pool-Alter <b>1J 4M</b></span>
       <span>Heaven / Solana</span>
     </div>
   </div>
@@ -341,14 +346,18 @@
     </a>
     <nav class="main" aria-label="Hauptnavigation">
       <a href="#lore">Lore</a>
-      <a href="#data">Daten</a>
+      <a href="#data" data-de="Daten" data-en="Data">Daten</a>
       <a href="#pool">Pool</a>
-      <a href="#buy">Kauf</a>
+      <a href="#buy" data-de="Kauf" data-en="Buy">Kauf</a>
       <a class="nav-cta" href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">DexTools <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Farbschema wechseln">
       <span class="sw" aria-hidden="true"></span><span class="label" id="themeLabel">Default</span>
     </button>
+    <div class="lang-switch" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang-btn="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
@@ -361,28 +370,31 @@
           <span class="line">Still</span>
           <span class="line mark">Ringing.</span>
         </h1>
-        <p class="lead">
+        <p class="lead" data-de="
+          &lt;strong&gt;Ring (RNG)&lt;/strong&gt; ist ein Meme-Token in der Heaven-Pair auf Solana: ein Jahr und vier Monate Pool-Alter,
+          drei Halter, 53 Transaktionen. Kein Rennen, keine Story von gestern — ein Token, der einfach weiterläuft.
+        " data-en="&lt;strong&gt;Ring (RNG)&lt;/strong&gt; is a memecoin in the Heaven pair on Solana: a pool age of one year and four months, three holders, 53 transactions. No race, no yesterday's story — a token that simply keeps running." data-html="1">
           <strong>Ring (RNG)</strong> ist ein Meme-Token in der Heaven-Pair auf Solana: ein Jahr und vier Monate Pool-Alter,
           drei Halter, 53 Transaktionen. Kein Rennen, keine Story von gestern — ein Token, der einfach weiterläuft.
         </p>
         <div class="hero-ctas">
-          <a class="btn primary" href="#data">Daten ansehen <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn" href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">Auf DexTools öffnen <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn primary" href="#data" data-de='Daten ansehen &lt;span class="arr" aria-hidden="true"&gt;↓&lt;/span&gt;' data-en='View data &lt;span class="arr" aria-hidden="true"&gt;↓&lt;/span&gt;' data-html="1">Daten ansehen <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer" data-de='Auf DexTools öffnen &lt;span class="arr" aria-hidden="true"&gt;↗&lt;/span&gt;' data-en='Open on DexTools &lt;span class="arr" aria-hidden="true"&gt;↗&lt;/span&gt;' data-html="1">Auf DexTools öffnen <span class="arr" aria-hidden="true">↗</span></a>
         </div>
         <div class="ca-bar">
           <span class="tag">MINT</span>
           <code id="mintText">GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777</code>
-          <button class="btn small" id="copyMint" type="button">Kopieren</button>
+          <button class="btn small" id="copyMint" type="button" data-de="Kopieren" data-en="Copy">Kopieren</button>
         </div>
       </div>
 
       <aside class="data-card" aria-label="Ring Token-Daten">
         <div class="head">
-          <span class="k">Token-Daten · Live</span>
+          <span class="k" data-de="Token-Daten · Live" data-en="Token data · Live">Token-Daten · Live</span>
           <span class="live"><i aria-hidden="true"></i> Solana</span>
         </div>
         <div class="price-wrap">
-          <div class="label">Preis (DexTools)</div>
+          <div class="label" data-de="Preis (DexTools)" data-en="Price (DexTools)">Preis (DexTools)</div>
           <div class="value">$0.000002041</div>
           <div class="sub">
             <span>24H <b class="down">0%</b></span>
@@ -393,14 +405,14 @@
         <div class="rows">
           <div class="row"><span class="k">Circulating Supply</span><span class="v">1.00B RNG</span></div>
           <div class="row"><span class="k">Total Supply</span><span class="v">1.00B RNG</span></div>
-          <div class="row"><span class="k">Halter</span><span class="v">3</span></div>
+          <div class="row"><span class="k" data-de="Halter" data-en="Holders">Halter</span><span class="v">3</span></div>
           <div class="row"><span class="k">Pooled SOL</span><span class="v">2.00K</span></div>
           <div class="row"><span class="k">Pooled RNG</span><span class="v">999.99M</span></div>
           <div class="row"><span class="k">Total TX</span><span class="v">53</span></div>
           <div class="row"><span class="k">DEXTscore</span><span class="v">20 / 100</span></div>
         </div>
         <div class="foot">
-          <span>Stand: 24.12.2026</span>
+          <span data-de="Stand: 24.12.2026" data-en="As of: 24.12.2026">Stand: 24.12.2026</span>
           <a href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">DexTools ↗</a>
         </div>
       </aside>
@@ -410,28 +422,28 @@
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span class="k">Preis</span><span class="v">$0.000002041</span><span class="sep"></span>
-        <span class="k">Liquidität</span><span class="v">$6.35K</span><span class="sep"></span>
+        <span class="k" data-de="Preis" data-en="Price">Preis</span><span class="v">$0.000002041</span><span class="sep"></span>
+        <span class="k" data-de="Liquidität" data-en="Liquidity">Liquidität</span><span class="v">$6.35K</span><span class="sep"></span>
         <span class="k">Market Cap</span><span class="v">$3.18K</span><span class="sep"></span>
-        <span class="k">Halter</span><span class="v">3</span><span class="sep"></span>
+        <span class="k" data-de="Halter" data-en="Holders">Halter</span><span class="v">3</span><span class="sep"></span>
         <span class="k">Supply</span><span class="v">1.00B</span><span class="sep"></span>
         <span class="k">Pooled SOL</span><span class="v">2.00K</span><span class="sep"></span>
         <span class="k">Pooled RNG</span><span class="v">999.99M</span><span class="sep"></span>
-        <span class="k">TX gesamt</span><span class="v">53</span><span class="sep"></span>
+        <span class="k" data-de="TX gesamt" data-en="Total tx">TX gesamt</span><span class="v">53</span><span class="sep"></span>
         <span class="k">DEXTscore</span><span class="v">20/100</span><span class="sep"></span>
-        <span class="k">Pool-Alter</span><span class="v">1J 4M</span><span class="sep"></span>
+        <span class="k" data-de="Pool-Alter" data-en="Pool age">Pool-Alter</span><span class="v">1J 4M</span><span class="sep"></span>
       </div>
       <div class="marquee-group">
-        <span class="k">Preis</span><span class="v">$0.000002041</span><span class="sep"></span>
-        <span class="k">Liquidität</span><span class="v">$6.35K</span><span class="sep"></span>
+        <span class="k" data-de="Preis" data-en="Price">Preis</span><span class="v">$0.000002041</span><span class="sep"></span>
+        <span class="k" data-de="Liquidität" data-en="Liquidity">Liquidität</span><span class="v">$6.35K</span><span class="sep"></span>
         <span class="k">Market Cap</span><span class="v">$3.18K</span><span class="sep"></span>
-        <span class="k">Halter</span><span class="v">3</span><span class="sep"></span>
+        <span class="k" data-de="Halter" data-en="Holders">Halter</span><span class="v">3</span><span class="sep"></span>
         <span class="k">Supply</span><span class="v">1.00B</span><span class="sep"></span>
         <span class="k">Pooled SOL</span><span class="v">2.00K</span><span class="sep"></span>
         <span class="k">Pooled RNG</span><span class="v">999.99M</span><span class="sep"></span>
-        <span class="k">TX gesamt</span><span class="v">53</span><span class="sep"></span>
+        <span class="k" data-de="TX gesamt" data-en="Total tx">TX gesamt</span><span class="v">53</span><span class="sep"></span>
         <span class="k">DEXTscore</span><span class="v">20/100</span><span class="sep"></span>
-        <span class="k">Pool-Alter</span><span class="v">1J 4M</span><span class="sep"></span>
+        <span class="k" data-de="Pool-Alter" data-en="Pool age">Pool-Alter</span><span class="v">1J 4M</span><span class="sep"></span>
       </div>
     </div>
   </div>
@@ -440,38 +452,38 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="eyebrow">Lore / Was ist Ring?</span>
-          <h2>Ein Meme-Coin,<br>der weiterläuft.</h2>
+          <span class="eyebrow" data-de="Lore / Was ist Ring?" data-en="Lore / What is Ring?">Lore / Was ist Ring?</span>
+          <h2 data-de="Ein Meme-Coin,&lt;br&gt;der weiterläuft." data-en="A memecoin&lt;br&gt;that keeps running." data-html="1">Ein Meme-Coin,<br>der weiterläuft.</h2>
         </div>
-        <p>Ring ist weniger ein Rennen als ein Fundstück: ein alter Pool, eine winzige Community und ein Preis, der klein genug ist, um nebenbei zu existieren.</p>
-        <span class="tag">Status: still</span>
+        <p data-de="Ring ist weniger ein Rennen als ein Fundstück: ein alter Pool, eine winzige Community und ein Preis, der klein genug ist, um nebenbei zu existieren." data-en="Ring is less a race than a find: an old pool, a tiny community and a price small enough to exist alongside everything else.">Ring ist weniger ein Rennen als ein Fundstück: ein alter Pool, eine winzige Community und ein Preis, der klein genug ist, um nebenbei zu existieren.</p>
+        <span class="tag" data-de="Status: still" data-en="Status: quiet">Status: still</span>
       </div>
 
       <div class="panels">
         <article class="panel a reveal">
           <div class="ph"><span>Panel 01 · Pool</span><span class="n">1J 4M</span></div>
           <div class="pb">
-            <div class="big">ein Jahr und<br>viertel<small>Pool-Alter in Heaven</small></div>
-            <p>Die Heaven-Pair ist länger am Leben als die meisten Meme-Kurse. Während Tokens nach Tagen wieder verschwinden, läuft dieser Pool seit über einem Jahr.</p>
-            <div class="quote">Datenpunkt: Pool-Alter 1 Jahr 4 Monate.</div>
+            <div class="big" data-de="ein Jahr und&lt;br&gt;viertel&lt;small&gt;Pool-Alter in Heaven&lt;/small&gt;" data-en="one year and&lt;br&gt;a quarter&lt;small&gt;Pool age in Heaven&lt;/small&gt;" data-html="1">ein Jahr und<br>viertel<small>Pool-Alter in Heaven</small></div>
+            <p data-de="Die Heaven-Pair ist länger am Leben als die meisten Meme-Kurse. Während Tokens nach Tagen wieder verschwinden, läuft dieser Pool seit über einem Jahr." data-en="The Heaven pair has been alive longer than most memecoin trends. While tokens disappear after days, this pool has been running for over a year.">Die Heaven-Pair ist länger am Leben als die meisten Meme-Kurse. Während Tokens nach Tagen wieder verschwinden, läuft dieser Pool seit über einem Jahr.</p>
+            <div class="quote" data-de="Datenpunkt: Pool-Alter 1 Jahr 4 Monate." data-en="Data point: pool age 1 year 4 months.">Datenpunkt: Pool-Alter 1 Jahr 4 Monate.</div>
           </div>
         </article>
 
         <article class="panel b reveal">
           <div class="ph"><span>Panel 02 · Community</span><span class="n">3</span></div>
           <div class="pb">
-            <div class="big">drei<br>Halter<small>und keine davon ist ein Bot mit 10.000 Followern</small></div>
+            <div class="big" data-de="drei&lt;br&gt;Halter&lt;small&gt;und keine davon ist ein Bot mit 10.000 Followern&lt;/small&gt;" data-en="three&lt;br&gt;holders&lt;small&gt;and none of them is a bot with 10,000 followers&lt;/small&gt;" data-html="1">drei<br>Halter<small>und keine davon ist ein Bot mit 10.000 Followern</small></div>
             <p>Drei Adressen halten den Token. Das ist wenig für einen Token mit einer Million Units im Supply — und genau das ist der Witz: eine Community aus drei, die weiterliest.</p>
-            <div class="quote">Datenpunkt: 3 Halter on-chain.</div>
+            <div class="quote" data-de="Datenpunkt: 3 Halter on-chain." data-en="Data point: 3 on-chain holders.">Datenpunkt: 3 Halter on-chain.</div>
           </div>
         </article>
 
         <article class="panel c reveal">
-          <div class="ph"><span>Panel 03 · Transaktionen</span><span class="n">53</span></div>
+          <div class="ph"><span data-de="Panel 03 · Transaktionen" data-en="Panel 03 · Transactions">Panel 03 · Transaktionen</span><span class="n">53</span></div>
           <div class="pb">
-            <div class="big">53<br>TX<small>24H Volumen: $0</small></div>
-            <p>53 Transaktionen insgesamt, null Dollar Volumen in den letzten 24 Stunden. Kein Crusher, keine Welle — ein stiller Kandidat auf einer alten Route.</p>
-            <div class="quote">Datenpunkt: 53 Total TX, 24H Volume $0.</div>
+            <div class="big" data-de="53&lt;br&gt;TX&lt;small&gt;24H Volumen: $0&lt;/small&gt;" data-en="53&lt;br&gt;TX&lt;small&gt;24H Volume: $0&lt;/small&gt;" data-html="1">53<br>TX<small>24H Volumen: $0</small></div>
+            <p data-de="53 Transaktionen insgesamt, null Dollar Volumen in den letzten 24 Stunden. Kein Crusher, keine Welle — ein stiller Kandidat auf einer alten Route." data-en="53 transactions in total, zero dollars of volume in the last 24 hours. No crusher, no wave — a quiet candidate on an old route.">53 Transaktionen insgesamt, null Dollar Volumen in den letzten 24 Stunden. Kein Crusher, keine Welle — ein stiller Kandidat auf einer alten Route.</p>
+            <div class="quote" data-de="Datenpunkt: 53 Total TX, 24H Volume $0." data-en="Data point: 53 total tx, 24H volume $0.">Datenpunkt: 53 Total TX, 24H Volume $0.</div>
           </div>
         </article>
       </div>
@@ -482,81 +494,81 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="eyebrow">Datenpanorama</span>
-          <h2>Die Zahlen<br>wie sie sind.</h2>
+          <span class="eyebrow" data-de="Datenpanorama" data-en="Data panorama">Datenpanorama</span>
+          <h2 data-de="Die Zahlen&lt;br&gt;wie sie sind." data-en="The numbers,&lt;br&gt;as they are." data-html="1">Die Zahlen<br>wie sie sind.</h2>
         </div>
-        <p>Alle Werte aus dem DexTools-Pair-Explorer für die Heaven-Pair. Keine erfundenen Metrics, keine Platzhalter — nur der aktuelle Stand.</p>
-        <span class="tag">Stand 24.12.2026</span>
+        <p data-de="Alle Werte aus dem DexTools-Pair-Explorer für die Heaven-Pair. Keine erfundenen Metrics, keine Platzhalter — nur der aktuelle Stand." data-en="All values from the DexTools pair explorer for the Heaven pair. No invented metrics, no placeholders — just the current state.">Alle Werte aus dem DexTools-Pair-Explorer für die Heaven-Pair. Keine erfundenen Metrics, keine Platzhalter — nur der aktuelle Stand.</p>
+        <span class="tag" data-de="Stand 24.12.2026" data-en="As of 24.12.2026">Stand 24.12.2026</span>
       </div>
 
       <div class="grid-4">
         <article class="card blue reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 7-8"/><path d="M16 3h5v5"/></svg></div>
-          <h3>Preis</h3>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 7-8"></path><path d="M16 3h5v5"></path></svg></div>
+          <h3 data-de="Preis" data-en="Price">Preis</h3>
           <div class="num">$0.000002041</div>
-          <p class="desc">DexTools-Preiseinheit in USD. 24H-Änderung: 0%.</p>
+          <p class="desc" data-de="DexTools-Preiseinheit in USD. 24H-Änderung: 0%." data-en="DexTools price unit in USD. 24H change: 0%.">DexTools-Preiseinheit in USD. 24H-Änderung: 0%.</p>
           <div class="foot"><span>DexTools</span><span>USD</span></div>
         </article>
 
         <article class="card yellow reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M7 17V9l5 4 5-7"/></svg></div>
-          <h3>Liquidität</h3>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"></path><path d="M7 17V9l5 4 5-7"></path></svg></div>
+          <h3 data-de="Liquidität" data-en="Liquidity">Liquidität</h3>
           <div class="num">$6.35K</div>
-          <p class="desc">Pooled in der Heaven-Pair: 2.00K SOL und 999.99M RNG.</p>
+          <p class="desc" data-de="Pooled in der Heaven-Pair: 2.00K SOL und 999.99M RNG." data-en="Pooled in the Heaven pair: 2.00K SOL and 999.99M RNG.">Pooled in der Heaven-Pair: 2.00K SOL und 999.99M RNG.</p>
           <div class="foot"><span>Heaven</span><span>Solana</span></div>
         </article>
 
         <article class="card pink reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 10h8M8 14h8"/></svg></div>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M8 10h8M8 14h8"></path></svg></div>
           <h3>Market Cap</h3>
           <div class="num">$3.18K</div>
-          <p class="desc">Basiert auf 1.00B RNG Gesamtumlauf. 24H-Änderung: 0%.</p>
+          <p class="desc" data-de="Basiert auf 1.00B RNG Gesamtumlauf. 24H-Änderung: 0%." data-en="Based on 1.00B RNG total supply. 24H change: 0%.">Basiert auf 1.00B RNG Gesamtumlauf. 24H-Änderung: 0%.</p>
           <div class="foot"><span>DexTools</span><span>USD</span></div>
         </article>
 
         <article class="card green reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 010 5.8M18 20c0-2.8-1.2-4.7-3-5.6"/></svg></div>
-          <h3>Halter</h3>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 5.5a3 3 0 010 5.8M18 20c0-2.8-1.2-4.7-3-5.6"></path></svg></div>
+          <h3 data-de="Halter" data-en="Holders">Halter</h3>
           <div class="num">3</div>
-          <p class="desc">On-chain-Halter der RNG-Mint. Kein Booster, kein Bot-Konto.</p>
-          <div class="foot"><span>Solana</span><span>Wallet-Adressen</span></div>
+          <p class="desc" data-de="On-chain-Halter der RNG-Mint. Kein Booster, kein Bot-Konto." data-en="On-chain holders of the RNG mint. No booster, no bot account.">On-chain-Halter der RNG-Mint. Kein Booster, kein Bot-Konto.</p>
+          <div class="foot"><span>Solana</span><span data-de="Wallet-Adressen" data-en="Wallet addresses">Wallet-Adressen</span></div>
         </article>
       </div>
 
       <div class="grid-2" style="margin-top:20px">
         <article class="card dark reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
-          <h3>Supply &amp; Turnover</h3>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></div>
+          <h3 data-de="Supply &amp; Turnover" data-en="Supply &amp; turnover">Supply &amp; Turnover</h3>
           <div class="num" style="color:var(--yellow)">1.00B <small>RNG</small></div>
-          <p class="desc">Circulating und Total Supply sind beide 1.00B RNG — 100% davon im Umlauf. Pooled RNG liegt bei 999.99M.</p>
+          <p class="desc" data-de="Circulating und Total Supply sind beide 1.00B RNG — 100% davon im Umlauf. Pooled RNG liegt bei 999.99M." data-en="Circulating and total supply are both 1.00B RNG — 100% of it in circulation. Pooled RNG stands at 999.99M.">Circulating und Total Supply sind beide 1.00B RNG — 100% davon im Umlauf. Pooled RNG liegt bei 999.99M.</p>
           <div class="foot"><span>Total Supply</span><span>100.00% circ.</span></div>
         </article>
 
         <article class="card orange reveal">
-          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>DEXTscore &amp; Alt</h3>
+          <div class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+          <h3 data-de="DEXTscore &amp; Alt" data-en="DEXTscore &amp; age">DEXTscore &amp; Alt</h3>
           <div class="num">20 <small>/ 100</small></div>
-          <p class="desc">DexTools-Bewertung der Pair. Pool-Alter: 1 Jahr 4 Monate. Total TX: 53.</p>
-          <div class="foot"><span>Dextscore</span><span>Pool 1J 4M</span></div>
+          <p class="desc" data-de="DexTools-Bewertung der Pair. Pool-Alter: 1 Jahr 4 Monate. Total TX: 53." data-en="DexTools assessment of the pair. Pool age: 1 year 4 months. Total tx: 53.">DexTools-Bewertung der Pair. Pool-Alter: 1 Jahr 4 Monate. Total TX: 53.</p>
+          <div class="foot"><span data-de="Dextscore" data-en="DEXT score">Dextscore</span><span>Pool 1J 4M</span></div>
         </article>
       </div>
 
       <div style="margin-top:20px">
         <table class="data-table reveal">
-          <caption>Datenübersicht · Heaven-Pair · Solana</caption>
+          <caption data-de="Datenübersicht · Heaven-Pair · Solana" data-en="Data overview · Heaven pair · Solana">Datenübersicht · Heaven-Pair · Solana</caption>
           <thead>
-            <tr><th scope="col">Metrik</th><th scope="col">Wert</th><th scope="col">Hinweis</th></tr>
+            <tr><th scope="col" data-de="Metrik" data-en="Metric">Metrik</th><th scope="col" data-de="Wert" data-en="Value">Wert</th><th scope="col" data-de="Hinweis" data-en="Note">Hinweis</th></tr>
           </thead>
           <tbody>
-            <tr><td>Token</td><td>Ring (RNG)</td><td>Mint auf Solana</td></tr>
-            <tr><td>Preis</td><td class="num">$0.000002041</td><td>24H: 0%</td></tr>
-            <tr><td>Liquidität</td><td class="num">$6.35K</td><td>2.00K SOL / 999.99M RNG</td></tr>
-            <tr><td>Market Cap</td><td class="num">$3.18K</td><td>bei 1.00B Supply</td></tr>
+            <tr><td>Token</td><td>Ring (RNG)</td><td data-de="Mint auf Solana" data-en="Mint on Solana">Mint auf Solana</td></tr>
+            <tr><td data-de="Preis" data-en="Price">Preis</td><td class="num">$0.000002041</td><td>24H: 0%</td></tr>
+            <tr><td data-de="Liquidität" data-en="Liquidity">Liquidität</td><td class="num">$6.35K</td><td>2.00K SOL / 999.99M RNG</td></tr>
+            <tr><td>Market Cap</td><td class="num">$3.18K</td><td data-de="bei 1.00B Supply" data-en="at 1.00B supply">bei 1.00B Supply</td></tr>
             <tr><td>Circulating Supply</td><td class="num">1.00B RNG</td><td>100.00%</td></tr>
-            <tr><td>Halter</td><td class="num">3</td><td>On-chain-Adressen</td></tr>
+            <tr><td data-de="Halter" data-en="Holders">Halter</td><td class="num">3</td><td data-de="On-chain-Adressen" data-en="On-chain addresses">On-chain-Adressen</td></tr>
             <tr><td>Total TX</td><td class="num">53</td><td>24H Volume: $0</td></tr>
-            <tr><td>Pool-Alter</td><td class="num">1J 4M</td><td>Heaven-Pair</td></tr>
-            <tr><td>DEXTscore</td><td class="num">20 / 100</td><td>DexTools-Bewertung</td></tr>
+            <tr><td data-de="Pool-Alter" data-en="Pool age">Pool-Alter</td><td class="num">1J 4M</td><td data-de="Heaven-Pair" data-en="Heaven pair">Heaven-Pair</td></tr>
+            <tr><td>DEXTscore</td><td class="num">20 / 100</td><td data-de="DexTools-Bewertung" data-en="DexTools assessment">DexTools-Bewertung</td></tr>
           </tbody>
         </table>
       </div>
@@ -568,32 +580,32 @@
       <div class="sec-head reveal">
         <div>
           <span class="eyebrow">Pool / Pair</span>
-          <h2>Wo Ring<br>läuft.</h2>
+          <h2 data-de="Wo Ring&lt;br&gt;läuft." data-en="Where Ring&lt;br&gt;runs." data-html="1">Wo Ring<br>läuft.</h2>
         </div>
-        <p>Die echten Adressen für Mint und Heaven-Pair. Zum Prüfen, Kopieren und weitergehen — nicht nur zum Lesen.</p>
+        <p data-de="Die echten Adressen für Mint und Heaven-Pair. Zum Prüfen, Kopieren und weitergehen — nicht nur zum Lesen." data-en="The real addresses for the mint and the Heaven pair. For checking, copying and following through — not just reading.">Die echten Adressen für Mint und Heaven-Pair. Zum Prüfen, Kopieren und weitergehen — nicht nur zum Lesen.</p>
         <span class="tag">Heaven / Solana</span>
       </div>
 
       <div class="pool-box">
         <div class="pool-addresses">
           <div class="addr reveal">
-            <div class="lab"><span>Token-Mint</span><a href="https://solscan.io/token/GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777" target="_blank" rel="noopener noreferrer">SolScan ↗</a></div>
+            <div class="lab"><span data-de="Token-Mint" data-en="Token mint">Token-Mint</span><a href="https://solscan.io/token/GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777" target="_blank" rel="noopener noreferrer">SolScan ↗</a></div>
             <div class="val">
               <code id="mintCopy">GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777</code>
-              <button class="btn small copy" type="button" data-copy="GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777">Kopieren</button>
+              <button class="btn small copy" type="button" data-copy="GMTGj7zJruWJg4R63Q8eNR5jZDWBzjHjKPTyeZKSn777" data-de="Kopieren" data-en="Copy">Kopieren</button>
             </div>
           </div>
 
           <div class="addr reveal">
-            <div class="lab"><span>Heaven-Pair / Pool</span><a href="https://solscan.io/account/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">SolScan ↗</a></div>
+            <div class="lab"><span data-de="Heaven-Pair / Pool" data-en="Heaven pair / pool">Heaven-Pair / Pool</span><a href="https://solscan.io/account/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">SolScan ↗</a></div>
             <div class="val">
               <code id="pairCopy">HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW</code>
-              <button class="btn small copy" type="button" data-copy="HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW">Kopieren</button>
+              <button class="btn small copy" type="button" data-copy="HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" data-de="Kopieren" data-en="Copy">Kopieren</button>
             </div>
           </div>
 
           <div class="addr reveal" style="background:var(--yellow-2)">
-            <div class="lab"><span>DexTools Pair-Explorer</span><a href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">Öffnen ↗</a></div>
+            <div class="lab"><span data-de="DexTools Pair-Explorer" data-en="DexTools pair explorer">DexTools Pair-Explorer</span><a href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer" data-de="Öffnen ↗" data-en="Open ↗">Öffnen ↗</a></div>
             <div class="val">
               <code style="font-size:12.5px">dextools.io/app/solana/pair-explorer/HPrZ...yzeW</code>
             </div>
@@ -601,7 +613,7 @@
         </div>
 
         <aside class="pool-summary reveal" aria-label="Pool-Zusammenfassung">
-          <h3>Pool-Zustand</h3>
+          <h3 data-de="Pool-Zustand" data-en="Pool status">Pool-Zustand</h3>
           <div class="bars">
             <div class="bar">
               <div class="lab"><span>Pooled SOL</span><span>2.00K</span></div>
@@ -612,14 +624,14 @@
               <div class="track"><div class="fill" style="width:99.9%"></div></div>
             </div>
             <div class="bar">
-              <div class="lab"><span>RNG-Anteil im Pool</span><span>99.9997%</span></div>
+              <div class="lab"><span data-de="RNG-Anteil im Pool" data-en="RNG share in pool">RNG-Anteil im Pool</span><span>99.9997%</span></div>
               <div class="track"><div class="fill" style="width:88%"></div></div>
             </div>
           </div>
-          <p class="note">Die Pool-Balance ist extrem RNG-lastig. Das ist der Grund, warum der Tokenpreis so klein aussieht: viel Token, wenig SOL auf der anderen Seite.</p>
+          <p class="note" data-de="Die Pool-Balance ist extrem RNG-lastig. Das ist der Grund, warum der Tokenpreis so klein aussieht: viel Token, wenig SOL auf der anderen Seite." data-en="The pool balance is extremely RNG-heavy. That is why the token price looks so small: lots of tokens, little SOL on the other side.">Die Pool-Balance ist extrem RNG-lastig. Das ist der Grund, warum der Tokenpreis so klein aussieht: viel Token, wenig SOL auf der anderen Seite.</p>
           <div class="links">
             <a class="btn small light" href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">DexTools ↗</a>
-            <a class="btn small" style="background:var(--yellow)" href="https://solscan.io/account/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">Pool auf SolScan ↗</a>
+            <a class="btn small" style="background:var(--yellow)" href="https://solscan.io/account/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer" data-de="Pool auf SolScan ↗" data-en="Pool on SolScan ↗">Pool auf SolScan ↗</a>
           </div>
         </aside>
       </div>
@@ -630,51 +642,51 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="eyebrow">Quick Start / Kauf</span>
-          <h2>Vier Schritte<br>zum ersten Swap.</h2>
+          <span class="eyebrow" data-de="Quick Start / Kauf" data-en="Quick start / Buy">Quick Start / Kauf</span>
+          <h2 data-de="Vier Schritte&lt;br&gt;zum ersten Swap." data-en="Four steps&lt;br&gt;to your first swap." data-html="1">Vier Schritte<br>zum ersten Swap.</h2>
         </div>
-        <p>Ring läuft auf Solana. Du brauchst eine Solana-Wallet, etwas SOL und einen Weg zur Heaven-Pair — der Rest ist Klicken.</p>
-        <span class="tag">Kein Firmware-Update nötig</span>
+        <p data-de="Ring läuft auf Solana. Du brauchst eine Solana-Wallet, etwas SOL und einen Weg zur Heaven-Pair — der Rest ist Klicken." data-en="Ring runs on Solana. You need a Solana wallet, some SOL and a route to the Heaven pair — the rest is clicking.">Ring läuft auf Solana. Du brauchst eine Solana-Wallet, etwas SOL und einen Weg zur Heaven-Pair — der Rest ist Klicken.</p>
+        <span class="tag" data-de="Kein Firmware-Update nötig" data-en="No firmware update needed">Kein Firmware-Update nötig</span>
       </div>
 
       <div class="steps">
         <article class="step reveal">
           <div class="top">
             <span class="no" aria-hidden="true">01</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2h5v5"/><path d="M21 16l-9 9-9-9 9-9"/><path d="M15 5l5 5"/></svg></span>
+            <span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2h5v5"></path><path d="M21 16l-9 9-9-9 9-9"></path><path d="M15 5l5 5"></path></svg></span>
           </div>
-          <h3>Wallet einrichten</h3>
-          <p>Phantom oder Solflare installieren, neue Wallet anlegen und die Seed Phrase offline aufbewahren. Nichts davon gehört in einen Chat.</p>
+          <h3 data-de="Wallet einrichten" data-en="Set up a wallet">Wallet einrichten</h3>
+          <p data-de="Phantom oder Solflare installieren, neue Wallet anlegen und die Seed Phrase offline aufbewahren. Nichts davon gehört in einen Chat." data-en="Install Phantom or Solflare, create a new wallet and keep the seed phrase offline. None of it belongs in a chat.">Phantom oder Solflare installieren, neue Wallet anlegen und die Seed Phrase offline aufbewahren. Nichts davon gehört in einen Chat.</p>
           <div class="mini"><span>Solana</span><span>Phantom / Solflare</span></div>
         </article>
 
         <article class="step reveal">
           <div class="top">
             <span class="no" aria-hidden="true">02</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 7l14-3-2 14-12-2z"/></svg></span>
+            <span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 7l14-3-2 14-12-2z"></path></svg></span>
           </div>
-          <h3>Sol aufladen</h3>
-          <p>Kaufe SOL über eine börsenartige Plattform und schicke es an deine Wallet-Adresse. Für kleine Swaps reichen wenige Dollars — Gas ist hier billig.</p>
-          <div class="mini"><span>Netzwerk</span><span>SOL</span></div>
+          <h3 data-de="Sol aufladen" data-en="Fund with SOL">Sol aufladen</h3>
+          <p data-de="Kaufe SOL über eine börsenartige Plattform und schicke es an deine Wallet-Adresse. Für kleine Swaps reichen wenige Dollars — Gas ist hier billig." data-en="Buy SOL on an exchange-style platform and send it to your wallet address. For small swaps a few dollars are enough — gas is cheap here.">Kaufe SOL über eine börsenartige Plattform und schicke es an deine Wallet-Adresse. Für kleine Swaps reichen wenige Dollars — Gas ist hier billig.</p>
+          <div class="mini"><span data-de="Netzwerk" data-en="Network">Netzwerk</span><span>SOL</span></div>
         </article>
 
         <article class="step reveal">
           <div class="top">
             <span class="no" aria-hidden="true">03</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></span>
+            <span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"></path></svg></span>
           </div>
-          <h3>Dex öffnen</h3>
-          <p>Geh über den DexTools-Pair-Link auf die Heaven-Pair. Verbinden, Mint prüfen und den Ticker RNG suchen — nicht einen ähnlichen Namen.</p>
+          <h3 data-de="Dex öffnen" data-en="Open the DEX">Dex öffnen</h3>
+          <p data-de="Geh über den DexTools-Pair-Link auf die Heaven-Pair. Verbinden, Mint prüfen und den Ticker RNG suchen — nicht einen ähnlichen Namen." data-en="Go through the DexTools pair link to the Heaven pair. Connect, check the mint and look for the RNG ticker — not a similar name.">Geh über den DexTools-Pair-Link auf die Heaven-Pair. Verbinden, Mint prüfen und den Ticker RNG suchen — nicht einen ähnlichen Namen.</p>
           <div class="mini"><span>DEX</span><a href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">DexTools ↗</a></div>
         </article>
 
         <article class="step reveal">
           <div class="top">
             <span class="no" aria-hidden="true">04</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l3 4-3 4H7z"/><path d="M7 7l-2 5 2 5M17 7l2 5-2 5"/></svg></span>
+            <span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l3 4-3 4H7z"></path><path d="M7 7l-2 5 2 5M17 7l2 5-2 5"></path></svg></span>
           </div>
-          <h3>Swap &amp; verifizieren</h3>
-          <p>SOL gegen RNG tauschen, Slippage bewusst setzen, Transaktion bestätigen. Danach den Mint in der Wallet prüfen und laut mimen.</p>
+          <h3 data-de="Swap &amp; verifizieren" data-en="Swap &amp; verify">Swap &amp; verifizieren</h3>
+          <p data-de="SOL gegen RNG tauschen, Slippage bewusst setzen, Transaktion bestätigen. Danach den Mint in der Wallet prüfen und laut mimen." data-en="Swap SOL for RNG, set slippage deliberately, confirm the transaction. Then check the mint in your wallet and mumble about it.">SOL gegen RNG tauschen, Slippage bewusst setzen, Transaktion bestätigen. Danach den Mint in der Wallet prüfen und laut mimen.</p>
           <div class="mini"><span>Swap</span><span>SOL → RNG</span></div>
         </article>
       </div>
@@ -682,17 +694,19 @@
       <div style="margin-top:22px">
         <div class="callout reveal">
           <div>
-            <h3>Realitätscheck vor dem Klick.</h3>
-            <p>Diese Seite ist Meme-Content, keine Anlageempfehlung. Die Zahlen stammen aus DexTools/Solana und können sich jederzeit ändern. DEXTscore 20/100 ist eine Bewertung, keine Garantie. Prüfe Mint, Slippage und gebührenden Betrag, bevor du signierst.</p>
+            <h3 data-de="Realitätscheck vor dem Klick." data-en="Reality check before you click.">Realitätscheck vor dem Klick.</h3>
+            <p data-de="Diese Seite ist Meme-Content, keine Anlageempfehlung. Die Zahlen stammen aus DexTools/Solana und können sich jederzeit ändern. DEXTscore 20/100 ist eine Bewertung, keine Garantie. Prüfe Mint, Slippage und gebührenden Betrag, bevor du signierst." data-en="This page is meme content, not investment advice. The numbers come from DexTools/Solana and can change at any time. DEXTscore 20/100 is an assessment, not a guarantee. Check mint, slippage and the amount owed before you sign.">Diese Seite ist Meme-Content, keine Anlageempfehlung. Die Zahlen stammen aus DexTools/Solana und können sich jederzeit ändern. DEXTscore 20/100 ist eine Bewertung, keine Garantie. Prüfe Mint, Slippage und gebührenden Betrag, bevor du signierst.</p>
           </div>
           <div class="links">
-            <a class="btn" href="#data">Daten prüfen</a>
+            <a class="btn" href="#data" data-de="Daten prüfen" data-en="Check data">Daten prüfen</a>
             <a class="btn primary" href="https://www.dextools.io/app/solana/pair-explorer/HPrZKRGVdp21QFnVJRKQgv3auy8tBaM2meYeuLVKyzeW" target="_blank" rel="noopener noreferrer">Auf DexTools ↗</a>
           </div>
         </div>
       </div>
 
-      <div class="disclaimer reveal" style="margin-top:22px">
+      <div class="disclaimer reveal" style="margin-top:22px" data-de="
+        &lt;strong&gt;Hinweis:&lt;/strong&gt; Dies ist eine fan-made Meme-Seite. Ring (RNG) ist ein Meme-Token; der Inhalt stellt keine Finanz-, Anlage- oder Rechtsberatung dar. Datenquelle: DexTools Pair-Explorer und Solana (Stand 24.12.2026). Alle Preise, Liquiditäten und Halterzahlen können ungenau oder veraltet sein. Investiere nur, was du verlieren kannst.
+      " data-en="&lt;strong&gt;Note:&lt;/strong&gt; This is a fan-made meme page. Ring (RNG) is a meme token; the content is not financial, investment or legal advice. Source: DexTools pair explorer and Solana (as of 24.12.2026). All prices, liquidity figures and holder counts may be inaccurate or outdated. Only invest what you can afford to lose." data-html="1">
         <strong>Hinweis:</strong> Dies ist eine fan-made Meme-Seite. Ring (RNG) ist ein Meme-Token; der Inhalt stellt keine Finanz-, Anlage- oder Rechtsberatung dar. Datenquelle: DexTools Pair-Explorer und Solana (Stand 24.12.2026). Alle Preise, Liquiditäten und Halterzahlen können ungenau oder veraltet sein. Investiere nur, was du verlieren kannst.
       </div>
     </div>
@@ -709,13 +723,13 @@
       <a href="/">Portal</a>
       <a href="/catpop/">CatPop</a>
       <a href="#lore">Lore</a>
-      <a href="#data">Daten</a>
-      <a href="#buy">Kauf</a>
+      <a href="#data" data-de="Daten" data-en="Data">Daten</a>
+      <a href="#buy" data-de="Kauf" data-en="Buy">Kauf</a>
       <a href="https://github.com/qapdex-maker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
     <div class="legal">
-      <span>© 2026 qapdex-maker — fan-made Meme-Seite.</span>
-      <span>Daten: DexTools / Solana · Stand 24.12.2026</span>
+      <span data-de="© 2026 qapdex-maker — fan-made Meme-Seite." data-en="© 2026 qapdex-maker — fan-made meme page.">© 2026 qapdex-maker — fan-made Meme-Seite.</span>
+      <span data-de="Daten: DexTools / Solana · Stand 24.12.2026" data-en="Data: DexTools / Solana · As of 24.12.2026">Daten: DexTools / Solana · Stand 24.12.2026</span>
     </div>
   </div>
 </footer>
@@ -748,7 +762,7 @@
   function copyText(text, btn){
     function done(){
       var old = btn.textContent;
-      btn.textContent = 'Kopiert!';
+      btn.textContent = root.lang === 'en' ? 'Copied!' : 'Kopiert!';
       btn.disabled = true;
       setTimeout(function(){ btn.textContent = old; btn.disabled = false; }, 1800);
     }
@@ -795,6 +809,46 @@
       var td = tr.children[i];
       if (td) td.setAttribute('data-label', th.textContent.trim());
     });
+  });
+
+  var LANG_KEY = 'rng_lang';
+  var DESCRIPTIONS = {
+    de: 'Ring (RNG) ist ein Solana-Memecoin in der Heaven-Pair. Seite mit echten DexTools-Daten: Preis, Liquidität, Halter, Pool und Kaufweg.',
+    en: 'Ring (RNG) is a Solana memecoin in the Heaven pair. Page with live DexTools data: price, liquidity, holders, pool and how to buy.'
+  };
+
+  function applyLang(lang, persist){
+    lang = lang === 'en' ? 'en' : 'de';
+    root.setAttribute('lang', lang);
+    document.querySelectorAll('[data-de][data-en]').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if (el.getAttribute('data-html') === '1' || el.children.length > 0) {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', DESCRIPTIONS[lang]);
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    var themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) themeBtn.setAttribute('aria-label', lang === 'en' ? 'Change color scheme' : 'Farbschema wechseln');
+    document.querySelectorAll('.data-table thead th').forEach(function(th, i){
+      document.querySelectorAll('.data-table tbody tr').forEach(function(tr){
+        var td = tr.children[i];
+        if (td) td.setAttribute('data-label', th.textContent.trim());
+      });
+    });
+    if (persist) { try { localStorage.setItem(LANG_KEY, lang); } catch(e) {} }
+  }
+
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(LANG_KEY); } catch(e) {}
+  applyLang(savedLang || 'de', false);
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang-btn'), true); });
   });
 
   var reveals = document.querySelectorAll('.reveal');
