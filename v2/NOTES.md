@@ -18,7 +18,7 @@ Die v2 ist eine separate Preview-Fassung unter `/v2/`. Sie wird nicht über die 
 
 ## 3. Inhalt / Daten
 
-Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 13 Einträge, 5 Kategorien, 12 `live` und 1 `soon`.
+Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 14 Einträge, 5 Kategorien, 13 `live` und 1 `soon`.
 
 | # | Name | Kategorie | Status | Link |
 | --- | --- | --- | --- | --- |
@@ -35,10 +35,11 @@ Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 13 
 | 11 | JSmol Workbench | Dev Tools | live | `jsmol/` |
 | 12 | Reaktions-Sandbox | Dev Tools | live | `jsmol/reaction.html` |
 | 13 | MakerOS | Self-hosted App | live | `macrohard/` |
+| 14 | Ring (RNG) | Meme / Token | live | `rng/` |
 
 Kategorien: Self-hosted App (3), Dev Tools (6), Meme / Token (2), Microsoft (1), Event (1).
 
-Statische Hero-Zahlen: 13 Projekte, 5 Kategorien, DE/EN. Sie sind bewusst hart codiert; bei neuen Einträgen müssen sie angepasst werden — auch in der Root-Leiste und im Hero-CTA.
+Statische Hero-Zahlen: 14 Projekte, 5 Kategorien, DE/EN. Sie sind bewusst hart codiert; bei neuen Einträgen müssen sie angepasst werden — auch in der Root-Leiste und im Hero-CTA.
 
 ## 4. Was gegenüber dem Draft behoben war
 
@@ -66,7 +67,7 @@ Die finale Fassung:
 
 ## 5. v2.1 — Redesign und Root-Integration
 
-- **Dunkler Hero & Orbit-Visual:** Der Hero ist jetzt ein dunkles Panel mit Grid, Glow und einem orbitalen `v2`-Core statt der früheren hellen Karten. Vier Pillen (13 Projekte, 5 Kategorien, 12 live, 1 geplant) und die Preview-Zeile sind positioniert, um auf 320–1440 px keine Überlappung zu erzeugen.
+- **Dunkler Hero & Orbit-Visual:** Der Hero ist jetzt ein dunkles Panel mit Grid, Glow und einem orbitalen `v2`-Core statt der früheren hellen Karten. Vier Pillen (14 Projekte, 5 Kategorien, 13 live, 1 geplant) und die Preview-Zeile sind positioniert, um auf 320–1440 px keine Überlappung zu erzeugen.
 - **„Neu in v2“-Section:** Eine eigene Feature-Section mit vier Karten (Filter, DE/EN, Responsiv, Ohne Build) macht die Version sichtbar. Die Navigation und der Footer haben einen neuen „Neu“-Eintrag.
 - **Farbige Kategorien:** Die Karten-Pills nutzen jetzt die Kategorie-Farben (Self-hosted App = red, Dev Tools = blue, Microsoft = lila, Meme / Token = orange, Event = teal).
 - **Kopie & Links:** Footer nennt „v2 Preview“, die visuelle „Entwurf“-Kennzeichnung ist durch „v2 Preview“ ersetzt; die Notizen wurden auf v2.1 aktualisiert.
@@ -79,8 +80,8 @@ Getestet mit Playwright/Chromium und HTTP-Prüfungen.
 
 ### v2-Index
 
-- Desktop 1440 px: 13 Karten, 6 Filter, Filter „Dev Tools“ zeigt 6 Karten, DE/EN-Wechsel funktioniert, keine Console-/Page-Errors.
-- Tablet 768 px und mobil 390 px: 13 Karten, kein horizontales Überlaufen; Hero und Orbit brücken sauber um.
+- Desktop 1440 px: 14 Karten, 6 Filter, Filter „Dev Tools“ zeigt 6 Karten, DE/EN-Wechsel funktioniert, keine Console-/Page-Errors.
+- Tablet 768 px und mobil 390 px: 14 Karten, kein horizontales Überlaufen; Hero und Orbit brücken sauber um.
 - Breiten 320, 360, 390, 600, 768, 900, 980 und 1440 px: `document.documentElement.scrollWidth == innerWidth` in allen getesteten Fällen.
 - Orbit-Pills und „Preview · 18.12.2026“: keine Überlappung auf 1440, 980, 768, 390 und 320 px.
 - Feature-Section: 4 Karten, deutsche Überschrift „Übersichtlicher. Einfacherer Sprachwechsel.“, Rechtschreibung „zwei-“ korrigiert.
@@ -101,7 +102,7 @@ Hinweis: Die Prüfung der Projektlinks deckt die wichtigsten internen Unterseite
 
 ## 7. Bekannte Limitierungen
 
-- 13 Karten in einer 3-spaltigen Grid erzeugen auf Desktop eine letzte Zeile mit einem Eintrag; kosmetisch.
+- 14 Karten in einer 3-spaltigen Grid erzeugen auf Desktop eine letzte Zeile mit einem Eintrag; kosmetisch.
 - Die Kategorie-Marquee ist dekorativ und schneidet auf Mobilgeräten bewusst ab.
 - Die Inhalte sind hart codiert; neue Projekte erfordern einen Edit von `index.html` und ggf. Anpassung der Hero-Zahlen.
 - Keine Analytics, Cookies, Auth oder serverseitige Funktionen.

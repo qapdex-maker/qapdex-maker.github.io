@@ -120,7 +120,7 @@
     <p class="lede">Die neue Portal-Fassung ist live unter <a href="index.html">/v2/</a>. Das Original läuft unverändert unter <a href="/">qapdex-maker.github.io</a>. Diese Notizen zeigen den Stand, was v2.1 neu ist, die Tests und die nächsten Schritte.</p>
     <div class="meta">
       <span class="pill live">Preview aktiv</span>
-      <span class="pill">13 Projekte</span>
+      <span class="pill">14 Projekte</span>
       <span class="pill">5 Kategorien</span>
       <span class="pill warn">1 Projekt geplant</span>
       <span class="pill">DE/EN</span>
@@ -132,7 +132,7 @@
     <h2>Kurzstatus</h2>
     <p>Die v2 ist eine eigenständige Preview unter <a href="index.html"><strong>/v2/</strong></a>. Die Original-Fassung (v1) bleibt auf dem Root-URL unangetastet. Der Preview enthält eine neu aufgebaute Kartenauflistung, Kategorie-Filter, eine vollständige DE/EN-Umschaltung, ein responsives Layout und die v2.1-Optimierung mit dunklem Hero, Orbit-Visual und neuen Feature-Cards.</p>
     <div class="grid">
-      <div class="card"><div class="t">Live</div><div class="d">12 Projekte sind als live markiert; die wichtigen Projekt- und Unterseiten wurden auf HTTP 200 geprüft.</div><div class="s live">Funktioniert</div></div>
+      <div class="card"><div class="t">Live</div><div class="d">13 Projekte sind als live markiert; die wichtigen Projekt- und Unterseiten wurden auf HTTP 200 geprüft.</div><div class="s live">Funktioniert</div></div>
       <div class="card"><div class="t">Geplant</div><div class="d">EXiL 126 ist als „geplant“ markiert; die Seite <a href="/exil/">exil/</a> existiert, der Inhalt ist noch nicht final.</div><div class="s soon">Offen</div></div>
       <div class="card"><div class="t">Preview</div><div class="d">Die Fassung ist als Entwurf markiert und sollte nicht als produktives Finale gelten. Das Original bleibt unverändert.</div><div class="s soon">Entwurf</div></div>
       <div class="card"><div class="t">v2.1</div><div class="d">Dunkler Hero mit Orbit-Visual, Feature-Section, farbige Kategorien und aktualisierte Notizen.</div><div class="s live">Neu</div></div>
@@ -153,7 +153,7 @@
   <section>
     <h2>Was gebaut ist</h2>
     <ul>
-      <li><strong>Projektliste:</strong> 13 Karten in fünf Kategorien, inklusive CatPop und PEPEMEME mit eigenen Beschreibungen.</li>
+      <li><strong>Projektliste:</strong> 14 Karten in fünf Kategorien, inklusive CatPop und PEPEMEME mit eigenen Beschreibungen.</li>
       <li><strong>Filter:</strong> Alle, Self-hosted App, Dev Tools, Microsoft, Meme / Token und Event. Die Filter aktualisieren die Karten ohne Seitenreload.</li>
       <li><strong>Sprache:</strong> DE/EN-Umschaltung für Karten und statische Textelemente; der Button zeigt den nächsten Sprachwechsel.</li>
       <li><strong>Responsiv:</strong> ein Spaltenlayout unter 600 px, zwei Spalten von 601–900 px, drei Spalten ab 901 px. Der Header ist unter 600 px nicht mehr sticky und bricht sauber um.</li>
@@ -165,8 +165,8 @@
   <section>
     <h2>Getestet am 18.12.2026</h2>
     <ul>
-      <li>Desktop 1440 px: 13 Karten, 6 Filter, Filter „Dev Tools“ zeigt 6 Karten, Sprachwechsel DE/EN funktioniert.</li>
-      <li>Tablet 768 px und mobil 390 px: 13 Karten, kein horizontales Überlaufen; der Hero bricht sauber um.</li>
+      <li>Desktop 1440 px: 14 Karten, 6 Filter, Filter „Dev Tools“ zeigt 6 Karten, Sprachwechsel DE/EN funktioniert.</li>
+      <li>Tablet 768 px und mobil 390 px: 14 Karten, kein horizontales Überlaufen; der Hero bricht sauber um.</li>
       <li>Breitesten getesteten Breiten: 320, 360, 390, 600, 768, 900, 980 und 1440 px — ohne horizontales Überlaufen.</li>
       <li>Orbit-Pills und „Preview · 18.12.2026“ sind auf allen getesteten Breiten ohne Überlappung; der v2-Core bleibt lesbar.</li>
       <li>Keine JavaScript-Console-Fehler und keine Page-Errors beim Laden.</li>
@@ -178,7 +178,7 @@
   <section>
     <h2>Bekannte Punkte / nächste Schritte</h2>
     <ul>
-      <li><strong>Asymmetrische letzte Zeile:</strong> 13 Karten in drei Spalten lassen auf Desktop eine letzte Zeile mit einem Eintrag. Das ist kosmetisch; alternativ count-basiertes Layout oder eine feste Card-Anzahl.</li>
+      <li><strong>Asymmetrische letzte Zeile:</strong> 14 Karten in drei Spalten lassen auf Desktop eine letzte Zeile mit einem Eintrag. Das ist kosmetisch; alternativ count-basiertes Layout oder eine feste Card-Anzahl.</li>
       <li><strong>Inhalte sind hart im JS:</strong> neue Projekte werden als Objekt im <code>pages</code>-Array in <code>index.html</code> ergänzt. Name, Kategorie, Status (<code>live</code>/<code>soon</code>), DE/EN-Beschreibung und Link sind Pflicht.</li>
       <li><strong>Marquee:</strong> die Kategorie-Leiste ist dekorativ und schneidet auf Mobilgeräten bewusst ab.</li>
       <li><strong>Keine Analytics/Cookies:</strong> der Preview trackt nichts und verlangt keine Login-Daten.</li>

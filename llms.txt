@@ -16,6 +16,7 @@
 - [macrohard](/macrohard/)
 - [Jmol](/jsmol/)
 - [MS Graph React](/msgraph/react/)
+- [Ring (RNG)](/rng/)
 
 ## Documentation
 

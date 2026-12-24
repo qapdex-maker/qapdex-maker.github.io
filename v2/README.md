@@ -13,7 +13,7 @@ Eigenständige Preview-Fassung des qapdex-Portals. Das Original (v1) läuft unve
 ## Status
 
 - **Typ:** Preview / Entwurf, nicht als produktives Finale markiert.
-- **Inhalt:** 13 Projekte (12 `live`, 1 `soon`), 5 Kategorien, 6 Filter.
+- **Inhalt:** 14 Projekte (13 `live`, 1 `soon`), 5 Kategorien, 6 Filter.
 - **v2.1:** dunkler Hero mit Orbit-Visual, „Neu in v2“-Feature-Section, farbige Kategorien, aktualisierte Navigation/Kopie und überarbeitete Notizen.
 - **Features:** Karten, Kategorie-Filter, DE/EN-Umschaltung, responsives Layout (1/2/3 Spalten), Link zurück zum Original und zu den Notizen.
 - **Deployment:** GitHub Pages, Ordner `/v2/`; der Root-Ordner bleibt inhaltlich unangetastet.
@@ -26,7 +26,7 @@ Die Root-Fassung (v1) verlinkt die v2 an drei Stellen:
 - Dritter CTA im Hero: „v2 Preview →“.
 - Footer-Link „v2 Preview“.
 
-Der Rest der Root-Seite bleibt unverändert. Die Root-Leiste und der CTA enthalten statische Zahlen (13 Projekte / 5 Kategorien); bei Änderungen an der Projektliste auch dort anpassen.
+Der Rest der Root-Seite bleibt unverändert. Die Root-Leiste und der CTA enthalten statische Zahlen (14 Projekte / 5 Kategorien); bei Änderungen an der Projektliste auch dort anpassen.
 
 ## Dateien
 
@@ -40,7 +40,7 @@ Der Rest der Root-Seite bleibt unverändert. Die Root-Leiste und der CTA enthalt
 ## Aktualisieren
 
 1. `index.html` öffnen und im `pages`-Array das neue Projekt ergänzen: `name`, `cat`, `status` (`live`/`soon`), `desc.de`, `desc.en`, `href`.
-2. Bei Änderungen an der Kartenzahl die statischen Zahlen im Hero und in der Root-Leiste anpassen (13/5 sind aktuell hart codiert).
+2. Bei Änderungen an der Kartenzahl die statischen Zahlen im Hero und in der Root-Leiste anpassen (14/5 sind aktuell hart codiert).
 3. Lokal prüfen: Seite öffnen, Filter und DE/EN testen, 320–1440 px prüfen, keine Console-Fehler prüfen.
 4. Änderungen committen und nach `main` pushen. GitHub Pages baut `/v2/` automatisch neu.
 5. Nach dem Build (ca. 30–60 Sekunden) `/v2/`, `notes.html` und `/` erneut prüfen.
