@@ -14,6 +14,6 @@
 - [ ] Selbst getestet (node --check, Live-Verifikation)
 - [ ] Dokumentation aktualisiert (falls relevant)
 - [ ] Keine neuen Console-Fehler
-- [ ] Tests grün (node tests/app.test.js)
+- [ ] Tests grün (`cd macrohard && npm test`)
 
 ## Screenshots (falls visuelle Änderung)

@@ -25,6 +25,21 @@ chk() { if [ "$2" = "$3" ]; then echo "  ok   $1"; else echo "  FAIL $1: Doku '$
 has()  { if [ "$2" -gt 0 ]; then echo "  ok   $1"; else echo "  FAIL $1"; fail=$((fail+1)); fi; }
 hasnt(){ if [ "$2" -eq 0 ]; then echo "  ok   $1"; else echo "  FAIL $1 ($2 Treffer im Code)"; fail=$((fail+1)); fi; }
 
+# node --test schreibt die Summe je nach Version als "# tests 347" (TAP)
+# oder "ℹ tests 347" (Spec-Reporter). Das alte Muster '^. tests' traf
+# ausserdem Dateizeilen wie "✖ tests/foo.test.mjs (30.12ms)". tail -1
+# nahm dann die Dauer, grep -oE '[0-9]+' machte daraus zwei Zahlen
+# (30 und 12) — gemeldet als real '30…' statt 347. Auf Node 24 steht
+# die Fehlerliste fehlgeschlagener Dateien NACH der Summenzeile, deshalb
+# reichte schon ein fehlendes node_modules fuer diese Falschzahl.
+count_node_tests() {
+  tr -d '\r' \
+    | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' \
+    | grep -E 'tests[[:space:]]+[0-9]+[[:space:]]*$' \
+    | tail -1 \
+    | grep -oE '[0-9]+$'
+}
+
 WF=.github/workflows/site-ci.yml
 # Nur Codezeilen: kein Kommentar, kein Leerzeichen-Praefix.
 code() { grep -vE '^\s*#' "$WF" | grep -vE '^\s*$'; }
@@ -34,19 +49,19 @@ R_V=$(grep -oE 'v2\.11\.[0-9]+' README.md | head -1 | tr -d 'v')
 chk "macrohard-Version" "$R_V" "$(grep -oE '"version": "2\.11\.[0-9]+"' macrohard/package.json | grep -oE '2\.11\.[0-9]+')"
 
 R_M=$(grep -oE 'npm test +# [0-9]+' README.md | grep -oE '[0-9]+$')
-REAL_M=$(cd macrohard && npm test 2>&1 | tr -d '\r' | grep -E '^. tests' | tail -1 | grep -oE '[0-9]+')
-chk "macrohard-Tests" "${R_M:-leer}" "$REAL_M"
+REAL_M=$(cd macrohard && npm test 2>&1 | count_node_tests)
+chk "macrohard-Tests" "${R_M:-leer}" "${REAL_M:-leer}"
 
 R_G=$(grep -oE 'deploy-hygiene-gate\.test\.mjs +# [0-9]+' README.md | grep -oE '[0-9]+$')
-REAL_G=$(node --test tests/deploy-hygiene-gate.test.mjs 2>&1 | tr -d '\r' | grep -E '^. tests' | tail -1 | grep -oE '[0-9]+')
-chk "Gate-Tests" "${R_G:-leer}" "$REAL_G"
+REAL_G=$(node --test tests/deploy-hygiene-gate.test.mjs 2>&1 | count_node_tests)
+chk "Gate-Tests" "${R_G:-leer}" "${REAL_G:-leer}"
 
 # Das Verzeichnis heisst 'tests/', nicht 'test/' — der erste Versuch dieser
 # Zeile suchte 'test/\\*' und fand nichts, meldete also 'leer' fuer eine Zahl,
 # die direkt daneben stand.
 R_S=$(grep -oE 'tests/\*\.test\.mjs +# [0-9]+' README.md | grep -oE '[0-9]+$')
-REAL_S=$(cd msgraph/react && node --test tests/*.test.mjs 2>&1 | tr -d '\r' | grep -E '^. tests' | tail -1 | grep -oE '[0-9]+')
-chk "msgraph-Tests" "${R_S:-leer}" "$REAL_S"
+REAL_S=$(cd msgraph/react && node --test tests/*.test.mjs 2>&1 | count_node_tests)
+chk "msgraph-Tests" "${R_S:-leer}" "${REAL_S:-leer}"
 
 echo
 echo "=== Behauptungen ueber die CI (nur Code, nicht Kommentare) ==="
