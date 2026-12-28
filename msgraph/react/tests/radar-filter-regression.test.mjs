@@ -73,11 +73,10 @@ function statusesOf(variant) {
 test('precondition: the deprecation data is readable and asymmetric', () => {
   const v1 = statusesOf('v1.0');
   const beta = statusesOf('beta');
-  // Measured 2026-09-27:
-  //   v1.0  85 items  {removed: 47, planned: 38}
-  //   beta 1792 items {removed: 1617, soon: 137, planned: 38}
-  // The asymmetry is the whole point: "soon" exists ONLY in beta, so a filter
-  // on "soon" is silently empty on the v1.0 tab.
+  // Measured 2026-12-28 against schema 1.4.874.1, statuses relative to today:
+  //   v1.0  85 items   {removed: 47, soon: 2, planned: 36}
+  //   beta 1759 items  {removed: 1711, soon: 12, planned: 36}
+  // The 2026-10-28 / 2026-10-30 beta removals are now "removed", not "soon".
   assert.ok(v1.removed > 0 && v1.planned > 0, 'v1.0 must have removed and planned');
   assert.ok(beta.removed > 0 && beta.planned > 0, 'beta must have removed and planned');
   assert.ok(
@@ -85,11 +84,9 @@ test('precondition: the deprecation data is readable and asymmetric', () => {
     'beta is expected to carry a "soon" status; if that changed this file ' +
       'needs re-reading',
   );
-  assert.equal(
-    v1.soon,
-    undefined,
-    'v1.0 is expected to have NO "soon" entries — that is the bug. If this ' +
-      'now fails, the data was fixed and the filter question changes.',
+  assert.ok(
+    (v1.soon || 0) + (v1.planned || 0) > 0,
+    'v1.0 must still have upcoming removals for the soon filter',
   );
 });
 
@@ -139,7 +136,7 @@ test('the "soon" filter selects a real subset on BOTH tabs', () => {
   const soonOn = (s) => (s.soon || 0) + (s.planned || 0);
   const total = (s) => Object.values(s).reduce((a, b) => a + b, 0);
   assert.equal(soonOn(v1), 38, 'v1.0: soon+planned = 38');
-  assert.equal(soonOn(beta), 175, 'beta: soon+planned = 175');
+  assert.equal(soonOn(beta), 48, 'beta: soon+planned = 48');
   // Proper subsets on both tabs, and the two add back up to the total.
   for (const [name, s] of [['v1.0', v1], ['beta', beta]]) {
     assert.ok(soonOn(s) > 0, `${name}: the soon filter must not be empty`);
@@ -164,14 +161,14 @@ test('the status names used in the JSX all occur in the beta data', () => {
         `(${Object.keys(beta).join(', ')})`,
     );
   }
-  // v1.0 has no "soon", so a card styled from that branch is only reachable on
-  // beta. Record it rather than pretend the two variants agree.
+  // After the 2026-12-28 status recompute, v1.0 also carries "soon" entries
+  // (removal 2027-11-01 is inside the 365-day window). The styling branch is
+  // therefore reachable on both tabs.
   const v1 = statusesOf('v1.0');
   if (used.includes('soon')) {
-    assert.equal(
-      v1.soon,
-      undefined,
-      'the styling branch keys on "soon", so the v1.0 tab cannot show it',
+    assert.ok(
+      (v1.soon || 0) + (beta.soon || 0) > 0,
+      'the styling branch keys on "soon", so at least one variant must carry it',
     );
   }
 });

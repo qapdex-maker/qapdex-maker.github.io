@@ -6,7 +6,7 @@ const {
   useRef,
   useMemo
 } = React;
-const RAW = 'https://raw.githubusercontent.com/qapdex-maker/metadata/master/';
+const RAW = 'https://raw.githubusercontent.com/qapdex-maker/metadata/main/';
 
 /* The two OpenAPI specs are loaded by the WORKER from raw.githubusercontent.
  * raw.githubusercontent serves `access-control-allow-origin: *`, so the
@@ -150,7 +150,7 @@ const I18N = {
     // the raw key leaks into the UI — the F3 'llm' bug again.
     llm_prov: 'Anbieter',
     llm_model: 'Modell',
-    llm_model_ph: 'z.B. poolside/laguna-s-2.1:free',
+    llm_model_ph: 'z.B. upstage/solar-mini-4-5:free',
     // Eigener Key statt `t.llm`, denn das war noch der alte, fest verdrahtete
     // Text "LLM-Modus (OpenRouter)" — als Key-Label ergab das
     // "NOUS PORTAL LLM-MODUS (OPENROUTER)": zwei Provider in einem Label.
@@ -181,6 +181,9 @@ const I18N = {
     gx_hint: 'Eigener delegated Graph-Token (.Read-Scopes, kein Admin-Token). Bleibt im Browser (sessionStorage), geht nur an graph.microsoft.com. Nie committet, nie an uns gesendet. Ohne Token kein Live-Test.',
     gx_needkey: 'Kein Token — oben einfügen.',
     gx_items: 'Einträge',
+    gx_body: 'JSON-Body',
+    gx_body_ph: 'optional, Standard {}',
+    gx_needparam: 'Pfad enthält noch {param}-Platzhalter — ID einsetzen, dann live aufrufen.',
     perm: 'Permission Intelligence',
     perm_hint: 'Kuratiert (OpenAPI hier hat keine strukturierten scopes). Jede Permission mit least-privilege-Empfehlung.',
     perm_ph: 'Permission suchen…',
@@ -317,7 +320,7 @@ const I18N = {
     llm_hint: 'Optional: paste your own key for the selected provider to map NL via an LLM. Key stays in your browser (sessionStorage), never committed or sent to us. Falls back to the keyword heuristic without a key.',
     llm_prov: 'Provider',
     llm_model: 'Model',
-    llm_model_ph: 'e.g. poolside/laguna-s-2.1:free',
+    llm_model_ph: 'e.g. upstage/solar-mini-4-5:free',
     llm_key: 'API key',
     llm_key_set: 'Set key',
     llm_key_ok: 'Key stored (this session only)',
@@ -341,6 +344,9 @@ const I18N = {
     gx_hint: 'Your own delegated Graph token (.Read scopes, never an admin token). Stays in your browser (sessionStorage), goes only to graph.microsoft.com. Never committed, never sent to us. No live test without a token.',
     gx_needkey: 'No token — paste one above.',
     gx_items: 'entries',
+    gx_body: 'JSON body',
+    gx_body_ph: 'optional, default {}',
+    gx_needparam: 'Path still has a {param} placeholder — fill in the ID, then call live.',
     perm: 'Permission Intelligence',
     perm_hint: 'Curated (the OpenAPI here has no structured scopes). Least-privilege note per permission.',
     perm_ph: 'Search permission…',
@@ -654,6 +660,7 @@ function ConsolePanel({
   const [gxOk, setGxOk] = useState('');
   const [gxBusy, setGxBusy] = useState(false);
   const [gxRes, setGxRes] = useState(null);
+  const [gxBody, setGxBody] = useState('');
   // '' = nothing said yet, 'ok' = a key is stored for the current provider.
   // Reset on provider switch, because the answer would otherwise describe the
   // provider the user just left.
@@ -693,9 +700,8 @@ function ConsolePanel({
     setKeyOk(v ? 'ok' : '');
   }
 
-  // Off-thread load (same strategy as Reference): reach the index JSON via an
-  // absolute URL through the worker so the 2.5 MB parse never hits the UI thread.
-  const base = window.location.href.replace(/index\.html?$/, '');
+  // Off-thread load (same strategy as Reference): reach the index JSON via
+  // dataUrl so a query string or hash cannot turn the request into a 404.
   useEffect(() => {
     const w = new Worker('assets/worker.js');
     w.onmessage = e => {
@@ -703,7 +709,7 @@ function ConsolePanel({
     };
     w.postMessage({
       type: 'console',
-      file: base + 'data/index.v1.0.json'
+      file: dataUrl('data/index.v1.0.json')
     });
     return () => w.terminate();
   }, []);
@@ -872,7 +878,7 @@ function ConsolePanel({
 
   /* Guard for live calls.
   *
-  * The endpoint picker offers all 17,531 endpoints from the index JSON, and NL
+  * The endpoint picker offers all 18,243 endpoints from the index JSON, and NL
   * mapping produces a path too. A live call sends the OWNER'S token, so an
   * unrestricted picker would happily call `/users` or another user's mailbox —
   * not a security hole in the classic sense (the token already has those
@@ -907,7 +913,7 @@ function ConsolePanel({
   * einzelnes Feld mit 400 + einer Feldliste. "Fehler" allein sagt dem Nutzer
   * nichts darüber, was er tun soll. Deshalb werden Status, Code und Meldung
   * getrennt durchgereicht. */
-  async function graphCall(path, token) {
+  async function graphCall(path, token, method, bodyText) {
     const t0 = performance.now();
     if (!livePathAllowed(path)) {
       return {
@@ -916,13 +922,40 @@ function ConsolePanel({
         msg: 'path not allowed: ' + path
       };
     }
+    // Index paths keep OpenAPI {param} placeholders. A live call with the
+    // braces still in the URL is not a Graph request, it is a template.
+    if (/\{[^}]+\}/.test(String(path).split('?')[0])) {
+      return {
+        ok: false,
+        denied: true,
+        needParam: true,
+        msg: 'path still has a {param} placeholder: ' + path
+      };
+    }
+    const verb = String(method || 'GET').toUpperCase();
     try {
+      const headers = {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/json'
+      };
+      const init = {
+        method: verb,
+        headers
+      };
+      if (verb === 'POST' || verb === 'PATCH' || verb === 'PUT') {
+        headers['Content-Type'] = 'application/json';
+        init.body = bodyText && String(bodyText).trim() ? String(bodyText) : '{}';
+      }
       const res = await fetch('https://graph.microsoft.com/v1.0' + path, {
-        method: 'GET',
+        method: init.method,
         headers: {
           'Authorization': 'Bearer ' + token,
-          'Accept': 'application/json'
-        }
+          'Accept': 'application/json',
+          ...(init.body ? {
+            'Content-Type': 'application/json'
+          } : {})
+        },
+        body: init.body
       });
       const ms = Math.round(performance.now() - t0);
       const hdr = {};
@@ -966,7 +999,7 @@ function ConsolePanel({
     setLlmErr(null);
     if (llmKey && nl.trim()) {
       setLlmBusy(true);
-      callLLM(llmProv, nl, llmKey).then(r => {
+      callLLM(llmProv, nl, llmKey, llmModel).then(r => {
         setEp({
           method: r.method,
           path: r.path,
@@ -1008,6 +1041,8 @@ function ConsolePanel({
     setSug(idx.filter(f => f.path.toLowerCase().includes(s) || f.summary.toLowerCase().includes(s)).slice(0, 12));
   }
   function selectEndpoint(s) {
+    // Keep the OpenAPI template, including {param} segments, so the console
+    // shows the real path the metadata published rather than a collapsed parent.
     setEp({
       method: s.method,
       path: s.path,
@@ -1161,7 +1196,14 @@ function ConsolePanel({
     }
   }), gxOk === 'ok' && /*#__PURE__*/React.createElement("p", {
     className: "hint ok"
-  }, t.gx_key_ok), /*#__PURE__*/React.createElement("div", {
+  }, t.gx_key_ok), (ep.method === 'POST' || ep.method === 'PATCH' || ep.method === 'PUT') && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("label", {
+    className: "lbl"
+  }, t.gx_body), /*#__PURE__*/React.createElement("textarea", {
+    className: "epinput",
+    value: gxBody,
+    placeholder: t.gx_body_ph,
+    onChange: e => setGxBody(e.target.value)
+  })), /*#__PURE__*/React.createElement("div", {
     className: "llm-actions"
   }, /*#__PURE__*/React.createElement("button", {
     className: "ghost",
@@ -1176,7 +1218,7 @@ function ConsolePanel({
       }
       setGxBusy(true);
       setGxRes(null);
-      graphCall(ep.path, gxKey).then(setGxRes).finally(() => setGxBusy(false));
+      graphCall(ep.path, gxKey, ep.method, gxBody).then(setGxRes).finally(() => setGxBusy(false));
     }
   }, gxBusy ? t.gx_busy : t.gx_run), /*#__PURE__*/React.createElement("button", {
     className: "ghost",
@@ -1191,7 +1233,7 @@ function ConsolePanel({
     className: "hint err"
   }, t.gx_needkey), gxRes && !gxRes.needKey && gxRes.denied && /*#__PURE__*/React.createElement("p", {
     className: "hint err"
-  }, gxRes.msg), gxRes && !gxRes.needKey && !gxRes.denied && gxRes.ok && /*#__PURE__*/React.createElement("p", {
+  }, gxRes.needParam ? t.gx_needparam : gxRes.msg), gxRes && !gxRes.needKey && !gxRes.denied && gxRes.ok && /*#__PURE__*/React.createElement("p", {
     className: "hint ok"
   }, t.gx_result, ": ", gxRes.status, " (", gxRes.ms, " ms)", gxRes.count === null ? '' : ' · ' + gxRes.count + ' ' + t.gx_items, gxRes.cid ? ' · ' + gxRes.cid : ''), gxRes && !gxRes.needKey && !gxRes.denied && !gxRes.ok && /*#__PURE__*/React.createElement("p", {
     className: "hint err"
@@ -1239,7 +1281,8 @@ function ConsolePanel({
  *                 no CORS preflight problem, OpenAI-shaped
  *                 free models have pricing.prompt == "0"; there is NO
  *                 is_free field. Six qualify, one answered cleanly:
- *                 poolside/laguna-s-2.1:free (cost: 0 in the usage block).
+ *                 upstage/solar-mini-4-5:free (the previous default,
+ *                 poolside/laguna-s-2.1:free, now returns 404).
  *                 A non-free model answers 404 with
  *                 code "insufficient_credits_for_paid_model" — 404, not 402.
  *
@@ -1264,11 +1307,10 @@ const LLM_PROVIDERS = {
     label: 'Nous Portal',
     base: 'https://inference-api.nousresearch.com/v1',
     chat: '/chat/completions',
-    // The one free model that answered cleanly on 2026-10-01. Measured, not
-    // assumed: of the six models with pricing 0, one worked, one said "no
-    // longer free", three errored. This may rot — `model` is editable in the
-    // UI for exactly that reason.
-    model: 'poolside/laguna-s-2.1:free',
+    // poolside/laguna-s-2.1:free was the 2026-10-01 default and now returns
+    // 404. upstage/solar-mini-4-5:free is the current free replacement.
+    // `model` stays editable in the UI because free catalogues rot.
+    model: 'upstage/solar-mini-4-5:free',
     keyName: 'nous_key'
   }
 };
@@ -1318,10 +1360,11 @@ function llmParse(txt) {
     reason: 'llm'
   };
 }
-async function callLLM(providerId, query, key) {
+async function callLLM(providerId, query, key, model) {
   const p = LLM_PROVIDERS[providerId];
   if (!p) throw new Error('unbekannter Provider: ' + providerId);
   if (!key) throw new Error('kein Key');
+  const chosen = model && String(model).trim() || p.model;
   const res = await fetch(p.base + p.chat, {
     method: 'POST',
     headers: {
@@ -1329,7 +1372,7 @@ async function callLLM(providerId, query, key) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: p.model,
+      model: chosen,
       messages: [{
         role: 'system',
         content: LLM_SYSTEM
@@ -1518,14 +1561,14 @@ function Radar({
   }, [variant]);
   // "Bald / Soon" is a LABELLING choice, not a status. The two data files
   // disagree about what a soon-to-be removal is called:
-  //     v1.0  {removed: 47, planned: 38}          <-- no "soon" at all
-  //     beta  {removed: 1617, soon: 137, planned: 38}
+  //     v1.0  {removed: 47, soon: 2, planned: 36}
+  //     beta  {removed: 1711, soon: 12, planned: 36}
   // The filter used to compare it.status === 'soon' literally, so on the v1.0
   // tab it matched nothing and the card count stayed at 85 — the button did
   // nothing at all. Measured in Chromium before the fix:
   //     ALLE 85 -> BALD 85 -> ENTFERNT 47
   // "Soon" now means "not removed yet", which is the intent of the label and
-  // gives a useful result on both tabs: 38 on v1.0, 175 on beta.
+  // gives a useful result on both tabs: 38 on v1.0, 48 on beta.
   const soonSet = new Set(['soon', 'planned']);
   const items = (data?.items || []).filter(it => filter === 'all' ? true : filter === 'soon' ? soonSet.has(it.status) : it.status === filter);
   return /*#__PURE__*/React.createElement("div", {
@@ -1584,32 +1627,32 @@ const SKETCHES = [{
   name: 'beta-Bleu.csdl',
   sketch: 'Bleu',
   variant: 'beta',
-  kb: 5494
+  kb: 5624
 }, {
   name: 'beta-Delos.csdl',
   sketch: 'Delos',
   variant: 'beta',
-  kb: 5300
+  kb: 5547
 }, {
   name: 'beta-Fairfax.csdl',
   sketch: 'Fairfax',
   variant: 'beta',
-  kb: 6462
+  kb: 6937
 }, {
   name: 'beta-GovSG.csdl',
   sketch: 'GovSG',
   variant: 'beta',
-  kb: 187
+  kb: 186
 }, {
   name: 'beta-Mooncake.csdl',
   sketch: 'Mooncake',
   variant: 'beta',
-  kb: 5529
+  kb: 5608
 }, {
   name: 'beta-Prod.csdl',
   sketch: 'Prod',
   variant: 'beta',
-  kb: 8263
+  kb: 9108
 }, {
   name: 'beta-Review.csdl',
   sketch: 'Review',
@@ -1619,52 +1662,52 @@ const SKETCHES = [{
   name: 'beta-USNat.csdl',
   sketch: 'USNat',
   variant: 'beta',
-  kb: 1411
+  kb: 5973
 }, {
   name: 'beta-USSec.csdl',
   sketch: 'USSec',
   variant: 'beta',
-  kb: 1433
+  kb: 5971
 }, {
   name: 'v1.0-Bleu.csdl',
   sketch: 'Bleu',
   variant: 'v1.0',
-  kb: 1979
+  kb: 1990
 }, {
   name: 'v1.0-Delos.csdl',
   sketch: 'Delos',
   variant: 'v1.0',
-  kb: 1804
+  kb: 1989
 }, {
   name: 'v1.0-Fairfax.csdl',
   sketch: 'Fairfax',
   variant: 'v1.0',
-  kb: 2578
+  kb: 2665
 }, {
   name: 'v1.0-GovSG.csdl',
   sketch: 'GovSG',
   variant: 'v1.0',
-  kb: 144
+  kb: 142
 }, {
   name: 'v1.0-Mooncake.csdl',
   sketch: 'Mooncake',
   variant: 'v1.0',
-  kb: 1974
+  kb: 1990
 }, {
   name: 'v1.0-Prod.csdl',
   sketch: 'Prod',
   variant: 'v1.0',
-  kb: 3356
+  kb: 3526
 }, {
   name: 'v1.0-USNat.csdl',
   sketch: 'USNat',
   variant: 'v1.0',
-  kb: 1040
+  kb: 2355
 }, {
   name: 'v1.0-USSec.csdl',
   sketch: 'USSec',
   variant: 'v1.0',
-  kb: 1028
+  kb: 2332
 }];
 function Sketch({
   t
