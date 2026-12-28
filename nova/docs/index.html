@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="de" class="lang-de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nova Docs — Mission Control Handbuch</title>
+<meta name="description" content="Documentation for Nova, an autonomous engineering and operations teammate with its own persistent computer. Loop, capabilities, playbooks, and the /nova/ architecture."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23e8b84a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%237dd3c7' stroke-width='1.4'/%3E%3Ccircle cx='24' cy='11' r='1.6' fill='%23f4f1ea'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#07080c;
+    --bg-2:#0d1018;
+    --paper:#f4f1ea;
+    --muted:#9aa3b2;
+    --line:rgba(244,241,234,.12);
+    --card:rgba(244,241,234,.045);
+    --gold:#e8b84a;
+    --gold-2:#f3d48a;
+    --ice:#7dd3c7;
+    --ok:#3dd68c;
+    --warn:#f0a35e;
+    --run:#7aa7ff;
+    --ink:#07080c;
+    --maxw:1180px;
+    --radius:20px;
+    --header:68px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:clip}
+  body{
+    margin:0; background:var(--bg); color:var(--paper);
+    font-family:"Outfit",system-ui,sans-serif;
+    line-height:1.55; overflow-x:visible;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none}
+  button,input{font:inherit}
+  img,svg,canvas{max-width:100%; display:block}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+  .skip{position:absolute; left:12px; top:12px; transform:translateY(-160%); background:var(--gold); color:var(--ink); padding:10px 14px; z-index:100; font-weight:600}
+  .skip:focus{transform:none}
+  .wrap{width:min(var(--maxw), calc(100% - 40px)); margin:0 auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  header.bar{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(16px); background:rgba(7,8,12,.78);
+    border-bottom:1px solid var(--line);
+  }
+  header.bar nav{display:flex; align-items:center; gap:18px; min-height:var(--header)}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.03em; font-size:18px; flex-shrink:0}
+  .mark{width:32px; height:32px; border-radius:10px; background:linear-gradient(145deg,#1a2233,#0b0e16); border:1px solid var(--line); display:grid; place-items:center}
+  .mark svg{width:22px; height:22px}
+  .brand small{display:block; font-weight:500; font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:-2px}
+  .links{display:flex; gap:18px; margin-left:auto; font-size:14px; color:var(--muted)}
+  .links a:hover,.links a[aria-current="page"]{color:var(--paper)}
+  .actions{display:flex; align-items:center; gap:8px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid var(--line); background:transparent; color:var(--paper);
+    border-radius:999px; padding:9px 15px; cursor:pointer; font-size:13.5px; font-weight:600;
+    transition:background .2s, border-color .2s, transform .2s;
+  }
+  .btn:hover{background:rgba(244,241,234,.08); border-color:rgba(244,241,234,.28)}
+  .btn.primary{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+  .btn.primary:hover{background:#ddd6c8}
+  .btn.gold{background:var(--gold); color:var(--ink); border-color:var(--gold)}
+  .btn.gold:hover{background:var(--gold-2)}
+  .lang{min-width:46px; font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.06em}
+
+  .hero{position:relative; padding:48px 0 8px}
+  .hero::before{
+    content:""; position:absolute; inset:-30% -8% auto; height:420px; pointer-events:none;
+    background:
+      radial-gradient(46% 58% at 78% 8%, rgba(232,184,74,.18), transparent 70%),
+      radial-gradient(38% 48% at 10% 18%, rgba(125,211,199,.12), transparent 70%);
+  }
+  .hero-grid{position:relative; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:end}
+  .pill{
+    display:inline-flex; align-items:center; gap:9px; font-size:12.5px; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:6px 13px; background:rgba(244,241,234,.03);
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(61,214,140,.16); animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1); opacity:1}50%{transform:scale(1.25); opacity:.7}}
+  h1{
+    font-family:"Instrument Serif",Georgia,serif; font-weight:400;
+    font-size:clamp(40px,6.4vw,72px); line-height:.96; letter-spacing:-.035em; margin:18px 0 0;
+  }
+  h1 em{font-style:italic; color:var(--gold-2)}
+  .lede{max-width:58ch; margin:16px 0 0; color:var(--muted); font-size:clamp(16px,1.5vw,18px)}
+  .meta-card{
+    border:1px solid var(--line); border-radius:24px; padding:20px 22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+  }
+  .meta-card .k{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+  .meta-card dl{margin:12px 0 0; display:grid; gap:10px}
+  .meta-card div{display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding-top:10px}
+  .meta-card dt{color:var(--muted); font-size:13px}
+  .meta-card dd{margin:0; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--paper)}
+
+  .shell{display:grid; grid-template-columns:260px 1fr; gap:28px; padding:36px 0 0; align-items:start}
+  .toc-toggle{display:none}
+  aside.toc{
+    position:sticky; top:calc(var(--header) + 16px);
+    border:1px solid var(--line); border-radius:22px; padding:16px;
+    background:rgba(0,0,0,.22); max-height:calc(100vh - var(--header) - 32px); overflow:auto;
+  }
+  .search-label{display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+  .search{
+    width:100%; border:1px solid var(--line); background:#090b11; color:var(--paper);
+    border-radius:12px; padding:10px 12px; outline:none;
+  }
+  .search:focus{border-color:rgba(232,184,74,.5)}
+  .toc nav{display:flex; flex-direction:column; align-items:stretch; gap:2px; min-height:0; margin-top:14px}
+  .toc a{
+    display:block; width:100%; text-align:left; color:var(--muted); font-size:13.5px; padding:7px 10px; border-radius:10px;
+    border:1px solid transparent;
+  }
+  .toc a:hover{color:var(--paper); background:rgba(244,241,234,.05)}
+  .toc a.active{color:var(--paper); background:rgba(232,184,74,.1); border-color:rgba(232,184,74,.28)}
+  .toc .sub a{padding-left:18px; font-size:12.5px}
+  .toc .empty{display:none; color:var(--muted); font-size:13px; margin:12px 4px 0}
+
+  main.docs{min-width:0; padding-bottom:24px}
+  section.doc{
+    scroll-margin-top:calc(var(--header) + 18px);
+    padding:8px 0 42px; border-bottom:1px solid var(--line);
+  }
+  section.doc:last-of-type{border-bottom:0}
+  .kicker{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:600}
+  h2{font-family:"Instrument Serif",Georgia,serif; font-weight:400; font-size:clamp(30px,4vw,46px); letter-spacing:-.03em; line-height:1.08; margin:10px 0 0}
+  h3{margin:28px 0 8px; font-size:20px; letter-spacing:-.02em}
+  h4{margin:0 0 6px; font-size:16px}
+  .sub,.docs p{color:var(--muted); font-size:16px}
+  .docs p{margin:12px 0 0; max-width:72ch}
+  .docs ul,.docs ol{margin:12px 0 0; padding-left:1.2em; color:var(--muted); max-width:72ch}
+  .docs li{margin:6px 0}
+  .docs strong{color:var(--paper); font-weight:600}
+  .docs a.inline{color:var(--gold-2); border-bottom:1px solid rgba(232,184,74,.35)}
+  .docs a.inline:hover{border-color:var(--gold)}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:22px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+    transition:transform .25s, border-color .25s, background .25s;
+  }
+  .card:hover{transform:translateY(-3px); border-color:rgba(244,241,234,.28); background:rgba(244,241,234,.07)}
+  .card h3{margin:0 0 8px; font-size:18px}
+  .card p{margin:0; font-size:14.5px}
+  .ico{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:rgba(232,184,74,.12); color:var(--gold); margin-bottom:14px; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600}
+
+  .loop{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px}
+  .loop-step{
+    padding:18px 16px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.03);
+  }
+  .loop-step .n{font-family:"IBM Plex Mono",monospace; color:var(--gold); font-size:12px; font-weight:600; letter-spacing:.08em}
+  .loop-step h3{margin:8px 0 6px; font-size:18px}
+  .loop-step p{margin:0; font-size:13.5px}
+
+  .gate{
+    margin-top:18px; border:1px solid rgba(240,163,94,.35); border-radius:18px; padding:18px 20px;
+    background:radial-gradient(120% 140% at 0% 0%, rgba(240,163,94,.12), transparent 55%), rgba(255,255,255,.03);
+  }
+  .gate h3{margin:0 0 8px}
+  .okbox{
+    margin-top:18px; border:1px solid rgba(61,214,140,.28); border-radius:18px; padding:18px 20px;
+    background:radial-gradient(120% 140% at 0% 0%, rgba(61,214,140,.1), transparent 55%), rgba(255,255,255,.03);
+  }
+
+  .play{
+    margin-top:18px; border:1px solid var(--line); border-radius:22px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.012));
+  }
+  .play-top{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:18px 20px 0}
+  .play-top h3{margin:0}
+  .badge{
+    font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:5px 9px; color:var(--gold);
+  }
+  .play-body{padding:8px 20px 18px}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px}
+  .mini{border:1px solid var(--line); border-radius:14px; padding:14px; background:rgba(0,0,0,.18)}
+  .mini h4{color:var(--ice); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 8px}
+  .mini ul{margin:0; padding-left:1.1em; color:var(--muted); font-size:14px}
+
+  .snippet{margin-top:14px; border:1px solid var(--line); border-radius:16px; background:#090b11; overflow:hidden}
+  .snippet-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line)}
+  .snippet-bar span{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  .copy{
+    border:1px solid var(--line); background:transparent; color:var(--paper); border-radius:999px;
+    padding:5px 10px; cursor:pointer; font-size:12px; font-weight:600;
+  }
+  .copy:hover{border-color:rgba(244,241,234,.28); background:rgba(244,241,234,.08)}
+  .copy.done{color:var(--ok); border-color:rgba(61,214,140,.4)}
+  .snippet pre{margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",monospace; font-size:12.5px; line-height:1.55; color:#d7dbe3; white-space:pre-wrap}
+
+  table{width:100%; border-collapse:collapse; margin-top:16px; font-size:14.5px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600}
+  td{color:var(--muted)}
+  td:first-child{color:var(--paper); font-weight:600; white-space:nowrap}
+
+  .faq details{
+    border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:10px; background:var(--card);
+  }
+  .faq summary{cursor:pointer; font-weight:600; color:var(--paper)}
+  .faq details p{margin:10px 0 0}
+
+  .hidden-by-search{display:none !important}
+  .no-hits{display:none; margin-top:24px; color:var(--muted)}
+  .no-hits.show{display:block}
+
+  footer{margin-top:48px; border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); font-size:14px}
+  .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
+  .fine{margin-top:18px; font-size:12.5px; color:#6f7784}
+  .fine a{border-bottom:1px solid transparent}
+  .fine a:hover{border-color:var(--gold); color:var(--paper)}
+
+  @media (max-width:960px){
+    .hero-grid, .shell, .loop, .cols, .grid{grid-template-columns:1fr}
+    .links{display:none}
+    .toc-toggle{display:inline-flex; margin:18px 0 0}
+    aside.toc{position:relative; top:auto; max-height:none; display:none}
+    aside.toc.open{display:block}
+    .shell{padding-top:12px}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(var(--maxw), calc(100% - 28px))}
+    header.bar nav{gap:10px}
+    .brand span.txt{display:none}
+    table, thead, tbody, th, td, tr{display:block}
+    td:first-child{white-space:normal}
+    th{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#overview" data-de="Zum Inhalt" data-en="Skip to content">Zum Inhalt</a>
+
+<header class="bar">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../" aria-label="Nova Mission Control">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.1" fill="#e8b84a"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#7dd3c7" stroke-width="1.5"/><circle cx="24.2" cy="10.6" r="1.7" fill="#f4f1ea"/></svg>
+        </span>
+        <span class="txt">Nova<small data-de="Dokumentation" data-en="Documentation">Dokumentation</small></span>
+      </a>
+      <div class="links">
+        <a href="../" data-de="Mission Control" data-en="Mission Control">Mission Control</a>
+        <a href="./" aria-current="page" data-de="Docs" data-en="Docs">Docs</a>
+        <a href="../../" data-de="Portal" data-en="Portal">Portal</a>
+      </div>
+      <div class="actions">
+        <button class="btn lang" id="langBtn" type="button" aria-pressed="false">EN</button>
+        <a class="btn" href="../" data-de="Nova" data-en="Nova">Nova</a>
+        <a class="btn primary" href="../../" data-de="Portal" data-en="Portal">Portal</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot" aria-hidden="true"></span><span data-de="Handbuch · DE/EN · lokal im Browser" data-en="Handbook · DE/EN · runs locally">Handbuch · DE/EN · lokal im Browser</span></span>
+      <h1 data-de="Nova Docs.<br><em>Die Wache, erklärt.</em>" data-en="Nova Docs.<br><em>The watch, explained.</em>">Nova Docs.<br><em>Die Wache, erklärt.</em></h1>
+      <p class="lede" data-de="Arbeitsweise, Sicherheitsgates, Playbooks und die statische Architektur von /nova/. Geschrieben für Menschen, die den Teamkollegen einsetzen oder die Showcase-Seite pflegen." data-en="Working method, safety gates, playbooks, and the static architecture of /nova/. Written for people who run the teammate or maintain the showcase page.">Arbeitsweise, Sicherheitsgates, Playbooks und die statische Architektur von /nova/. Geschrieben für Menschen, die den Teamkollegen einsetzen oder die Showcase-Seite pflegen.</p>
+    </div>
+    <aside class="meta-card" aria-label="Telemetry">
+      <div class="k" data-de="Telemetrie" data-en="Telemetry">Telemetrie</div>
+      <dl>
+        <div><dt data-de="Seite" data-en="Page">Seite</dt><dd>/nova/docs/</dd></div>
+        <div><dt data-de="Kreis" data-en="Loop">Kreis</dt><dd>Observe → Verify</dd></div>
+        <div><dt data-de="Kanäle" data-en="Channels">Kanäle</dt><dd>voice + chat</dd></div>
+        <div><dt data-de="Build" data-en="Build">Build</dt><dd>zero-dependency</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+
+<div class="wrap">
+  <button class="btn toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="toc" data-de="Inhalt öffnen" data-en="Open contents">Inhalt öffnen</button>
+  <div class="shell">
+    <aside class="toc" id="toc">
+      <label class="search-label" for="docSearch" data-de="Suche" data-en="Search">Suche</label>
+      <input class="search" id="docSearch" type="search" autocomplete="off" data-de-placeholder="Abschnitte filtern…" data-en-placeholder="Filter sections…" placeholder="Abschnitte filtern…"/>
+      <nav aria-label="Table of contents" id="tocNav">
+        <a href="#overview" data-de="01  Überblick" data-en="01  Overview">01  Überblick</a>
+        <a href="#loop" data-de="02  Arbeitskreis" data-en="02  Autonomous loop">02  Arbeitskreis</a>
+        <div class="sub">
+          <a href="#observe" data-de="Observe" data-en="Observe">Observe</a>
+          <a href="#plan" data-de="Plan" data-en="Plan">Plan</a>
+          <a href="#execute" data-de="Execute" data-en="Execute">Execute</a>
+          <a href="#verify" data-de="Verify" data-en="Verify">Verify</a>
+          <a href="#gates" data-de="Sicherheitsgates" data-en="Safety gates">Sicherheitsgates</a>
+        </div>
+        <a href="#capabilities" data-de="03  Fähigkeiten" data-en="03  Capabilities">03  Fähigkeiten</a>
+        <a href="#playbooks" data-de="04  Playbooks" data-en="04  Playbooks">04  Playbooks</a>
+        <div class="sub">
+          <a href="#pb-triage" data-de="PR-Triage" data-en="PR triage">PR-Triage</a>
+          <a href="#pb-api" data-de="API-Cleanup" data-en="API cleanup">API-Cleanup</a>
+          <a href="#pb-deploy" data-de="Showcase-Deploy" data-en="Showcase deploy">Showcase-Deploy</a>
+          <a href="#pb-audit" data-de="Spec-Audit" data-en="Spec audit">Spec-Audit</a>
+        </div>
+        <a href="#architecture" data-de="05  Architektur" data-en="05  Architecture">05  Architektur</a>
+        <a href="#faq" data-de="06  Referenz & FAQ" data-en="06  Reference & FAQ">06  Referenz & FAQ</a>
+      </nav>
+      <p class="empty" id="tocEmpty" data-de="Keine Treffer in der Navigation." data-en="No matching contents.">Keine Treffer in der Navigation.</p>
+    </aside>
+
+    <main class="docs" id="main">
+      <section class="doc" id="overview" data-search>
+        <span class="kicker" data-de="01 · Überblick" data-en="01 · Overview">01 · Überblick</span>
+        <h2 data-de="Überblick &amp; Missionsidentität" data-en="Overview &amp; mission identity">Überblick &amp; Missionsidentität</h2>
+        <p data-de="Nova ist ein autonomer Engineering- und Operations-Teamkollege mit eigenem, persistentem Computer. Dateien, Terminal, Browser und laufende Arbeit bleiben auf dieser Maschine erhalten. Ein Auftrag endet deshalb nicht mit der Chatnachricht: Nova beobachtet den Stand, plant die Schritte, führt sie aus und prüft das Ergebnis, bevor etwas zurückgeht." data-en="Nova is an autonomous engineering and operations teammate with its own persistent computer. Files, terminal, browser, and in-flight work stay on that machine. An assignment therefore does not end with the chat message: Nova observes the state, plans the steps, executes them, and verifies the result before anything is returned.">Nova ist ein autonomer Engineering- und Operations-Teamkollege mit eigenem, persistentem Computer. Dateien, Terminal, Browser und laufende Arbeit bleiben auf dieser Maschine erhalten. Ein Auftrag endet deshalb nicht mit der Chatnachricht: Nova beobachtet den Stand, plant die Schritte, führt sie aus und prüft das Ergebnis, bevor etwas zurückgeht.</p>
+        <p data-de="Die Showcase-Seite unter /nova/ zeigt diese Haltung als Mission Control: orbitales Canvas, vier durchspielbare Missionen, Fähigkeiten und der Arbeitskreis. Diese Dokumentation ist die lesbare Ergänzung — für Einsatz, Review und Pflege der Seite." data-en="The showcase at /nova/ presents that stance as Mission Control: an orbital canvas, four playable missions, capabilities, and the work loop. This documentation is the readable companion — for operation, review, and maintenance of the page.">Die Showcase-Seite unter /nova/ zeigt diese Haltung als Mission Control: orbitales Canvas, vier durchspielbare Missionen, Fähigkeiten und der Arbeitskreis. Diese Dokumentation ist die lesbare Ergänzung — für Einsatz, Review und Pflege der Seite.</p>
+        <h3 data-de="Platz im Portal" data-en="Place in the portal">Platz im Portal</h3>
+        <p data-de="qapdex-maker.github.io ist ein Portal aus eigenständigen Showcases. Nova ergänzt die übrigen Seiten:" data-en="qapdex-maker.github.io is a portal of self-contained showcases. Nova complements the other pages:">qapdex-maker.github.io ist ein Portal aus eigenständigen Showcases. Nova ergänzt die übrigen Seiten:</p>
+        <div class="grid">
+          <article class="card" data-search>
+            <div class="ico">HM</div>
+            <h3>Hermes</h3>
+            <p data-de="Hermes steht auf dieser Site für Agentenarbeit an konkreten Artefakten — etwa MakerOS, dessen Credits und Sitzungsnotizen den Agenten nennen. Nova ist die operative Schicht daneben: persistenter Rechner, Review-Queue, Checks und Lieferung, nachdem die Änderung geschrieben ist." data-en="On this site Hermes stands for agent work on concrete artifacts — MakerOS, for example, credits the agent in its notes. Nova is the operations layer beside that: persistent computer, review queue, checks, and delivery after the change is written.">Hermes steht auf dieser Site für Agentenarbeit an konkreten Artefakten — etwa MakerOS, dessen Credits und Sitzungsnotizen den Agenten nennen. Nova ist die operative Schicht daneben: persistenter Rechner, Review-Queue, Checks und Lieferung, nachdem die Änderung geschrieben ist.</p>
+          </article>
+          <article class="card" data-search>
+            <div class="ico">OS</div>
+            <h3>MakerOS · Graph Hub · JSmol</h3>
+            <p data-de="MakerOS ist ein Desktop im Browser, der Graph Metadata Hub ein Spezifikationswerkzeug, JSmol ein Molekülviewer. Nova ist kein weiteres Fachwerkzeug, sondern der Teamkollege, der solche Seiten triagieren, prüfen und als Pull Request liefern kann." data-en="MakerOS is a desktop in the browser, the Graph Metadata Hub is a specification tool, JSmol is a molecule viewer. Nova is a teammate that can triage, verify, and deliver those pages as pull requests.">MakerOS ist ein Desktop im Browser, der Graph Metadata Hub ein Spezifikationswerkzeug, JSmol ein Molekülviewer. Nova ist kein weiteres Fachwerkzeug, sondern der Teamkollege, der solche Seiten triagieren, prüfen und als Pull Request liefern kann.</p>
+          </article>
+          <article class="card" data-search>
+            <div class="ico">ID</div>
+            <h3>idun · Expo</h3>
+            <p data-de="idun und die Expo-Landingpage erklären Produkte und Konsolen. Nova erklärt eine Arbeitsweise: zuhören, planen, auf dem eigenen Rechner handeln, prüfen. Die Mission-Control-Seite bleibt die interaktive Visitenkarte, /nova/docs/ das Handbuch." data-en="idun and the Expo landing page explain products and consoles. Nova explains a working method: listen, plan, act on its own computer, verify. Mission Control stays the interactive card; /nova/docs/ is the handbook.">idun und die Expo-Landingpage erklären Produkte und Konsolen. Nova erklärt eine Arbeitsweise: zuhören, planen, auf dem eigenen Rechner handeln, prüfen. Die Mission-Control-Seite bleibt die interaktive Visitenkarte, /nova/docs/ das Handbuch.</p>
+          </article>
+          <article class="card" data-search>
+            <div class="ico">MC</div>
+            <h3 data-de="Was Nova nicht ist" data-en="What Nova is not">Was Nova nicht ist</h3>
+            <p data-de="Nova behält den Arbeitsstand auf dem eigenen Rechner. Irreversible Schritte — mergen, nach außen senden, veröffentlichen — warten auf eine ausdrückliche menschliche Bestätigung." data-en="Nova keeps the working state on its own computer. Irreversible steps — merge, send outward, publish — wait for explicit human confirmation.">Nova behält den Arbeitsstand auf dem eigenen Rechner. Irreversible Schritte — mergen, nach außen senden, veröffentlichen — warten auf eine ausdrückliche menschliche Bestätigung.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc" id="loop" data-search>
+        <span class="kicker" data-de="02 · Arbeitskreis" data-en="02 · Autonomous loop">02 · Arbeitskreis</span>
+        <h2 data-de="Vier Stufen: Observe → Plan → Execute → Verify" data-en="Four stages: Observe → Plan → Execute → Verify">Vier Stufen: Observe → Plan → Execute → Verify</h2>
+        <p data-de="Jeder Auftrag folgt demselben Kreis. Auf der Showcase-Seite heißt die erste Stufe „Hören / Listen“, weil Aufträge im Chat oder per Stimme ankommen. In dieser Dokumentation heißt sie Observe: Nova nimmt den Auftrag auf und liest den tatsächlichen Stand auf dem Rechner, im Repository und in den Checks." data-en="Every assignment follows the same loop. On the showcase the first stage is labelled Listen, because assignments arrive in chat or by voice. In this handbook it is Observe: Nova takes the assignment and reads the actual state on the computer, in the repository, and in the checks.">Jeder Auftrag folgt demselben Kreis. Auf der Showcase-Seite heißt die erste Stufe „Hören / Listen“, weil Aufträge im Chat oder per Stimme ankommen. In dieser Dokumentation heißt sie Observe: Nova nimmt den Auftrag auf und liest den tatsächlichen Stand auf dem Rechner, im Repository und in den Checks.</p>
+        <div class="loop">
+          <article class="loop-step" id="observe" data-search>
+            <div class="n">01</div>
+            <h3>Observe</h3>
+            <p data-de="Auftrag, Kanal, Repository, Diff, CI und offene Reviews lesen. Unklare Stellen einmal klären, dann den Ist-Stand festhalten." data-en="Read the assignment, channel, repository, diff, CI, and open reviews. Clarify unclear points once, then record the current state.">Auftrag, Kanal, Repository, Diff, CI und offene Reviews lesen. Unklare Stellen einmal klären, dann den Ist-Stand festhalten.</p>
+          </article>
+          <article class="loop-step" id="plan" data-search>
+            <div class="n">02</div>
+            <h3>Plan</h3>
+            <p data-de="Schritte, Risiken, benötigten Kontext und ein prüfbares Ergebnis festlegen. Sicherheitsgates gehören von Anfang an in den Plan." data-en="Set the steps, risks, needed context, and a checkable result. Safety gates belong in the plan from the start.">Schritte, Risiken, benötigten Kontext und ein prüfbares Ergebnis festlegen. Sicherheitsgates gehören von Anfang an in den Plan.</p>
+          </article>
+          <article class="loop-step" id="execute" data-search>
+            <div class="n">03</div>
+            <h3>Execute</h3>
+            <p data-de="Die Arbeit auf dem persistenten Computer erledigen: Branch, Dateien, Tests, Bericht. Zwischenstände bleiben erhalten." data-en="Do the work on the persistent computer: branch, files, tests, report. Intermediate state is kept.">Die Arbeit auf dem persistenten Computer erledigen: Branch, Dateien, Tests, Bericht. Zwischenstände bleiben erhalten.</p>
+          </article>
+          <article class="loop-step" id="verify" data-search>
+            <div class="n">04</div>
+            <h3>Verify</h3>
+            <p data-de="Diff, Tests, Zahlen und die ursprüngliche Aufgabe gegeneinander halten. Erst danach liefern — knapp im Chat, bei Bedarf per Stimme." data-en="Hold the diff, tests, figures, and the original task against each other. Deliver only after that — briefly in chat, by voice when asked.">Diff, Tests, Zahlen und die ursprüngliche Aufgabe gegeneinander halten. Erst danach liefern — knapp im Chat, bei Bedarf per Stimme.</p>
+          </article>
+        </div>
+
+        <h3 id="gates" data-de="Sicherheitsgates" data-en="Safety gates">Sicherheitsgates</h3>
+        <div class="gate" data-search>
+          <h3 data-de="Menschliche Bestätigung vor irreversiblen Schritten" data-en="Human confirmation before irreversible steps">Menschliche Bestätigung vor irreversiblen Schritten</h3>
+          <p data-de="Nova darf vorbereiten, prüfen und einen Pull Request öffnen. Folgende Aktionen brauchen eine ausdrückliche Bestätigung der Person, die den Auftrag gegeben hat:" data-en="Nova may prepare, verify, and open a pull request. The following actions need explicit confirmation from the person who gave the assignment:">Nova darf vorbereiten, prüfen und einen Pull Request öffnen. Folgende Aktionen brauchen eine ausdrückliche Bestätigung der Person, die den Auftrag gegeben hat:</p>
+          <ul>
+            <li data-de="Einen Pull Request mergen oder squash-mergen." data-en="Merging or squash-merging a pull request.">Einen Pull Request mergen oder squash-mergen.</li>
+            <li data-de="Etwas nach außen senden: E-Mail, Chat an Dritte, Ticket in einem fremden System." data-en="Sending something outward: email, a message to a third party, a ticket in an external system.">Etwas nach außen senden: E-Mail, Chat an Dritte, Ticket in einem fremden System.</li>
+            <li data-de="Veröffentlichen oder einen Deploy auslösen, der die öffentliche Site ändert." data-en="Publishing or triggering a deploy that changes the public site.">Veröffentlichen oder einen Deploy auslösen, der die öffentliche Site ändert.</li>
+            <li data-de="Geheimnisse, Tokens oder private Schlüssel verwenden oder ausgeben." data-en="Using or printing secrets, tokens, or private keys.">Geheimnisse, Tokens oder private Schlüssel verwenden oder ausgeben.</li>
+          </ul>
+        </div>
+        <div class="okbox" data-search>
+          <h3 data-de="Was ohne Extra-Gate laufen darf" data-en="What may run without an extra gate">Was ohne Extra-Gate laufen darf</h3>
+          <p data-de="Lesen, vergleichen, lokal testen, einen Branch pushen, einen Pull Request öffnen oder aktualisieren, einen Bericht schreiben. Auch diese Schritte enden mit Verify: ein roter Check wird gemeldet und bleibt sichtbar." data-en="Reading, comparing, testing locally, pushing a branch, opening or updating a pull request, writing a report. These steps still end in Verify: a red check is reported and stays visible.">Lesen, vergleichen, lokal testen, einen Branch pushen, einen Pull Request öffnen oder aktualisieren, einen Bericht schreiben. Auch diese Schritte enden mit Verify: ein roter Check wird gemeldet und bleibt sichtbar.</p>
+        </div>
+      </section>
+
+      <section class="doc" id="capabilities" data-search>
+        <span class="kicker" data-de="03 · Fähigkeiten" data-en="03 · Capabilities">03 · Fähigkeiten</span>
+        <h2 data-de="Kernfähigkeiten" data-en="Core capabilities">Kernfähigkeiten</h2>
+        <p class="sub" data-de="Vier Arbeitsfelder, die auf demselben Rechner zusammenlaufen. Die Showcase-Karten sprechen von Computer, Kanälen, Routinen und Ökosystem; hier stehen die konkreten Operationen." data-en="Four work areas that meet on the same computer. The showcase cards speak of computer, channels, routines, and ecosystem; here are the concrete operations.">Vier Arbeitsfelder, die auf demselben Rechner zusammenlaufen. Die Showcase-Karten sprechen von Computer, Kanälen, Routinen und Ökosystem; hier stehen die konkreten Operationen.</p>
+
+        <article class="card" data-search style="margin-top:22px">
+          <h3 data-de="GitHub- &amp; Pull-Request-Betrieb" data-en="GitHub &amp; pull request operations">GitHub- &amp; Pull-Request-Betrieb</h3>
+          <p data-de="Nova sichtet offene Reviews, setzt Priorität, löst Merge-Konflikte auf einem Arbeitsbranch und arbeitet Review-Kommentare ab — einschließlich automatischer Befunde eines Review-Bots. Danach laufen die Checks der CI. Ein Squash-Merge erfolgt erst nach grünem Verify und menschlicher Bestätigung." data-en="Nova scans open reviews, sets priority, resolves merge conflicts on a working branch, and works through review comments — including automated findings from a review bot. CI checks run after that. A squash-merge happens only after a green Verify and human confirmation.">Nova sichtet offene Reviews, setzt Priorität, löst Merge-Konflikte auf einem Arbeitsbranch und arbeitet Review-Kommentare ab — einschließlich automatischer Befunde eines Review-Bots. Danach laufen die Checks der CI. Ein Squash-Merge erfolgt erst nach grünem Verify und menschlicher Bestätigung.</p>
+          <ul>
+            <li data-de="Triage: Queue lesen, Blocker finden, nächsten sinnvollen PR wählen." data-en="Triage: read the queue, find the blocker, pick the next useful pull request.">Triage: Queue lesen, Blocker finden, nächsten sinnvollen PR wählen.</li>
+            <li data-de="Konfliktlösung: beide Seiten lesen, eine Fassung schreiben, Diff prüfen." data-en="Conflict resolution: read both sides, write one version, inspect the diff.">Konfliktlösung: beide Seiten lesen, eine Fassung schreiben, Diff prüfen.</li>
+            <li data-de="Review-Fixes: Kommentar für Kommentar, mit erneutem Testlauf." data-en="Review fixes: comment by comment, with a fresh test run.">Review-Fixes: Kommentar für Kommentar, mit erneutem Testlauf.</li>
+            <li data-de="CI-Verify: die Suite, die das Repository wirklich ausführt, lokal spiegeln." data-en="CI verify: mirror the suite the repository actually runs.">CI-Verify: die Suite, die das Repository wirklich ausführt, lokal spiegeln.</li>
+          </ul>
+        </article>
+
+        <article class="card" data-search style="margin-top:14px">
+          <h3 data-de="Technische Audits &amp; Spec-Upgrades" data-en="Technical audits &amp; spec upgrades">Technische Audits &amp; Spec-Upgrades</h3>
+          <p data-de="Nova liest OpenAPI- oder Swagger-Dokumente, markiert Abweichungen zwischen Spec und Implementierung und schreibt eine Upgrade-Liste. Zertifizierungs-Checklisten werden Punkt für Punkt gegen den aktuellen Stand gehalten — mit Beleg, nicht mit Häkchen ohne Quelle." data-en="Nova reads OpenAPI or Swagger documents, marks drift between spec and implementation, and writes an upgrade list. Certification checklists are held point by point against the current state — with evidence, and with a source for every tick.">Nova liest OpenAPI- oder Swagger-Dokumente, markiert Abweichungen zwischen Spec und Implementierung und schreibt eine Upgrade-Liste. Zertifizierungs-Checklisten werden Punkt für Punkt gegen den aktuellen Stand gehalten — mit Beleg, nicht mit Häkchen ohne Quelle.</p>
+        </article>
+
+        <article class="card" data-search style="margin-top:14px">
+          <h3 data-de="Automatisierte Lieferungen" data-en="Automated deliverables">Automatisierte Lieferungen</h3>
+          <p data-de="Aus Notizen, Tabellen und dem letzten Bericht entsteht ein PDF oder ein strukturierter Leitfaden. Geplante Routinen prüfen Builds und fassen nur zusammen, was Aufmerksamkeit braucht. Die Zahlen im Dokument müssen zur Quelle passen; Verify liest Summen und Seitenumbrüche." data-en="Notes, tables, and the last report become a PDF or a structured guide. Scheduled routines check builds and summarize only what needs attention. Figures in the document must match the source; Verify reads totals and page breaks.">Aus Notizen, Tabellen und dem letzten Bericht entsteht ein PDF oder ein strukturierter Leitfaden. Geplante Routinen prüfen Builds und fassen nur zusammen, was Aufmerksamkeit braucht. Die Zahlen im Dokument müssen zur Quelle passen; Verify liest Summen und Seitenumbrüche.</p>
+        </article>
+
+        <article class="card" data-search style="margin-top:14px">
+          <h3 data-de="Mehrkanal: Stimme + Chat" data-en="Multi-channel: voice + chat">Mehrkanal: Stimme + Chat</h3>
+          <p data-de="Dieselbe Arbeit lässt sich sprechen oder schreiben. Nova antwortet im Kanal, in dem der Auftrag ankam, und hält den Stand auf beiden Seiten gleich. Eine gesprochene Kurzantwort ersetzt nicht den geschriebenen Diff, die Checkliste oder den Pull-Request-Link." data-en="The same work can be spoken or typed. Nova answers in the channel where the assignment arrived and keeps both sides in sync. A short spoken reply does not replace the written diff, checklist, or pull request link.">Dieselbe Arbeit lässt sich sprechen oder schreiben. Nova antwortet im Kanal, in dem der Auftrag ankam, und hält den Stand auf beiden Seiten gleich. Eine gesprochene Kurzantwort ersetzt nicht den geschriebenen Diff, die Checkliste oder den Pull-Request-Link.</p>
+        </article>
+      </section>
+
+      <section class="doc" id="playbooks" data-search>
+        <span class="kicker" data-de="04 · Playbooks" data-en="04 · Playbooks">04 · Playbooks</span>
+        <h2 data-de="Mission Playbooks" data-en="Mission playbooks">Mission Playbooks</h2>
+        <p data-de="Vier öffentliche Referenzabläufe. Namen wie orbit-kit sind Platzhalter. Keine internen Prompts, keine Schlüssel, keine privaten Bezeichner." data-en="Four public reference workflows. Names such as orbit-kit are placeholders. No internal prompts, no keys, no private identifiers.">Vier öffentliche Referenzabläufe. Namen wie orbit-kit sind Platzhalter. Keine internen Prompts, keine Schlüssel, keine privaten Bezeichner.</p>
+
+        <article class="play" id="pb-triage" data-search>
+          <div class="play-top">
+            <h3 data-de="PB-01 · Multi-Repo PR-Triage" data-en="PB-01 · Multi-repo PR triage">PB-01 · Multi-Repo PR-Triage</h3>
+            <span class="badge">MC-01</span>
+          </div>
+          <div class="play-body">
+            <p data-de="Mehrere Repositories haben offene Reviews. Nova soll die Queue lesen, den blockierenden Konflikt finden und einen sauberen Stand liefern — ohne zu mergen." data-en="Several repositories have open reviews. Nova should read the queue, find the blocking conflict, and return a clean state — without merging.">Mehrere Repositories haben offene Reviews. Nova soll die Queue lesen, den blockierenden Konflikt finden und einen sauberen Stand liefern — ohne zu mergen.</p>
+            <div class="cols">
+              <div class="mini">
+                <h4 data-de="Eingaben" data-en="Inputs">Eingaben</h4>
+                <ul>
+                  <li data-de="Liste der Repository-Namen" data-en="List of repository names">Liste der Repository-Namen</li>
+                  <li data-de="Optional: Prioritätsregel (Alter, Label, fehlgeschlagene CI)" data-en="Optional: priority rule (age, label, failed CI)">Optional: Prioritätsregel (Alter, Label, fehlgeschlagene CI)</li>
+                </ul>
+              </div>
+              <div class="mini">
+                <h4 data-de="Ausgaben" data-en="Outputs">Ausgaben</h4>
+                <ul>
+                  <li data-de="Priorisierte Queue mit Blockern" data-en="Prioritized queue with blockers">Priorisierte Queue mit Blockern</li>
+                  <li data-de="Branch mit Konfliktlösung und Testnotiz" data-en="Branch with conflict resolution and test note">Branch mit Konfliktlösung und Testnotiz</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mini" style="margin-top:12px">
+              <h4 data-de="Autonome Schritte" data-en="Autonomous steps">Autonome Schritte</h4>
+              <ul>
+                <li data-de="Observe: offene PRs, Merge-Stand, Checks." data-en="Observe: open pull requests, merge state, checks.">Observe: offene PRs, Merge-Stand, Checks.</li>
+                <li data-de="Plan: ein PR zuerst, Konflikt vor Kosmetik." data-en="Plan: one pull request first, conflict before cosmetics.">Plan: ein PR zuerst, Konflikt vor Kosmetik.</li>
+                <li data-de="Execute: Konflikt lösen, Review-Kommentare abarbeiten, CI lokal spiegeln." data-en="Execute: resolve the conflict, address review comments, mirror CI locally.">Execute: Konflikt lösen, Review-Kommentare abarbeiten, CI lokal spiegeln.</li>
+                <li data-de="Verify: Diff, Tests, keine restlichen Konfliktmarker." data-en="Verify: diff, tests, no remaining conflict markers.">Verify: Diff, Tests, keine restlichen Konfliktmarker.</li>
+              </ul>
+            </div>
+            <p data-de="Verify-Kriterium: der PR ist mergebar oder der verbleibende Blocker ist benannt. Merge selbst bleibt hinter dem menschlichen Gate." data-en="Verify criterion: the pull request is mergeable or the remaining blocker is named. The merge itself stays behind the human gate.">Verify-Kriterium: der PR ist mergebar oder der verbleibende Blocker ist benannt. Merge selbst bleibt hinter dem menschlichen Gate.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>PB-01 · brief</span>
+                <button class="copy" type="button" data-copy="pb01" data-de="Kopieren" data-en="Copy">Kopieren</button>
+              </div>
+              <pre id="pb01">repo queue:
+  orbit-kit     #128  conflict in src/nav.ts
+  docs-site     #44   review comments open
+  portal-theme  #19   CI green, waiting
+
+priority: orbit-kit #128
+action: resolve conflict, run tests, do not merge
+verify: no conflict markers · tests green · summary posted</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="play" id="pb-api" data-search>
+          <div class="play-top">
+            <h3 data-de="PB-02 · Fork-Branch API-Cleanup" data-en="PB-02 · Fork-branch API cleanup">PB-02 · Fork-Branch API-Cleanup</h3>
+            <span class="badge">API</span>
+          </div>
+          <div class="play-body">
+            <p data-de="Ein Fork-Branch trägt eine gewachsene API-Beschreibung. Nova soll tote Pfade, doppelte Schemas und veraltete Beispiele finden und einen aufgeräumten Stand als Pull Request vorbereiten." data-en="A fork branch carries a grown API description. Nova should find dead paths, duplicate schemas, and stale examples, then prepare a cleaned state as a pull request.">Ein Fork-Branch trägt eine gewachsene API-Beschreibung. Nova soll tote Pfade, doppelte Schemas und veraltete Beispiele finden und einen aufgeräumten Stand als Pull Request vorbereiten.</p>
+            <div class="cols">
+              <div class="mini">
+                <h4 data-de="Eingaben" data-en="Inputs">Eingaben</h4>
+                <ul>
+                  <li data-de="Fork, Branch, Pfad zur Spec (OpenAPI/Swagger)" data-en="Fork, branch, path to the spec (OpenAPI/Swagger)">Fork, Branch, Pfad zur Spec (OpenAPI/Swagger)</li>
+                  <li data-de="Optional: Liste erlaubter öffentlicher Endpunkte" data-en="Optional: list of allowed public endpoints">Optional: Liste erlaubter öffentlicher Endpunkte</li>
+                </ul>
+              </div>
+              <div class="mini">
+                <h4 data-de="Ausgaben" data-en="Outputs">Ausgaben</h4>
+                <ul>
+                  <li data-de="Cleanup-Diff und kurze Befundliste" data-en="Cleanup diff and a short findings list">Cleanup-Diff und kurze Befundliste</li>
+                  <li data-de="Pull Request gegen den Fork-Branch" data-en="Pull request against the fork branch">Pull Request gegen den Fork-Branch</li>
+                </ul>
+              </div>
+            </div>
+            <p data-de="Verify-Kriterium: die Spec bleibt parsebar, entfernte Pfade sind in der Befundliste begründet, Beispiele enthalten keine Geheimnisse." data-en="Verify criterion: the spec still parses, removed paths are justified in the findings list, examples contain no secrets.">Verify-Kriterium: die Spec bleibt parsebar, entfernte Pfade sind in der Befundliste begründet, Beispiele enthalten keine Geheimnisse.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>PB-02 · checklist</span>
+                <button class="copy" type="button" data-copy="pb02" data-de="Kopieren" data-en="Copy">Kopieren</button>
+              </div>
+              <pre id="pb02">observe: load openapi.yaml on the fork branch
+plan:    drop unused paths · merge duplicate schemas · refresh examples
+execute: edit on a working branch · keep a findings list
+verify:  spec parses · examples use placeholder hosts · no tokens
+deliver: pull request + findings, wait for review</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="play" id="pb-deploy" data-search>
+          <div class="play-top">
+            <h3 data-de="PB-03 · Statisches Showcase-Deployment" data-en="PB-03 · Static showcase deployment">PB-03 · Statisches Showcase-Deployment</h3>
+            <span class="badge">PAGES</span>
+          </div>
+          <div class="play-body">
+            <p data-de="Eine neue statische Seite soll unter qapdex-maker.github.io erscheinen. Nova legt die Datei an, registriert die Seite nur dann im Portal, wenn sie ein eigener Showcase ist, und öffnet einen Pull Request. Der Merge bleibt ein menschliches Gate." data-en="A new static page should appear on qapdex-maker.github.io. Nova adds the file, registers the page in the portal only when it is its own showcase, and opens a pull request. The merge remains a human gate.">Eine neue statische Seite soll unter qapdex-maker.github.io erscheinen. Nova legt die Datei an, registriert die Seite nur dann im Portal, wenn sie ein eigener Showcase ist, und öffnet einen Pull Request. Der Merge bleibt ein menschliches Gate.</p>
+            <div class="cols">
+              <div class="mini">
+                <h4 data-de="Eingaben" data-en="Inputs">Eingaben</h4>
+                <ul>
+                  <li data-de="Zielpfad, etwa nova/docs/" data-en="Target path, for example nova/docs/">Zielpfad, etwa nova/docs/</li>
+                  <li data-de="Ob die Seite eine eigene Portal-Karte braucht" data-en="Whether the page needs its own portal card">Ob die Seite eine eigene Portal-Karte braucht</li>
+                </ul>
+              </div>
+              <div class="mini">
+                <h4 data-de="Ausgaben" data-en="Outputs">Ausgaben</h4>
+                <ul>
+                  <li data-de="HTML-Seite, Nav-Link, README/llms.txt falls nötig" data-en="HTML page, nav link, README/llms.txt if needed">HTML-Seite, Nav-Link, README/llms.txt falls nötig</li>
+                  <li data-de="Pull Request, CI-Log, keine Portalzahl-Änderung bei Unterseiten" data-en="Pull request, CI log, no portal-count change for subpages">Pull Request, CI-Log, keine Portalzahl-Änderung bei Unterseiten</li>
+                </ul>
+              </div>
+            </div>
+            <p data-de="Verify-Kriterium: relative Pfade, DE/EN falls die Elternseite das Muster hat, CI grün, Unterseite erhöht die Portalzählung nicht." data-en="Verify criterion: relative paths, DE/EN if the parent page uses that pattern, CI green, a subpage does not raise the portal count.">Verify-Kriterium: relative Pfade, DE/EN falls die Elternseite das Muster hat, CI grün, Unterseite erhöht die Portalzählung nicht.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>PB-03 · deploy notes</span>
+                <button class="copy" type="button" data-copy="pb03" data-de="Kopieren" data-en="Copy">Kopieren</button>
+              </div>
+              <pre id="pb03">path:     nova/docs/index.html
+parent:   nova/index.html  → add Docs link in header and footer
+portal:   keep the Nova card pointing at nova/
+docs:     README.md + llms.txt mention /nova/docs/
+hygiene:  node deploy-hygiene.js
+ci:       .github/workflows/site-ci.yml
+gate:     open pull request · do not merge</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="play" id="pb-audit" data-search>
+          <div class="play-top">
+            <h3 data-de="PB-04 · Spec-Audit &amp; Checkliste" data-en="PB-04 · Spec audit &amp; checklist">PB-04 · Spec-Audit &amp; Checkliste</h3>
+            <span class="badge">AUDIT</span>
+          </div>
+          <div class="play-body">
+            <p data-de="Eine öffentliche API-Spec und eine Zertifizierungs-Checkliste liegen vor. Nova soll Abweichungen finden, Upgrade-Schritte ordnen und einen lesbaren Bericht liefern." data-en="A public API spec and a certification checklist are available. Nova should find drift, order the upgrade steps, and deliver a readable report.">Eine öffentliche API-Spec und eine Zertifizierungs-Checkliste liegen vor. Nova soll Abweichungen finden, Upgrade-Schritte ordnen und einen lesbaren Bericht liefern.</p>
+            <div class="cols">
+              <div class="mini">
+                <h4 data-de="Eingaben" data-en="Inputs">Eingaben</h4>
+                <ul>
+                  <li data-de="Spec-Datei und Checkliste" data-en="Spec file and checklist">Spec-Datei und Checkliste</li>
+                  <li data-de="Optional: aktuelle Implementierungsnotizen" data-en="Optional: current implementation notes">Optional: aktuelle Implementierungsnotizen</li>
+                </ul>
+              </div>
+              <div class="mini">
+                <h4 data-de="Ausgaben" data-en="Outputs">Ausgaben</h4>
+                <ul>
+                  <li data-de="Befundtabelle: erfüllt / abweichend / unbelegt" data-en="Findings table: met / drifted / unevidenced">Befundtabelle: erfüllt / abweichend / unbelegt</li>
+                  <li data-de="Upgrade-Reihenfolge mit Verify-Kriterium je Schritt" data-en="Upgrade order with a verify criterion per step">Upgrade-Reihenfolge mit Verify-Kriterium je Schritt</li>
+                </ul>
+              </div>
+            </div>
+            <p data-de="Verify-Kriterium: jeder Checklistenpunkt hat einen Beleg oder ist ausdrücklich als unbelegt markiert. Der Bericht erfindet keine Konformität." data-en="Verify criterion: every checklist item has evidence or is explicitly marked unevidenced. The report does not invent conformity.">Verify-Kriterium: jeder Checklistenpunkt hat einen Beleg oder ist ausdrücklich als unbelegt markiert. Der Bericht erfindet keine Konformität.</p>
+            <div class="snippet">
+              <div class="snippet-bar">
+                <span>PB-04 · report skeleton</span>
+                <button class="copy" type="button" data-copy="pb04" data-de="Kopieren" data-en="Copy">Kopieren</button>
+              </div>
+              <pre id="pb04"># Spec audit — public API
+source: openapi.yaml
+checklist: certification.md
+
+| item | state        | evidence              |
+| GET /health | met   | path present, 200 schema |
+| auth header | drifted | spec optional, notes require |
+| rate limit  | unevidenced | no source in repo |
+
+next: align auth notes with spec · then re-read checklist</pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="doc" id="architecture" data-search>
+        <span class="kicker" data-de="05 · Architektur" data-en="05 · Architecture">05 · Architektur</span>
+        <h2 data-de="Technische Architektur von /nova/" data-en="Technical architecture of /nova/">Technische Architektur von /nova/</h2>
+        <p data-de="Beide Nova-Seiten sind einzelne HTML-Dateien ohne Build-Schritt, ohne Paketmanager und ohne Laufzeit-Abhängigkeit außer den Schriftarten. GitHub Pages liefert sie als statische Dateien aus." data-en="Both Nova pages are single HTML files with no build step, no package manager, and no runtime dependency besides the fonts. GitHub Pages serves them as static files.">Beide Nova-Seiten sind einzelne HTML-Dateien ohne Build-Schritt, ohne Paketmanager und ohne Laufzeit-Abhängigkeit außer den Schriftarten. GitHub Pages liefert sie als statische Dateien aus.</p>
+        <table>
+          <thead>
+            <tr>
+              <th data-de="Baustein" data-en="Piece">Baustein</th>
+              <th data-de="Umsetzung" data-en="Implementation">Umsetzung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search>
+              <td>HTML5 / CSS3 / JS</td>
+              <td data-de="Inline-CSS und ein IIFE. Kein Framework, kein Bundler." data-en="Inline CSS and one IIFE. No framework, no bundler.">Inline-CSS und ein IIFE. Kein Framework, kein Bundler.</td>
+            </tr>
+            <tr data-search>
+              <td data-de="Orbit-Canvas" data-en="Orbit canvas">Orbit-Canvas</td>
+              <td data-de="nova/index.html zeichnet eine Konstellation auf Canvas, inklusive Resize, DPR und prefers-reduced-motion." data-en="nova/index.html draws a constellation on canvas, including resize, DPR, and prefers-reduced-motion.">nova/index.html zeichnet eine Konstellation auf Canvas, inklusive Resize, DPR und prefers-reduced-motion.</td>
+            </tr>
+            <tr data-search>
+              <td data-de="Missions-Simulator" data-en="Mission simulator">Missions-Simulator</td>
+              <td data-de="Vier Missionen (PR-Triage, Routine, Bericht, Stimme) laufen lokal mit Play/Pause/Reset. Es gibt keinen Serveraufruf." data-en="Four missions (PR triage, routine, report, voice) run locally with play/pause/reset. There is no server call.">Vier Missionen (PR-Triage, Routine, Bericht, Stimme) laufen lokal mit Play/Pause/Reset. Es gibt keinen Serveraufruf.</td>
+            </tr>
+            <tr data-search>
+              <td data-de="Barrierefreiheit" data-en="Accessibility">Barrierefreiheit</td>
+              <td data-de="Skip-Link, sichtbarer Fokus, Tastaturbedienung, aria-pressed/aria-selected, reduced motion." data-en="Skip link, visible focus, keyboard use, aria-pressed/aria-selected, reduced motion.">Skip-Link, sichtbarer Fokus, Tastaturbedienung, aria-pressed/aria-selected, reduced motion.</td>
+            </tr>
+            <tr data-search>
+              <td>DE/EN i18n</td>
+              <td data-de="data-de/data-en, Standard Deutsch, Persistenz über localStorage-Schlüssel nova_lang — dieselbe Wahl gilt für Showcase und Docs." data-en="data-de/data-en, German by default, persisted under the localStorage key nova_lang — showcase and docs share the choice.">data-de/data-en, Standard Deutsch, Persistenz über localStorage-Schlüssel nova_lang — dieselbe Wahl gilt für Showcase und Docs.</td>
+            </tr>
+            <tr data-search>
+              <td>CI / Hygiene</td>
+              <td data-de="site-ci.yml fährt die Repo-Suite. deploy-hygiene.js ist das Pre-Push-Gate. check-docs.sh hält README-Zahlen fest. /nova/docs/ ist eine Unterseite, keine neue Portal-Karte." data-en="site-ci.yml runs the repo suite. deploy-hygiene.js is the pre-push gate. check-docs.sh pins README figures. /nova/docs/ is a subpage, and the portal keeps a single Nova card.">site-ci.yml fährt die Repo-Suite. deploy-hygiene.js ist das Pre-Push-Gate. check-docs.sh hält README-Zahlen fest. /nova/docs/ ist eine Unterseite, keine neue Portal-Karte.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 data-de="Dateilayout" data-en="File layout">Dateilayout</h3>
+        <div class="snippet">
+          <div class="snippet-bar">
+            <span>nova/</span>
+            <button class="copy" type="button" data-copy="layout" data-de="Kopieren" data-en="Copy">Kopieren</button>
+          </div>
+          <pre id="layout">nova/index.html        Mission Control showcase
+nova/docs/index.html   this handbook
+README.md              lists nova/ and nova/docs/
+llms.txt               links /nova/ and /nova/docs/</pre>
+        </div>
+        <p data-de="Relative Links halten die Seiten auch dann gültig, wenn sie nicht von der Domainwurzel gelesen werden: von den Docs aus führen ../ zur Mission Control und ../../ zum Portal." data-en="Relative links keep the pages valid even when they are not read from the domain root: from the docs, ../ leads to Mission Control and ../../ to the portal.">Relative Links halten die Seiten auch dann gültig, wenn sie nicht von der Domainwurzel gelesen werden: von den Docs aus führen ../ zur Mission Control und ../../ zum Portal.</p>
+      </section>
+
+      <section class="doc" id="faq" data-search>
+        <span class="kicker" data-de="06 · Referenz" data-en="06 · Reference">06 · Referenz</span>
+        <h2 data-de="Kurzreferenz &amp; FAQ" data-en="Quick reference &amp; FAQ">Kurzreferenz &amp; FAQ</h2>
+        <table>
+          <thead>
+            <tr>
+              <th data-de="Ziel" data-en="Target">Ziel</th>
+              <th data-de="Pfad" data-en="Path">Pfad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search><td>Nova Mission Control</td><td><a class="inline" href="../">../</a> · /nova/</td></tr>
+            <tr data-search><td>Nova Docs</td><td><a class="inline" href="./">./</a> · /nova/docs/</td></tr>
+            <tr data-search><td>Portal</td><td><a class="inline" href="../../">../../</a> · /</td></tr>
+            <tr data-search><td>Repository</td><td><a class="inline" href="https://github.com/qapdex-maker/qapdex-maker.github.io" target="_blank" rel="noopener">github.com/qapdex-maker/qapdex-maker.github.io</a></td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-de="Tastatur &amp; Navigation" data-en="Keyboard &amp; navigation">Tastatur &amp; Navigation</h3>
+        <ul>
+          <li data-de="Tab erreicht Skip-Link, Navigation, Suche, Inhalt und Kopierknöpfe." data-en="Tab reaches the skip link, navigation, search, content, and copy buttons.">Tab erreicht Skip-Link, Navigation, Suche, Inhalt und Kopierknöpfe.</li>
+          <li data-de="Auf schmalen Viewports öffnet „Inhalt“ die Seitenleiste." data-en="On narrow viewports, Contents opens the sidebar.">Auf schmalen Viewports öffnet „Inhalt“ die Seitenleiste.</li>
+          <li data-de="Die Suche filtert Überschriften, Karten, Playbooks und FAQ-Zeilen live." data-en="Search filters headings, cards, playbooks, and FAQ rows live.">Die Suche filtert Überschriften, Karten, Playbooks und FAQ-Zeilen live.</li>
+          <li data-de="DE/EN merkt sich nova_lang und gilt auch auf /nova/." data-en="DE/EN remembers nova_lang and applies on /nova/ as well.">DE/EN merkt sich nova_lang und gilt auch auf /nova/.</li>
+        </ul>
+
+        <div class="faq">
+          <details data-search>
+            <summary data-de="Braucht Nova einen Server?" data-en="Does Nova need a server?">Braucht Nova einen Server?</summary>
+            <p data-de="Die Showcase- und Docs-Seiten brauchen keinen. Der Teamkollege selbst arbeitet auf seinem persistenten Computer; diese Site zeigt nur die öffentliche Beschreibung." data-en="The showcase and docs pages do not. The teammate itself works on its persistent computer; this site only shows the public description.">Die Showcase- und Docs-Seiten brauchen keinen. Der Teamkollege selbst arbeitet auf seinem persistenten Computer; diese Site zeigt nur die öffentliche Beschreibung.</p>
+          </details>
+          <details data-search>
+            <summary data-de="Warum heißt die erste Stufe auf der Showcase-Seite „Hören“?" data-en="Why does the showcase call the first stage Listen?">Warum heißt die erste Stufe auf der Showcase-Seite „Hören“?</summary>
+            <p data-de="Weil Aufträge gesprochen oder geschrieben ankommen. Observe in diesem Handbuch umfasst dieses Zuhören plus das Lesen von Repository, Diff und Checks." data-en="Because assignments arrive spoken or typed. Observe in this handbook includes that listening plus reading the repository, diff, and checks.">Weil Aufträge gesprochen oder geschrieben ankommen. Observe in diesem Handbuch umfasst dieses Zuhören plus das Lesen von Repository, Diff und Checks.</p>
+          </details>
+          <details data-search>
+            <summary data-de="Darf Nova selbst mergen?" data-en="May Nova merge on its own?">Darf Nova selbst mergen?</summary>
+            <p data-de="Nein. Squash-Merge und andere irreversible Schritte warten auf ausdrückliche menschliche Bestätigung, auch wenn Verify grün ist." data-en="No. Squash-merge and other irreversible steps wait for explicit human confirmation, even when Verify is green.">Nein. Squash-Merge und andere irreversible Schritte warten auf ausdrückliche menschliche Bestätigung, auch wenn Verify grün ist.</p>
+          </details>
+          <details data-search>
+            <summary data-de="Warum steht /nova/docs/ nicht als eigene Portal-Karte?" data-en="Why is /nova/docs/ missing its own portal card?">Warum steht /nova/docs/ nicht als eigene Portal-Karte?</summary>
+            <p data-de="Weil es eine Unterseite von Nova ist. Die Portal-Karte bleibt nova/. Die Zählung der Projekte bleibt unverändert." data-en="Because it is a subpage of Nova. The portal card stays nova/. The project count stays unchanged.">Weil es eine Unterseite von Nova ist. Die Portal-Karte bleibt nova/. Die Zählung der Projekte bleibt unverändert.</p>
+          </details>
+          <details data-search>
+            <summary data-de="Wo liegt der Quelltext?" data-en="Where is the source?">Wo liegt der Quelltext?</summary>
+            <p data-de="Im Repository qapdex-maker/qapdex-maker.github.io, Dateien nova/index.html und nova/docs/index.html." data-en="In the repository qapdex-maker/qapdex-maker.github.io, files nova/index.html and nova/docs/index.html.">Im Repository qapdex-maker/qapdex-maker.github.io, Dateien nova/index.html und nova/docs/index.html.</p>
+          </details>
+        </div>
+      </section>
+
+      <p class="no-hits" id="noHits" data-de="Keine Abschnitte passen zur Suche." data-en="No sections match this search.">Keine Abschnitte passen zur Suche.</p>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand" style="font-size:16px">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.1" fill="#e8b84a"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#7dd3c7" stroke-width="1.5"/></svg>
+        </span>
+        Nova Docs
+      </div>
+      <div data-de="Nova — Autonomous Teammate · Handbuch für qapdex-maker.github.io" data-en="Nova — Autonomous Teammate · Handbook for qapdex-maker.github.io">Nova — Autonomous Teammate · Handbuch für qapdex-maker.github.io</div>
+    </div>
+    <div class="fine">
+      <a href="../" data-de="Mission Control" data-en="Mission Control">Mission Control</a>
+      · <a href="../../" data-de="Portal" data-en="Portal">Portal</a>
+      · <a href="https://github.com/qapdex-maker/qapdex-maker.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'nova_lang';
+  var lang = 'de';
+  var toc = document.getElementById('toc');
+  var tocToggle = document.getElementById('tocToggle');
+  var search = document.getElementById('docSearch');
+  var noHits = document.getElementById('noHits');
+  var tocEmpty = document.getElementById('tocEmpty');
+
+  function applyLang(next){
+    lang = next === 'en' ? 'en' : 'de';
+    document.documentElement.lang = lang;
+    document.documentElement.classList.toggle('lang-en', lang === 'en');
+    document.documentElement.classList.toggle('lang-de', lang === 'de');
+    document.querySelectorAll('[data-de][data-en]').forEach(function(el){
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    var btn = document.getElementById('langBtn');
+    btn.textContent = lang === 'de' ? 'EN' : 'DE';
+    btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    document.title = lang === 'de' ? 'Nova Docs — Mission Control Handbuch' : 'Nova Docs — Mission Control handbook';
+    search.placeholder = search.getAttribute(lang === 'de' ? 'data-de-placeholder' : 'data-en-placeholder');
+    tocToggle.textContent = toc.classList.contains('open')
+      ? (lang === 'de' ? 'Inhalt schließen' : 'Close contents')
+      : (lang === 'de' ? 'Inhalt öffnen' : 'Open contents');
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    filterDocs();
+  }
+
+  function textOf(el){
+    return (el.textContent || '').toLowerCase();
+  }
+
+  function filterDocs(){
+    var q = (search.value || '').trim().toLowerCase();
+    document.querySelectorAll('section.doc').forEach(function(sec){
+      var heading = textOf(sec.querySelector('h2') || sec) + ' ' + textOf(sec.querySelector('.kicker') || sec);
+      var headingHit = !q || heading.indexOf(q) !== -1;
+      var sectionHit = !q || textOf(sec).indexOf(q) !== -1;
+      sec.classList.toggle('hidden-by-search', !sectionHit);
+      sec.querySelectorAll('[data-search]').forEach(function(el){
+        if (el === sec) return;
+        var hit = !q || headingHit || textOf(el).indexOf(q) !== -1;
+        el.classList.toggle('hidden-by-search', !hit);
+      });
+    });
+    var tocHits = 0;
+    document.querySelectorAll('#tocNav a').forEach(function(a){
+      var id = (a.getAttribute('href') || '').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      var host = target ? (target.closest('section.doc') || target) : null;
+      var hit = !q || textOf(a).indexOf(q) !== -1 || (host && !host.classList.contains('hidden-by-search') && textOf(host).indexOf(q) !== -1);
+      a.classList.toggle('hidden-by-search', !hit);
+      if (hit) tocHits += 1;
+    });
+    tocEmpty.style.display = q && tocHits === 0 ? 'block' : 'none';
+    var visibleSections = Array.prototype.filter.call(document.querySelectorAll('section.doc'), function(sec){
+      return !sec.classList.contains('hidden-by-search');
+    }).length;
+    noHits.classList.toggle('show', !!q && visibleSections === 0);
+  }
+
+  function setActive(){
+    var ids = Array.prototype.map.call(document.querySelectorAll('#tocNav a'), function(a){
+      return (a.getAttribute('href') || '').slice(1);
+    });
+    var current = ids[0];
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var top = el.getBoundingClientRect().top;
+      if (top <= 110) current = id;
+    });
+    document.querySelectorAll('#tocNav a').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  document.getElementById('langBtn').addEventListener('click', function(){
+    applyLang(lang === 'de' ? 'en' : 'de');
+  });
+
+  tocToggle.addEventListener('click', function(){
+    var open = !toc.classList.contains('open');
+    toc.classList.toggle('open', open);
+    tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tocToggle.textContent = open
+      ? (lang === 'de' ? 'Inhalt schließen' : 'Close contents')
+      : (lang === 'de' ? 'Inhalt öffnen' : 'Open contents');
+  });
+
+  document.getElementById('tocNav').addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (window.matchMedia('(max-width:960px)').matches) {
+      toc.classList.remove('open');
+      tocToggle.setAttribute('aria-expanded', 'false');
+      tocToggle.textContent = lang === 'de' ? 'Inhalt öffnen' : 'Open contents';
+    }
+  });
+
+  search.addEventListener('input', filterDocs);
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-copy');
+      var pre = document.getElementById(id);
+      if (!pre) return;
+      var text = pre.textContent;
+      function done(){
+        btn.classList.add('done');
+        btn.textContent = lang === 'de' ? 'Kopiert' : 'Copied';
+        setTimeout(function(){
+          btn.classList.remove('done');
+          btn.textContent = lang === 'de' ? 'Kopieren' : 'Copy';
+        }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text); done();
+        });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  window.addEventListener('scroll', setActive, {passive:true});
+  window.addEventListener('resize', setActive);
+
+  var stored = 'de';
+  try { stored = localStorage.getItem(KEY) || 'de'; } catch (e) {}
+  applyLang(stored);
+  setActive();
+})();
+</script>
+</body>
+</html>
