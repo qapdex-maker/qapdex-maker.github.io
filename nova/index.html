@@ -50,8 +50,8 @@
     border-bottom:1px solid var(--line);
   }
   nav{display:flex; align-items:center; gap:22px; min-height:68px}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.03em; font-size:18px}
-  .mark{width:32px; height:32px; border-radius:10px; background:linear-gradient(145deg,#1a2233,#0b0e16); border:1px solid var(--line); display:grid; place-items:center}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.03em; font-size:18px; flex-shrink:0}
+  .mark{width:32px; height:32px; flex-shrink:0; border-radius:10px; background:linear-gradient(145deg,#1a2233,#0b0e16); border:1px solid var(--line); display:grid; place-items:center}
   .mark svg{width:22px; height:22px}
   .links{display:flex; gap:20px; margin-left:auto; font-size:14px; color:var(--muted)}
   .links a:hover{color:var(--paper)}
@@ -68,6 +68,7 @@
   .btn.gold{background:var(--gold); color:var(--ink); border-color:var(--gold)}
   .btn.gold:hover{background:var(--gold-2)}
   .lang{min-width:46px; font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.06em}
+  .docs-jump{display:none}
 
   .hero{position:relative; padding:72px 0 28px}
   .hero::before{
@@ -225,14 +226,16 @@
     .loop{grid-template-columns:1fr 1fr}
     .stats{grid-template-columns:1fr 1fr; gap:16px 12px}
     .links{display:none}
+    .docs-jump{display:inline-flex}
   }
   @media (max-width:640px){
     .wrap{width:min(var(--maxw), calc(100% - 28px))}
     .missions, .grid, .loop{grid-template-columns:1fr}
     .orbit-card, .orbit-card canvas{min-height:320px; height:320px}
     .band{padding:28px}
-    nav{gap:10px}
-    .brand span{display:none}
+    nav{gap:8px}
+    .brand span:not(.mark){display:none}
+    .actions .btn{padding:8px 11px; font-size:12.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important; transition:none !important}
@@ -256,10 +259,12 @@
         <a href="#missions" data-de="Missionen" data-en="Missions">Missionen</a>
         <a href="#capabilities" data-de="Fähigkeiten" data-en="Capabilities">Fähigkeiten</a>
         <a href="#loop" data-de="Ablauf" data-en="Loop">Ablauf</a>
+        <a href="./docs/" data-de="Docs" data-en="Docs">Docs</a>
         <a href="/" data-de="Portal" data-en="Portal">Portal</a>
       </div>
       <div class="actions">
         <button class="btn lang" id="langBtn" type="button" aria-pressed="false">EN</button>
+        <a class="btn docs-jump" href="./docs/" data-de="Docs" data-en="Docs">Docs</a>
         <a class="btn" href="/" data-de="Zurück" data-en="Back">Zurück</a>
         <a class="btn primary" href="#missions" data-de="Konsole öffnen" data-en="Open console">Konsole öffnen</a>
       </div>
@@ -426,6 +431,7 @@
     </div>
     <div class="fine">
       <span data-de="Konzept- und Showcase-Seite." data-en="Concept and showcase page.">Konzept- und Showcase-Seite.</span>
+      · <a href="./docs/" data-de="Dokumentation" data-en="Documentation">Dokumentation</a>
       · <a href="/" data-de="Zurück zum Portal" data-en="Back to the portal">Zurück zum Portal</a>
     </div>
   </div>
