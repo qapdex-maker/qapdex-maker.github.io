@@ -1,7 +1,7 @@
 {
   "name": "macrohard-doors-os",
   "version": "2.11.55",
-  "description": "Windows-stil Desktop OS im Browser \u2014 Neo-Brutalist, 22 Apps, PWA",
+  "description": "Windows-stil Desktop OS im Browser \u2014 Neo-Brutalist, 25 Apps, PWA",
   "type": "module",
   "scripts": {
     "test": "node --test --test-concurrency=4 tests/*.test.*",

@@ -22,7 +22,7 @@ python3 -m http.server 8000
 # Öffne http://localhost:8000/
 
 # Tests ausführen
-node tests/app.test.js
+npm test
 node --check assets/app.js
 ```
 
