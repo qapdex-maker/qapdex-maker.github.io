@@ -27,7 +27,7 @@ https://docs.github.com/de/pages/quickstart
   `LICENSE` im Root gilt dafür **nicht**.
 
 ## msgraph/react — Tabs
-Hub · Reference (17.531 Endpoints, im Worker geparst) · Console (NL→Graph,
+Hub · Reference (18.243 Endpoints, im Worker geparst) · Console (NL→Graph,
 optional eigener API-Key des **gewählten Anbieters** — OpenRouter oder Nous
 Portal, je ein eigener Key-Slot) · Permissions · Breaking Radar ·
 **Skizzen** (17 Cloud-CSDL-Dokumente aus dem Fork `metadata-msgraph`; pro Klick
@@ -55,9 +55,9 @@ Proxy-Alternative stehen in der
 [API-Proxy-Notiz](msgraph/react/NOTES-API-PROXY.md); der gebaute, aber
 **nicht deployte** Worker liegt als Reserve in `~/github/repo/msgraph-proxy`.
 
-`data/index.*.json` trägt `schemaVersion` = Version des Forks, aber
-`syncDate`/`extractedFrom` = Tag der **Extraktion** (26.08.2026). Die Dateien
-sind seither nicht neu erzeugt worden. Der aktuelle Sync-Stand steht in
+`data/index.*.json` trägt `schemaVersion` 1.4.874.1 / `syncDate` 2026-12-22
+und `extractedFrom` = Tag der **Extraktion** (28.12.2026). Die Index-Pfade
+behalten die OpenAPI-`{param}`-Platzhalter. Der Sync-Stand steht auch in
 `data/manifest.json` und ist der, den der Live-Dot anzeigt.
 
 ## Tests

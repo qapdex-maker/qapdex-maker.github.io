@@ -124,7 +124,7 @@ test('both providers speak the OpenAI chat-completions shape', () => {
 
 test('the free model is the one that answered, and it is marked as such', () => {
   const { LLM_PROVIDERS } = load({ providers: true });
-  assert.equal(LLM_PROVIDERS.nous.model, 'poolside/laguna-s-2.1:free');
+  assert.equal(LLM_PROVIDERS.nous.model, 'upstage/solar-mini-4-5:free');
   // It has to look like a free model: the `:free` suffix is the only signal
   // that survives a catalogue change, and it is what the UI hint tells users.
   assert.match(LLM_PROVIDERS.nous.model, /:free$/,

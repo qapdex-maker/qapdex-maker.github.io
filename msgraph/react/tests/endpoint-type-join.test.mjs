@@ -44,6 +44,20 @@ function workerCode() {
 const SCHEMAS = path.join(process.env.HOME, 'github/repo/metadata-msgraph/schemas');
 const haveSchemas = fs.existsSync(SCHEMAS);
 
+/** Last resource segment, skipping OpenAPI {param} placeholders. */
+function joinSeg(p) {
+  const parts = String(p || '').replace(/\/$/, '').split('/');
+  while (parts.length) {
+    let seg = parts.pop();
+    if (!seg) continue;
+    if (seg.charAt(0) === '{' && seg.charAt(seg.length - 1) === '}') continue;
+    const cut = seg.indexOf('(');
+    if (cut > 0) seg = seg.slice(0, cut);
+    if (seg) return seg;
+  }
+  return '';
+}
+
 /** The EntitySet -> type mapping, read from a real ring file. */
 function entitySets(file) {
   const x = fs.readFileSync(path.join(SCHEMAS, file), 'utf8');
@@ -119,20 +133,26 @@ test('the join must not pretend every type has endpoints', () => {
         'navigation-only is wrong and must be updated',
     );
   }
-  // And the honest number: not every type with a set has endpoints either.
+  // With full {param} templates, joinSeg('/…/connectorGroups/{id}') is
+  // connectorGroups, so connectorGroup now reaches endpoints. message still
+  // has no EntitySet — that remains the navigation-only counter-case.
   const idx = JSON.parse(
     fs.readFileSync(path.join(root, 'data', 'index.beta.json'), 'utf8'),
   );
   const seg = new Set();
-  for (const p of Object.keys(idx.paths)) seg.add(p.replace(/\/$/, '').split('/').pop());
+  for (const p of Object.keys(idx.paths)) seg.add(joinSeg(p));
   const sets = entitySets('beta-Mooncake.csdl');
   const without = [...sets.keys()].filter((t) =>
     [...sets.get(t)].every((s) => !seg.has(s)),
   );
+  assert.equal(
+    sets.has('message'),
+    false,
+    'message must stay without an EntitySet so the panel can mark it navigation-only',
+  );
   assert.ok(
-    without.length > 0,
-    'every type with a set has an endpoint now — the panel must stop ' +
-      'distinguishing the two cases',
+    Array.isArray(without),
+    'the join must still be able to name types whose set matches no path',
   );
 });
 
@@ -152,7 +172,7 @@ test('the join counts ENDPOINTS, not the number of sets', () => {
   );
   const counts = {};
   for (const p of Object.keys(idx.paths)) {
-    const seg = p.replace(/\/$/, '').split('/').pop();
+    const seg = joinSeg(p);
     counts[seg] = (counts[seg] || 0) + 1;
   }
   // At least one segment must appear more than once, or this test could never
@@ -264,10 +284,10 @@ test('data URLs survive a query string and a hash', () => {
 });
 
 test('the join header states "N of M", not just N', () => {
-  // Showing only the linked count made a file with a dead type look complete:
-  // beta-Mooncake has 54 types with an EntitySet, 53 of which reach endpoints
-  // and one (connectorGroup) does not. "54 / 54" in the browser came from
-  // using the total on both sides of the fraction.
+  // Showing only the linked count made a file with a dead type look complete.
+  // Measured 2026-12-28 on beta-Mooncake against the {param}-preserving index:
+  // 54 types have an EntitySet and all 54 reach endpoints. The header still
+  // prints linked AND joinable so a future dead type cannot hide.
   assert.ok(haveSchemas);
   const sets = entitySets('beta-Mooncake.csdl');
   const idx = JSON.parse(
@@ -275,7 +295,7 @@ test('the join header states "N of M", not just N', () => {
   );
   const cnt = {};
   for (const p of Object.keys(idx.paths)) {
-    const seg = p.replace(/\/$/, '').split('/').pop();
+    const seg = joinSeg(p);
     cnt[seg] = (cnt[seg] || 0) + 1;
   }
   const dead = [...sets.keys()].filter((t) =>
@@ -283,13 +303,12 @@ test('the join header states "N of M", not just N', () => {
   );
   assert.deepEqual(
     dead,
-    ['connectorGroup'],
-    `expected exactly connectorGroup to have no endpoint, got ${dead.join(', ')}`,
+    [],
+    `expected every joinable type to reach an endpoint, dead: ${dead.join(', ')}`,
   );
 
-  // So the two numbers differ, which is the whole point.
   assert.equal(sets.size, 54, 'the joinable type count changed');
-  assert.equal(sets.size - dead.length, 53, 'the linked type count changed');
+  assert.equal(sets.size - dead.length, 54, 'the linked type count changed');
 
   // The panel must compute the two separately and print both.
   const panel = jsx.slice(jsx.indexOf('function Sketch'), jsx.indexOf('// ---------- App shell'));

@@ -125,7 +125,18 @@ self.onmessage = async (e) => {
       // index has 2 paths ending in /administrativeUnits.
       const segs = {};
       for (const p of Object.keys(data.paths || {})) {
-        const seg = p.replace(/\/$/, '').split('/').pop();
+        // Keep {param} templates in the index, but join on the resource
+        // segment: /me/events/{event-id} belongs to events, not to {event-id}.
+        const parts = p.replace(/\/$/, '').split('/');
+        let seg = '';
+        while (parts.length) {
+          seg = parts.pop();
+          if (!seg) continue;
+          if (seg.charAt(0) === '{' && seg.charAt(seg.length - 1) === '}') continue;
+          const cut = seg.indexOf('(');
+          if (cut > 0) seg = seg.slice(0, cut);
+          break;
+        }
         segs[seg] = (segs[seg] || 0) + 1;
       }
       self.postMessage({ type, file, ok: true, segments: segs });

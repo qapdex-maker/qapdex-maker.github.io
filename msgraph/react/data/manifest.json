@@ -1,10 +1,10 @@
 {
   "site": "qapdex-maker.github.io (proto)",
   "title": "Graph Metadata Hub + Semantics Console",
-  "schemaVersion": "1.4.759.0",
-  "syncDate": "2026-09-18",
-  "siteVersion": "2026.08.29-1",
-  "buildDate": "2026-08-29",
+  "schemaVersion": "1.4.874.1",
+  "syncDate": "2026-12-22",
+  "siteVersion": "2026.12.28-1",
+  "buildDate": "2026-12-28",
   "projects": [
     {
       "name": "metadata-msgraph",
@@ -32,8 +32,8 @@
       "id": "reference",
       "label": "Reference",
       "type": "reference",
-      "spec": "https://raw.githubusercontent.com/qapdex-maker/metadata/master/openapi/v1.0/openapi.yaml",
-      "specBeta": "https://raw.githubusercontent.com/qapdex-maker/metadata/master/openapi/beta/openapi.yaml",
+      "spec": "https://raw.githubusercontent.com/qapdex-maker/metadata/main/openapi/v1.0/openapi.yaml",
+      "specBeta": "https://raw.githubusercontent.com/qapdex-maker/metadata/main/openapi/beta/openapi.yaml",
       "specNote": "raw.githubusercontent.com mit CORS: *. Der Worker liest die Spec als Text (res.text()), nie als Browser-Dokument — kein Freeze. Die alten Release-Assets scheiterten mit 'TypeError: Failed to fetch' (keine CORS-Header auf github.com/releases/download)."
     },
     {
@@ -53,13 +53,13 @@
     }
   ],
   "specRaw": {
-    "v1.0": "https://raw.githubusercontent.com/qapdex-maker/metadata/master/openapi/v1.0/openapi.yaml",
-    "beta": "https://raw.githubusercontent.com/qapdex-maker/metadata/master/openapi/beta/openapi.yaml"
+    "v1.0": "https://raw.githubusercontent.com/qapdex-maker/metadata/main/openapi/v1.0/openapi.yaml",
+    "beta": "https://raw.githubusercontent.com/qapdex-maker/metadata/main/openapi/beta/openapi.yaml"
   },
-  "schemaVersionNote": "Aus den Schema-Sync-Commits des Forks abgeleitet, nicht aus dem OpenAPI-Header: der Spec nennt nur 'v1.0' bzw. 'beta'. Stand 2026-10-01, Commit b8cbef92.",
+  "schemaVersionNote": "Aus den Schema-Sync-Commits von microsoftgraph/msgraph-metadata abgeleitet, nicht aus dem OpenAPI-Header: der Spec nennt nur 'v1.0' bzw. 'beta'. Stand 2026-12-22, Schema 1.4.874.1, Commit 224d317f (HEAD b6cd9259 nach Type-Mapping-Baselines).",
   "specRelease": {
-    "tag": "spec-2026-10-01",
-    "commit": "b8cbef92",
-    "url": "https://github.com/qapdex-maker/metadata-msgraph/releases/tag/spec-2026-10-01"
+    "tag": "schema-2026-12-22",
+    "commit": "224d317f",
+    "url": "https://github.com/microsoftgraph/msgraph-metadata/commit/224d317f1ca1a743e9e58362b2d0a3445f00981c"
   }
 }

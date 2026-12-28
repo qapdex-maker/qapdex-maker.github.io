@@ -109,7 +109,7 @@ test('the spec links point at raw.githubusercontent (CORS: *)', () => {
   // raw.githubusercontent serves `access-control-allow-origin: *`, so the
   // worker's fetch() succeeds. github.com/releases/download sets no CORS
   // headers, so the worker's fetch() fails with "TypeError: Failed to fetch".
-  assert.match(srcCode, /const RAW = 'https:\/\/raw\.githubusercontent\.com\/qapdex-maker\/metadata\/master\/'/);
+  assert.match(srcCode, /const RAW = 'https:\/\/raw\.githubusercontent\.com\/qapdex-maker\/metadata\/main\/'/);
   assert.match(srcCode, /const SPEC = \{[^}]*'v1\.0': 'openapi\/v1\.0\/openapi\.yaml'[^}]*beta: 'openapi\/beta\/openapi\.yaml'/s);
 
   // The download list no longer carries spec URLs — the specs are previewed
@@ -150,7 +150,7 @@ test('the CSDL and type-mapping links stay on raw — they were measured fine', 
   // taken from the panel's table), the largest sketch. My first limit of
   // 8 MB was wrong by 10 KB and the test caught it — the assertion has to
   // come from the file, not from my memory of it.
-  const LARGEST_CSDL_KB = 8273;
+  const LARGEST_CSDL_KB = 9108;
   assert.ok(LARGEST_CSDL_KB * 1024 > RAW_LIMIT,
     'the largest CSDL is ABOVE the raw limit, so size alone is not the reason it is allowed');
   // What actually saves a CSDL is that the worker parses it as TEXT and
@@ -189,7 +189,7 @@ test('app.js is the current compile of app.jsx (the F4 trap)', () => {
   // A stale app.js served from Pages while app.jsx says otherwise was a real
   // incident: curl saw 42382 bytes, the browser saw 32099. So this asserts
   // the RAW constant reached the compiled output, not the whole hash.
-  assert.match(app, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/master/);
+  assert.match(app, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/main/);
   assert.ok(!/const SITE =/.test(app), 'compiled app.js still carries the dead SITE constant');
 });
 
@@ -197,7 +197,7 @@ test('manifest specRaw carries the raw.githubusercontent URLs, and both agree wi
   const raw = manifest.specRaw;
   assert.ok(raw && raw['v1.0'] && raw.beta, 'specRaw is missing a variant');
   for (const [variant, url] of Object.entries(raw)) {
-    assert.match(url, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/master\/openapi\//,
+    assert.match(url, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/main\/openapi\//,
       `specRaw.${variant} still points at a release asset: ${url}`);
     assert.ok(!url.includes('github.com/releases/download'),
       `specRaw.${variant} is the CORS-failing URL: ${url}`);
@@ -208,17 +208,17 @@ test('manifest specRaw carries the raw.githubusercontent URLs, and both agree wi
   }
   const ref = manifest.tabs.find((t) => t.id === 'reference');
   assert.ok(ref && ref.spec, 'the reference tab lost its spec URL');
-  assert.match(ref.spec, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/master\/openapi\//);
+  assert.match(ref.spec, /raw\.githubusercontent\.com\/qapdex-maker\/metadata\/main\/openapi\//);
   assert.ok(ref.specBeta, 'the beta spec URL is missing from the reference tab');
 });
 
 test('the manifest sync date matches the fork, not an old snapshot', () => {
-  // It read 1.4.711.0 / 2026-08-26 while the fork had synced to 1.4.759.0 on
-  // 2026-09-18 (commit 71b498cb). The live dot then advertised a sync state
-  // three weeks stale — the same "trust the badge" problem as the static
+  // It read 1.4.759.0 / 2026-09-18 while upstream had synced to 1.4.874.1 on
+  // 2026-12-22 (commit 224d317f). The live dot then advertised a sync state
+  // months stale — the same "trust the badge" problem as the static
   // `● live` dot that F2 fixed, in a different field.
-  assert.equal(manifest.schemaVersion, '1.4.759.0');
-  assert.equal(manifest.syncDate, '2026-09-18');
+  assert.equal(manifest.schemaVersion, '1.4.874.1');
+  assert.equal(manifest.syncDate, '2026-12-22');
   assert.ok(manifest.schemaVersionNote, 'the derived version needs its provenance in the file');
 });
 
