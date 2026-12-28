@@ -35,6 +35,9 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Gespeicherte EN-Wahl: Inhalt erst zeigen, wenn das Skript umgestellt hat. */
+html.i18n-pending body { visibility: hidden; }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -54,6 +57,60 @@ p { margin: 0 0 1rem; }
   display: flex;
   justify-content: center;
   padding: clamp(1.75rem, 5vw, 3rem) 0;
+}
+
+header.site {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+}
+
+header.site .mark {
+  grid-column: 2;
+  justify-self: center;
+}
+
+/* Sprache: dieselbe Mono-Stimme wie Kicker und Fuss, oben rechts. */
+.lang {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.lang button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0.1rem;
+  margin: 0;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.lang button:hover {
+  color: var(--ink);
+}
+
+.lang button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.langSep {
+  color: var(--muted);
 }
 
 .site:last-of-type {
@@ -155,29 +212,15 @@ h1 .num {
  * wieder verschwinden muss. */
 .tbd { color: var(--accent); }
 
-/* ---------- Notiz und Bildmarke ---------- */
+/* ---------- Notiz ---------- */
 
-.note,
-.signs {
+.note {
   margin-top: clamp(3.5rem, 9vw, 6rem);
   padding-top: clamp(2rem, 5vw, 3rem);
   border-top: 1px solid var(--line);
 }
 
 .note p:last-child { max-width: 34rem; }
-
-.signs .sign {
-  width: 140px;
-  height: auto;
-  opacity: 0.9;
-  /* JPEG auf weissem Grund — im Dark Mode sonst ein weisser Fleck.
-   * mix-blend hält die Kante weich statt hart abgeschnitten. */
-  mix-blend-mode: multiply;
-}
-
-@media (prefers-color-scheme: dark) {
-  .signs .sign { mix-blend-mode: screen; }
-}
 
 /* ---------- Bewegung ---------- */
 
