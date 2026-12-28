@@ -3,9 +3,8 @@
 Teaser-Seite für eine Party, deren Datum noch nicht steht. Wird später zur
 Party-Seite ausgebaut; die Struktur ist darauf ausgelegt.
 
-**Stand 2026-10-07:** unverändert seit dem 2026-09-30. Seite bleibt vorerst genau
-so, wie sie ist — Datum, Ort und Line-Up kommen erst, wenn sie feststehen.
-Letzter Commit auf `exil/`: `d8fe957`.
+**Stand 2026-12-28:** untere Bildmarke mit `// WER DAS ÜBERLEBT HAT` entfernt,
+DE/EN-Umschalter ergänzt. Datum, Ort und Line-Up kommen erst, wenn sie feststehen.
 
 Live: <https://qapdex-maker.github.io/exil/>
 
@@ -15,21 +14,20 @@ Live: <https://qapdex-maker.github.io/exil/>
 |---|---|
 | Seite | `index.html` |
 | Stylesheet | `assets/exil.css` |
+| Sprache | `assets/exil.js` |
 | Wortmarke | `assets/IMG_0409.PNG` (507×739, RGBA, 79 % transparent) |
-| Bildmarke | `assets/IMG_0412.jpg` (330×297, schwarz auf weiß) |
+| Bildmarke | `assets/IMG_0412.jpg` (330×297, schwarz auf weiß; derzeit nicht auf der Seite) |
 
-Kein JavaScript. Die Seite funktioniert offline und ohne Skripte.
+Ohne JavaScript bleibt die Seite auf Deutsch lesbar. Mit Skript merkt sich
+`localStorage` unter `exil-lang` die Wahl DE oder EN; Default ist `de`.
 
 ## Die Logos
 
 Beide Bilder sind unverändert aus `~/storage/downloads/exil/` übernommen.
 `IMG_0409.PNG` hat einen Alphakanal und braucht deshalb keinen Kasten
-darum herum; `IMG_0412.jpg` ist ein JPEG auf weißem Grund und wird über
-`mix-blend-mode` an Light und Dark Mode angepasst (`multiply` bzw. `screen`),
-damit es im dunklen Modus kein weißer Fleck wird.
+darum herum.
 
-Einsatz bewusst zurückhaltend: 96 px Wortmarke im Kopf, 140 px Bildmarke am
-Ende. Kein Banner.
+Einsatz bewusst zurückhaltend: 96 px Wortmarke im Kopf. Kein Banner.
 
 ## Platzhalter, die später verschwinden
 
@@ -44,14 +42,13 @@ Struktur muss sich ändern.
 
 Im Chromium gegen den echten Server gemessen, nicht nur gelesen:
 
-- beide Logos laden, `alt`-Text und `width`/`height` gesetzt
+- Wortmarke lädt, `alt`-Text und `width`/`height` gesetzt
 - kein horizontaler Overflow bei 390 px und 1280 px
 - Dark Mode schaltet über `prefers-color-scheme`
 - Kontraste WCAG AA: 4,9:1 hell, 6,64:1 dunkel
 - Portal-Karte und Event-Filter zeigen auf diese Seite
 - keine Console-Fehler
-
-Nach dem Deploy zusätzlich live geprüft, Desktop und 390 px, 12/12 bestanden.
+- DE/EN schaltet sichtbare Texte, `<html lang>` und `<title>`
 
 ## Portal
 
