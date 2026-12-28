@@ -18,7 +18,7 @@ Die v2 ist eine separate Preview-Fassung unter `/v2/`. Sie wird nicht über die 
 
 ## 3. Inhalt / Daten
 
-Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 14 Einträge, 5 Kategorien, 13 `live` und 1 `soon`.
+Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 15 Einträge, 5 Kategorien, 14 `live` und 1 `soon`.
 
 | # | Name | Kategorie | Status | Link |
 | --- | --- | --- | --- | --- |
@@ -36,10 +36,11 @@ Die Projektliste liegt als `pages`-Array im Script von `index.html`. Aktuell 14 
 | 12 | Reaktions-Sandbox | Dev Tools | live | `jsmol/reaction.html` |
 | 13 | MakerOS | Self-hosted App | live | `macrohard/` |
 | 14 | Ring (RNG) | Meme / Token | live | `rng/` |
+| 15 | Nova | Dev Tools | live | `nova/` |
 
-Kategorien: Self-hosted App (3), Dev Tools (6), Meme / Token (2), Microsoft (1), Event (1).
+Kategorien: Self-hosted App (3), Dev Tools (7), Meme / Token (2), Microsoft (1), Event (1).
 
-Statische Hero-Zahlen: 14 Projekte, 5 Kategorien, DE/EN. Sie sind bewusst hart codiert; bei neuen Einträgen müssen sie angepasst werden — auch in der Root-Leiste und im Hero-CTA.
+Statische Hero-Zahlen: 15 Projekte, 5 Kategorien, DE/EN. Sie sind bewusst hart codiert; bei neuen Einträgen müssen sie angepasst werden — auch in der Root-Leiste und im Hero-CTA.
 
 ## 4. Was gegenüber dem Draft behoben war
 
@@ -67,7 +68,7 @@ Die finale Fassung:
 
 ## 5. v2.1 — Redesign und Root-Integration
 
-- **Dunkler Hero & Orbit-Visual:** Der Hero ist jetzt ein dunkles Panel mit Grid, Glow und einem orbitalen `v2`-Core statt der früheren hellen Karten. Vier Pillen (14 Projekte, 5 Kategorien, 13 live, 1 geplant) und die Preview-Zeile sind positioniert, um auf 320–1440 px keine Überlappung zu erzeugen.
+- **Dunkler Hero & Orbit-Visual:** Der Hero ist jetzt ein dunkles Panel mit Grid, Glow und einem orbitalen `v2`-Core statt der früheren hellen Karten. Vier Pillen (15 Projekte, 5 Kategorien, 14 live, 1 geplant) und die Preview-Zeile sind positioniert, um auf 320–1440 px keine Überlappung zu erzeugen.
 - **„Neu in v2“-Section:** Eine eigene Feature-Section mit vier Karten (Filter, DE/EN, Responsiv, Ohne Build) macht die Version sichtbar. Die Navigation und der Footer haben einen neuen „Neu“-Eintrag.
 - **Farbige Kategorien:** Die Karten-Pills nutzen jetzt die Kategorie-Farben (Self-hosted App = red, Dev Tools = blue, Microsoft = lila, Meme / Token = orange, Event = teal).
 - **Kopie & Links:** Footer nennt „v2 Preview“, die visuelle „Entwurf“-Kennzeichnung ist durch „v2 Preview“ ersetzt; die Notizen wurden auf v2.1 aktualisiert.

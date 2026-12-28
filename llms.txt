@@ -13,6 +13,7 @@
 
 - [Portal root](/)
 - [Expo 2027](/expo/)
+- [Nova](/nova/)
 - [macrohard](/macrohard/)
 - [Jmol](/jsmol/)
 - [MS Graph React](/msgraph/react/)
