@@ -15,7 +15,7 @@ Eigenständige Fassung des Portals. Das Original läuft unverändert unter `/`.
 
 - **Typ:** Atelier-Index mit Studio-Dossier, kein Kartenraster.
 - **Inhalt:** 17 Werke (16 `live`, 1 angekündigt).
-- **Bedienung:** Katalog links, Dossier rechts, Domänenfilter, `/` oder `⌘K`, DE/EN, Papier/Tinte.
+- **Bedienung:** Katalog links, Dossier rechts, Domänenfilter, `/` oder `⌘K`, DE/EN, Papier/Tinte/Glas.
 - **Pfade:** intern relativ (`../macrohard/`, `../nova/docs/`), damit GitHub Pages und lokale Aufrufe dieselben Ziele treffen.
 
 ## Dateien
@@ -33,4 +33,4 @@ Eigenständige Fassung des Portals. Das Original läuft unverändert unter `/`.
 1. In `index.html` das Array `WORKS` ergänzen: Name, Domäne, Status, Texte, Kennzahlen, Links.
 2. Nur belegte Zahlen aus dem Repository eintragen.
 3. `notes.html`, diese Datei und `NOTES.md` nachziehen.
-4. Lokal Filter, Sprungleiste, DE/EN, Papier/Tinte und 320–1440 px prüfen.
+4. Lokal Filter, Sprungleiste, DE/EN, Papier/Tinte/Glas und 320–1440 px prüfen.

@@ -56,6 +56,6 @@ Die ältere README-Zahl 18.243 Endpoints steht nur noch als Kommentar in `app.js
 
 - Eine HTML-Datei, Inline-CSS/JS, Google Fonts mit System-Fallback.
 - Sprache in `localStorage.qpd_lang`, wie das Root-Portal.
-- Thema in `localStorage.qpd_v2_theme`.
+- Thema in `localStorage.qpd_v2_theme`: `paper`, `ink` oder `glass`.
 - Ohne JavaScript bleibt eine Linkliste im `<noscript>`.
 - `wetterkarte.html` bleibt unverändert.
