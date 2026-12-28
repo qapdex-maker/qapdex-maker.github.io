@@ -15,7 +15,7 @@ Eigenständige Fassung des Portals. Das Original läuft unverändert unter `/`.
 
 - **Typ:** Atelier-Index mit Studio-Dossier, kein Kartenraster.
 - **Inhalt:** 17 Werke (16 `live`, 1 angekündigt).
-- **Bedienung:** Katalog links, Dossier rechts, Domänenfilter, `/` oder `⌘K`, DE/EN, Papier/Tinte/Glas.
+- **Bedienung:** Katalog links, Dossier rechts, Domänenfilter, `/` oder `⌘K`, DE/EN, Papier/Tinte/Glas. Standard ohne gespeicherte Wahl: Glas.
 - **Pfade:** intern relativ (`../macrohard/`, `../nova/docs/`), damit GitHub Pages und lokale Aufrufe dieselben Ziele treffen.
 
 ## Dateien

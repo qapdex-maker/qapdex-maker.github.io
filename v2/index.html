@@ -1,7 +1,19 @@
 <!DOCTYPE html>
-<html lang="de" class="lang-de theme-paper">
+<html lang="de" class="lang-de theme-glass" data-theme="glass">
 <head>
 <meta charset="utf-8"/>
+<script>
+(function(){
+  var theme = 'glass';
+  try {
+    var saved = localStorage.getItem('qpd_v2_theme');
+    if (saved === 'paper' || saved === 'ink' || saved === 'glass') theme = saved;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.classList.remove('theme-paper', 'theme-ink', 'theme-glass');
+  document.documentElement.classList.add('theme-' + theme);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="qapdex Atelier-Index: Studio-Dossier aller live Seiten. Originalportal unter /."/>
 <title>qapdex — Atelier-Index</title>
@@ -847,7 +859,7 @@
   ];
 
   var lang = 'de';
-  var theme = 'paper';
+  var theme = 'glass';
   var domain = 'all';
   var selected = 0;
   var palIndex = 0;
@@ -1016,7 +1028,8 @@
     paint();
   });
   function applyTheme(next){
-    theme = (next==='ink' || next==='glass') ? next : 'paper';
+    theme = (next==='paper' || next==='ink' || next==='glass') ? next : 'glass';
+    document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.classList.toggle('theme-paper', theme==='paper');
     document.documentElement.classList.toggle('theme-ink', theme==='ink');
     document.documentElement.classList.toggle('theme-glass', theme==='glass');
