@@ -2,22 +2,25 @@
 <html lang="de" class="lang-de">
 <head>
 <meta charset="utf-8"/>
+<meta name="theme-color" content="#0b1220"/>
 <script>
 (function(){
   var theme = 'nachtblau';
   try {
     var saved = localStorage.getItem('qpd_portal_theme');
-    if (saved === 'papier' || saved === 'glas' || saved === 'nachtblau') theme = saved;
+    if (saved === 'papier' || saved === 'glas' || saved === 'chrom' || saved === 'nachtblau') theme = saved;
     if (localStorage.getItem('qpd_ignite') === '1') document.documentElement.classList.add('ignite');
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.classList.add('theme-' + theme);
+  var themeColor = theme === 'papier' ? '#f3eee4' : theme === 'chrom' ? '#050505' : '#0b1220';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', themeColor);
 })();
 </script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>qapdex.com — Portal</title>
 <meta name="description" content="qapdex.com — Portal für Self-hosted Deployments, Dev-Tools und Dokumentation. Echte Werkzeuge, Experimente und Software — im Browser gebaut, ohne Beiwerk."/>
-<meta name="theme-color" content="#0b1220"/>
 <link rel="canonical" href="https://qapdex.com/"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"/>
@@ -72,6 +75,10 @@
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
     --sans:"Manrope",system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --ignite-edge:#ff6b4a;
+    --ignite-glow:rgba(255,107,74,.55);
+    --ignite-spark:#ff6b4a;
+    --ignite-spark-2:rgba(240,195,106,.7);
   }
   /* IGNITE — warmer Koralle- und Goldschein, per Toggle zuschaltbar */
   html.ignite{
@@ -99,20 +106,50 @@
     --footer:#ebe4d6;
   }
   html.theme-glas{
-    --ink:#f4f7fb;
-    --paper:#0b1220;
-    --muted:#c5d0de;
-    --glass:rgba(14,20,36,.42);
-    --glass-strong:rgba(10,16,28,.58);
-    --line:rgba(255,255,255,.16);
-    --rule:rgba(255,255,255,.22);
+    --ink:#f7f4ee;
+    --paper:#10182a;
+    --muted:#e4ddd2;
+    --glass:rgba(255,255,255,.09);
+    --glass-strong:rgba(255,255,255,.12);
+    --line:rgba(255,255,255,.22);
+    --rule:rgba(255,255,255,.34);
     --accent:#ff6b4a;
     --accent-ink:#1a0d0a;
-    --shadow:0 18px 48px rgba(0,0,0,.38);
-    --hairline:1px solid rgba(255,255,255,.16);
-    --sheen:inset 0 1px 0 rgba(255,255,255,.18);
-    --hover:rgba(255,255,255,.10);
-    --footer:rgba(8,12,22,.55);
+    --shadow:0 16px 40px rgba(0,0,0,.28);
+    --shadow-hover:0 20px 48px rgba(0,0,0,.36);
+    --hairline:1px solid rgba(255,255,255,.34);
+    --sheen:inset 0 1px 0 rgba(255,255,255,.46), inset 0 0 0 1px rgba(255,255,255,.10);
+    --hover:rgba(255,255,255,.12);
+    --footer:rgba(255,255,255,.08);
+  }
+  html.theme-chrom{
+    --ink:#f4f4f4;
+    --paper:#050505;
+    --muted:#c8c8c8;
+    --surface:#121212;
+    --glass:#101010;
+    --glass-strong:#161616;
+    --line:#3a3a3a;
+    --rule:#8d8d8d;
+    --accent:#e8e8e8;
+    --accent-2:#d0d0d0;
+    --accent-ink:#111111;
+    --minze:#d4d4d4;
+    --shadow:0 18px 40px rgba(0,0,0,.55);
+    --shadow-hover:0 22px 48px rgba(0,0,0,.66);
+    --hairline:1px solid #4a4a4a;
+    --sheen:inset 0 1px 0 rgba(255,255,255,.22);
+    --hover:rgba(255,255,255,.08);
+    --footer:#0a0a0a;
+    --ignite-edge:#ffffff;
+    --ignite-glow:rgba(255,255,255,.55);
+    --ignite-spark:#f5f5f5;
+    --ignite-spark-2:rgba(210,210,210,.75);
+  }
+  html.theme-chrom.ignite{
+    --accent:#ffffff;
+    --accent-2:#d8d8d8;
+    --glow:0 0 28px rgba(255,255,255,.34);
   }
   html.theme-nachtblau{
     --hover:rgba(255,255,255,.10);
@@ -188,7 +225,7 @@
   .hero{padding:54px 0 30px}
   .hero .wrap{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
   .tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-       color:var(--accent);border:1px solid rgba(255,107,74,.45);padding:5px 10px;margin-bottom:18px}
+       color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);padding:5px 10px;margin-bottom:18px}
   .hero h1{font-size:clamp(40px,7vw,72px);font-weight:500;font-style:italic;line-height:.95}
   .hero h1 .hl{font-style:normal;font-weight:650;color:var(--accent)}
   .hero p.lead{font-size:17px;color:var(--muted);max-width:54ch;margin:20px 0 26px}
@@ -214,7 +251,7 @@
   .feat .kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
   .feat h2{font-size:clamp(30px,5vw,46px);font-weight:650}
   .feat p{color:var(--muted);max-width:50ch}
-  .pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(125,206,160,.45);padding:4px 8px;color:var(--minze);align-self:flex-start}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid color-mix(in srgb, var(--minze) 55%, transparent);padding:4px 8px;color:var(--minze);align-self:flex-start}
   .feat .right .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
 
   /* ============ PAGES BROWSER (insite scroll) ============ */
@@ -268,21 +305,21 @@
   .trail{position:fixed;top:0;left:0;width:12px;height:12px;background:var(--accent);
          pointer-events:none;z-index:9999;transform:translate(-50%,-50%) rotate(45deg);transition:transform .08s linear, background .2s;mix-blend-mode:normal}
   html.ignite .neo, html.ignite .feat, html.ignite .browser-shell, html.ignite .hint .box{
-    box-shadow:var(--sheen), var(--shadow), 0 0 0 1px rgba(255,107,74,.35), 0 0 22px rgba(255,107,74,.18);
+    box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 45%, transparent), 0 0 22px color-mix(in srgb, var(--ignite-edge) 28%, transparent);
   }
   html.ignite .neo:hover, html.ignite .feat:hover{box-shadow:var(--sheen), var(--shadow-hover), var(--glow)}
   .ignite-fx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
   .ignite-fx[hidden]{display:none}
   .ignite-wave{
     position:absolute;left:var(--ix);top:var(--iy);width:24px;height:24px;margin:-12px 0 0 -12px;
-    border-radius:50%;border:2px solid rgba(255,107,74,.9);
-    box-shadow:0 0 24px rgba(255,107,74,.55), 0 0 60px rgba(240,195,106,.28);
+    border-radius:50%;border:2px solid var(--ignite-edge);
+    box-shadow:0 0 24px var(--ignite-glow), 0 0 60px var(--ignite-spark-2);
     animation:ignite-wave .9s ease-out forwards;
   }
   .ignite-spark{
     position:absolute;left:var(--ix);top:var(--iy);width:14px;height:14px;margin:-7px 0 0 -7px;
-    background:#ff6b4a;transform:rotate(45deg);
-    box-shadow:0 0 18px #ff6b4a, 0 0 36px rgba(240,195,106,.7);
+    background:var(--ignite-spark);transform:rotate(45deg);
+    box-shadow:0 0 18px var(--ignite-spark), 0 0 36px var(--ignite-spark-2);
     animation:ignite-spark .7s ease-out forwards;
   }
   @keyframes ignite-wave{to{transform:scale(48);opacity:0}}
@@ -290,8 +327,8 @@
   .ignite-lit{animation:ignite-edge .7s ease both;animation-delay:var(--ignite-delay,0ms)}
   @keyframes ignite-edge{
     0%{box-shadow:var(--sheen), var(--shadow)}
-    40%{box-shadow:0 0 0 1px #ff6b4a, 0 0 28px rgba(255,107,74,.55)}
-    100%{box-shadow:var(--sheen), var(--shadow), 0 0 0 1px rgba(255,107,74,.35), 0 0 22px rgba(255,107,74,.18)}
+    40%{box-shadow:0 0 0 1px var(--ignite-edge), 0 0 28px var(--ignite-glow)}
+    100%{box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 45%, transparent), 0 0 22px color-mix(in srgb, var(--ignite-edge) 28%, transparent)}
   }
   html.theme-nachtblau, html:not([data-theme]){
     --page-bg:
@@ -320,23 +357,112 @@
   html.theme-papier .pill, html.theme-papier .pcard .status-live{color:#1f7a45}
   html.theme-papier .pill{border-color:rgba(31,122,69,.45)}
   html.theme-glas{
-    --page-bg:
-      radial-gradient(ellipse 52% 42% at 10% 6%, rgba(56,189,248,.30), transparent 62%),
-      radial-gradient(ellipse 46% 40% at 90% 10%, rgba(99,102,241,.34), transparent 64%),
-      radial-gradient(ellipse 42% 36% at 74% 82%, rgba(255,107,74,.20), transparent 62%),
-      radial-gradient(ellipse 38% 32% at 16% 86%, rgba(125,206,160,.16), transparent 60%),
-      #0b1220;
+    --page-bg:#10182a;
     --tile-b:rgba(255,255,255,.12);
-    --tile-c:rgba(8,12,22,.7);
-    --tile-d:rgba(244,247,251,.10);
-    --panel:rgba(255,255,255,.05);
-    --scroll-thumb:rgba(255,255,255,.28);
+    --tile-c:rgba(8,12,22,.55);
+    --tile-d:rgba(255,255,255,.10);
+    --panel:rgba(255,255,255,.07);
+    --scroll-thumb:rgba(255,255,255,.34);
   }
-  html.theme-glas .neo, html.theme-glas .feat, html.theme-glas .browser-shell, html.theme-glas header.bar{
-    backdrop-filter:blur(22px) saturate(170%);
-    -webkit-backdrop-filter:blur(22px) saturate(170%);
+  html.theme-glas body{background:#10182a}
+  html.theme-glas body::before{
+    content:"";
+    position:fixed;
+    inset:-18%;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(circle 78vw at -4% 4%, rgba(255,107,74,.98), transparent 58%),
+      radial-gradient(circle 70vw at 104% -2%, rgba(45,212,191,.92), transparent 56%),
+      radial-gradient(circle 64vw at 92% 62%, rgba(240,195,106,.86), transparent 58%),
+      radial-gradient(circle 58vw at 0% 72%, rgba(56,189,248,.80), transparent 55%),
+      radial-gradient(circle 46vw at 48% 38%, rgba(255,107,74,.28), transparent 62%);
+    filter:blur(22px);
   }
-  .brand img.logo-light, .fbrand img.logo-light, .g-d img.logo-light{display:none}
+  html.theme-glas body > *:not(.trail):not(.ignite-fx){position:relative;z-index:1}
+  html.theme-glas .preview-bar,
+  html.theme-glas header.bar,
+  html.theme-glas .neo,
+  html.theme-glas .feat,
+  html.theme-glas .hero-visual,
+  html.theme-glas .browser-shell,
+  html.theme-glas .hint .box,
+  html.theme-glas .chip,
+  html.theme-glas footer{
+    background:rgba(255,255,255,.10);
+    border-color:rgba(255,255,255,.38);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.50), inset 0 0 0 1px rgba(255,255,255,.12), 0 16px 40px rgba(0,0,0,.28);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+  }
+  html.theme-glas header.bar,
+  html.theme-glas .preview-bar,
+  html.theme-glas footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.40)}
+  html.theme-glas .feat .right,
+  html.theme-glas .browser-bar,
+  html.theme-glas .pcard .ico,
+  html.theme-glas .hint code{background:rgba(255,255,255,.07)}
+  @supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))){
+    html.theme-glas{
+      --glass:rgba(16,24,42,.94);
+      --panel:rgba(12,18,32,.96);
+      --footer:rgba(10,16,28,.96);
+    }
+    html.theme-glas .preview-bar,
+    html.theme-glas header.bar,
+    html.theme-glas .neo,
+    html.theme-glas .feat,
+    html.theme-glas .hero-visual,
+    html.theme-glas .browser-shell,
+    html.theme-glas .hint .box,
+    html.theme-glas .chip,
+    html.theme-glas footer{background:rgba(16,24,42,.94)}
+  }
+  html.theme-chrom{
+    --page-bg:
+      radial-gradient(ellipse 50% 36% at 12% 0%, rgba(255,255,255,.08), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 100%, rgba(180,180,180,.06), transparent 58%),
+      #050505;
+    --tile-b:#1c1c1c;
+    --tile-c:#0a0a0a;
+    --tile-d:#141414;
+    --panel:#141414;
+    --scroll-thumb:#6a6a6a;
+  }
+  html.theme-chrom body{background:#050505}
+  html.theme-chrom .brand img.logo-dark,
+  html.theme-chrom .fbrand img.logo-dark,
+  html.theme-chrom .g-d img.logo-dark,
+  html.theme-chrom .brand img.logo-light,
+  html.theme-chrom .fbrand img.logo-light,
+  html.theme-chrom .g-d img.logo-light{display:none}
+  html.theme-chrom .brand img.logo-chrome,
+  html.theme-chrom .fbrand img.logo-chrome,
+  html.theme-chrom .g-d img.logo-chrome{display:block}
+  html.theme-chrom .g-d img.logo-chrome{filter:grayscale(1) brightness(1.15) contrast(1.08)}
+  html.theme-chrom h1, html.theme-chrom h2, html.theme-chrom h3, html.theme-chrom .hero h1 .hl{
+    background:linear-gradient(180deg,#ffffff 0%,#d8d8d8 46%,#9a9a9a 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  html.theme-chrom .btn.accent,
+  html.theme-chrom .btn.lang,
+  html.theme-chrom .btn.ignite-on,
+  html.theme-chrom .chip.active,
+  html.theme-chrom .preview-cta,
+  html.theme-chrom .g-a{
+    background:linear-gradient(135deg,#f7f7f7 0%,#c8c8c8 38%,#f2f2f2 62%,#8f8f8f 100%);
+    color:#111;
+    border-color:#d0d0d0;
+  }
+  html.theme-chrom .btn, html.theme-chrom .chip, html.theme-chrom .arrow, html.theme-chrom .tag, html.theme-chrom .pill{
+    border-image:linear-gradient(135deg,#f2f2f2,#8a8a8a,#e6e6e6) 1;
+  }
+  html.theme-chrom .preview-bar{background:#101010;border-bottom:1px solid #4a4a4a}
+  html.theme-chrom .trail{background:#f2f2f2}
+  .brand img.logo-light, .fbrand img.logo-light, .g-d img.logo-light,
+  .brand img.logo-chrome, .fbrand img.logo-chrome, .g-d img.logo-chrome{display:none}
 
   @media (min-width:860px){
     nav.links{display:flex}
@@ -355,7 +481,7 @@
   }
 
   /* ============ v2 PREVIEW ANNOUNCEMENT ============ */
-  .preview-bar{background:rgba(255,107,74,.12);border-bottom:1px solid rgba(255,107,74,.35);position:relative;z-index:55}
+  .preview-bar{background:color-mix(in srgb, var(--accent) 14%, transparent);border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent);position:relative;z-index:55}
   .preview-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
   .preview-dot{width:8px;height:8px;background:var(--accent);transform:rotate(45deg);flex:0 0 auto;animation:pulse 1.6s ease-in-out infinite}
   .preview-text{margin:0;font-size:13px;line-height:1.35;color:var(--ink)}
@@ -391,6 +517,7 @@
     <a class="brand" href="#top" aria-label="qapdex — nach oben">
       <img class="logo-dark" src="/assets/brand/qapdex-logo-dark.svg" alt="qapdex" width="148" height="43">
       <img class="logo-light" src="/assets/brand/qapdex-logo-light.svg" alt="" width="148" height="43">
+      <img class="logo-chrome" src="/assets/brand/qapdex-logo-white.svg" alt="" width="148" height="43">
     </a>
     <nav class="links">
       <a href="#top" data-de="Home" data-en="Home">Home</a>
@@ -425,7 +552,7 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="grid4">
           <div class="g-a"></div><div class="g-b"></div>
-          <div class="g-c"></div><div class="g-d"><img class="logo-dark" src="/assets/brand/qapdex-symbol-dark.svg" alt=""><img class="logo-light" src="/assets/brand/qapdex-symbol-light.svg" alt=""></div>
+          <div class="g-c"></div><div class="g-d"><img class="logo-dark" src="/assets/brand/qapdex-symbol-dark.svg" alt=""><img class="logo-light" src="/assets/brand/qapdex-symbol-light.svg" alt=""><img class="logo-chrome" src="/assets/brand/qapdex-symbol-dark.svg" alt=""></div>
         </div>
       </div>
     </div>
@@ -502,6 +629,7 @@
     <div class="fbrand">
       <img class="logo-dark" src="/assets/brand/qapdex-logo-dark.svg" alt="qapdex" width="132" height="38">
       <img class="logo-light" src="/assets/brand/qapdex-logo-light.svg" alt="" width="132" height="38">
+      <img class="logo-chrome" src="/assets/brand/qapdex-logo-white.svg" alt="" width="132" height="38">
     </div>
     <div class="flinks">
       <a href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="GitHub" data-en="GitHub">GitHub</a>
@@ -515,13 +643,14 @@
 </footer>
 
 <script>
-  // ===== THEME (Nachtblau / Papier / Glas, vor dem ersten Paint gesetzt) =====
+  // ===== THEME (Nachtblau / Papier / Glas / Chrom, vor dem ersten Paint gesetzt) =====
   (function(){
-    var order=['nachtblau','papier','glas'];
+    var order=['nachtblau','papier','glas','chrom'];
     var labels={
       nachtblau:{de:'Nachtblau',en:'Night blue'},
       papier:{de:'Papier',en:'Paper'},
-      glas:{de:'Glas',en:'Glass'}
+      glas:{de:'Glas',en:'Glass'},
+      chrom:{de:'Chrom',en:'Chrome'}
     };
     var btn=document.getElementById('themeBtn');
     function current(){
@@ -538,11 +667,11 @@
     btn.addEventListener('click',function(){
       var next=order[(order.indexOf(current())+1)%order.length];
       document.documentElement.setAttribute('data-theme',next);
-      document.documentElement.classList.remove('theme-nachtblau','theme-papier','theme-glas');
+      document.documentElement.classList.remove('theme-nachtblau','theme-papier','theme-glas','theme-chrom');
       document.documentElement.classList.add('theme-'+next);
       try{localStorage.setItem('qpd_portal_theme',next);}catch(e){}
       var meta=document.querySelector('meta[name="theme-color"]');
-      if(meta)meta.setAttribute('content',next==='papier'?'#f3eee4':'#0b1220');
+      if(meta)meta.setAttribute('content',next==='papier'?'#f3eee4':next==='chrom'?'#050505':'#0b1220');
       paint();
     });
     paint();
