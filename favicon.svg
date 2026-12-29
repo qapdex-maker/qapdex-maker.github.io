@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="qapdex Favicon">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <g transform="translate(8, 8) scale(0.75)">
+  <path d="M4 32 L32 4 L50 22 L41.5 30.5 L32 21 L21 32 L30.5 41.5 L22 50 Z" fill="#ff6b4a"/>
+  <path d="M25.5 53.5 L32 60 L60 32 L53.5 25.5 Z" fill="#f4f7fb"/>
+  </g>
+</svg>
