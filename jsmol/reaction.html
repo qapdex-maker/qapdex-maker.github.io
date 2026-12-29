@@ -129,6 +129,22 @@
       overflow-x:visible; gap:4px}
     .box{flex:initial; width:100%}
     .arrow{padding:0; transform:rotate(90deg); height:18px; opacity:.4}
+    header h1{font-size:20px}
+    header .sub{font-size:13px}
+    header a{font-size:14px; padding:8px 10px; min-height:40px;
+      display:inline-flex; align-items:center}
+    .box .lab{font-size:12px; padding:6px 8px}
+    .box .in{flex-wrap:wrap; padding:8px; gap:8px}
+    .box input, .box select, .box button{
+      font-size:16px; min-height:44px; padding:8px 10px}
+    .box .in select{flex:1 1 100%}
+    .box .in.free{display:flex; padding:0 8px 8px; gap:8px}
+    .box .in.free input{flex:1 1 auto; width:auto; font-size:16px}
+    .box .state{font-size:12px; padding:6px 8px}
+    .bar button,.bar select{font-size:16px; min-height:44px; padding:8px 12px}
+    .bar .status{font-size:14px; margin-left:0}
+    #log{font-size:14px; flex:0 0 auto}
+    footer{font-size:13px}
   }
   .box{border:3px solid var(--line); border-radius:2px; background:var(--paper);
     /* min-width:0 ist Pflicht, nicht Kosmetik. Als Flex-Item gilt
@@ -150,9 +166,15 @@
     background:var(--ink); color:#fff; padding:3px 7px;
     font-family:"IBM Plex Mono",monospace;
   }
-  .box .stage{height:132px; background:#fff; position:relative;
-    display:flex; align-items:center; justify-content:center}
+  .box .stage{height:220px; background:#fff; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden}
   .box .stage canvas{max-width:100%;max-height:100%;display:block}
+  .box .stage > div,
+  .box .stage [id$="_appletinfotablediv"]{width:100% !important; height:100% !important}
+  @media (max-width:619px){
+    .box .stage{height:auto; aspect-ratio:1 / 1; width:100%}
+  }
   /* min-width:0 auf der Kette: Panel, Zeile, Statuszeile. Ohne das
      schrumpft nur das Panel, der Inhalt darin zwingt es per
      min-content wieder auf — das Panel waere dann 340 px breit und der
@@ -184,10 +206,13 @@
   /* Freitext-Zeile: nur das Eingabefeld, kein Auswahlfeld daneben.
      Sonst konkurrieren zwei Felder um dieselbe Zeile und auf 1080 px
      wird das Textfeld so schmal, dass "CC(=O)O" nicht mehr lesbar ist. */
-  .box .in.free{padding:0 5px 5px; border-top:0}
+  .box .in.free{padding:0 5px 5px; border-top:0; display:flex; gap:4px}
   .box .in.free input{
-    width:100%; font-size:12px; padding:4px 6px; cursor:text;
+    flex:1; min-width:0; width:auto; font-size:12px; padding:4px 6px; cursor:text;
     border:2px dashed var(--line); background:#fffdf5;
+  }
+  @media (max-width:619px){
+    .box .in.free input{font-size:16px; min-height:44px; padding:8px 10px}
   }
   .box.err .in.free input{border-color:var(--err); background:#fde8ea}
   /* Aktive Stufe im Durchlauf. Bleibt stehen, blinkt nicht — der erste
@@ -248,13 +273,13 @@
     <div class="stage"></div>
     <div class="in">
       <select id="selA" aria-label="Struktur"></select>
-      <button id="goA" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="in free">
       <input id="smiA" type="text" inputmode="text" autocapitalize="off"
              autocorrect="off" spellcheck="false"
              placeholder="eigene SMILES, z.&nbsp;B. CCO"
              aria-label="Eigene SMILES">
+      <button id="goA" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="state"><span class="st">—</span><span class="pc">—</span></div>
   </div>
@@ -266,13 +291,13 @@
     <div class="stage"></div>
     <div class="in">
       <select id="selB" aria-label="Struktur"></select>
-      <button id="goB" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="in free">
       <input id="smiB" type="text" inputmode="text" autocapitalize="off"
              autocorrect="off" spellcheck="false"
              placeholder="eigene SMILES, z.&nbsp;B. O"
              aria-label="Eigene SMILES">
+      <button id="goB" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="state"><span class="st">—</span><span class="pc">—</span></div>
   </div>
@@ -284,13 +309,13 @@
     <div class="stage"></div>
     <div class="in">
       <select id="selC" aria-label="Struktur"></select>
-      <button id="goC" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="in free">
       <input id="smiC" type="text" inputmode="text" autocapitalize="off"
              autocorrect="off" spellcheck="false"
              placeholder="eigene SMILES, z.&nbsp;B. CC=O"
              aria-label="Eigene SMILES">
+      <button id="goC" data-de="Laden" data-en="Load">Laden</button>
     </div>
     <div class="state"><span class="st">—</span><span class="pc">—</span></div>
   </div>
@@ -539,6 +564,12 @@
   // MolGrid (12 Instanzen) und in der Konsole.
   var gen = 0;
 
+  function stageSize(stage){
+    var w = Math.max(160, Math.floor(stage.clientWidth || 200));
+    var h = Math.max(160, Math.floor(stage.clientHeight || 150));
+    return [w, h];
+  }
+
   function buildStage(st, file){
     var id = st.applet + '_' + (++gen);
     var stage = document.querySelector('#' + st.box + ' .stage');
@@ -547,8 +578,9 @@
     stage.innerHTML = '';
     stage.appendChild(host);
 
+    var size = stageSize(stage);
     var info = {
-      width: 200, height: 150,
+      width: size[0], height: size[1],
       j2sPath: 'j2s', use: 'HTML5',
       disableJ2SLoadMonitor: true,
       disableInitialConsole: true,
@@ -985,6 +1017,19 @@
     document.getElementById('selB').value = p.b;
     document.getElementById('selC').value = p.c;
     STAGES.forEach(function (st){ loadStage(st); });
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        STAGES.forEach(function (st) {
+          var stage = document.querySelector('#' + st.box + ' .stage');
+          var size = stageSize(stage);
+          if (applet[st.key] && window.Jmol && Jmol.resizeApplet) {
+            try { Jmol.resizeApplet(applet[st.key], size); } catch (e) {}
+          }
+        });
+      }, 150);
+    });
     setStatus(t('building'), 'busy');
     setTimeout(function () {
       if (!applet.A) log('err', t('coreError'));
