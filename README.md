@@ -72,6 +72,8 @@ cd macrohard && npm test                           # 347
 cd msgraph/react && node --test tests/*.test.mjs   # 102
 ```
 
+Die Sitemap liegt unter `sitemap.xml` und wird mit `node scripts/build-sitemap.js` neu erzeugt. Die CI prüft mit `--check`, dass die Datei zum Git-Stand passt.
+
 Vor einem Push: `node deploy-hygiene.js`. Das Gate blockiert bei Exit 1.
 Zusätzlich `sh scripts/check-docs.sh` — es gleicht jede Zahl in dieser Datei
 mit den echten Dateien ab und hat schon zweimal eine veraltete Testzahl
