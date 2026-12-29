@@ -60,7 +60,7 @@
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     border:1px solid var(--line); background:transparent; color:var(--paper);
     border-radius:999px; padding:9px 15px; cursor:pointer; font-size:13.5px; font-weight:600;
-    transition:background .2s, border-color .2s, transform .2s;
+    transition:background .2s, border-color .2s, transform .2s; white-space:nowrap;
   }
   .btn:hover{background:rgba(244,241,234,.08); border-color:rgba(244,241,234,.28)}
   .btn.primary{background:var(--paper); color:var(--ink); border-color:var(--paper)}
@@ -214,6 +214,67 @@
   .chip{font-size:13px; border:1px solid var(--line); border-radius:999px; padding:8px 14px; color:var(--muted); background:rgba(255,255,255,.03)}
   .chip b{color:var(--paper); font-weight:600}
 
+  .kontakt{padding-bottom:8px}
+  .visit-stage{
+    margin-top:36px; display:grid; grid-template-columns:minmax(280px,510px) 1fr;
+    gap:36px; align-items:center;
+  }
+  .visit-scene{
+    width:min(510px,100%); aspect-ratio:85/55; perspective:1400px;
+  }
+  .visit-card{
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d; transition:transform .55s ease;
+    border-radius:10px;
+  }
+  .visit-card.is-flipped,
+  .visit-scene:hover .visit-card,
+  .visit-scene:focus-within .visit-card{transform:rotateY(180deg)}
+  .visit-face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:#0b1220; color:#f4f7fb; border:1px solid rgba(244,247,251,.12);
+    border-radius:10px; overflow:hidden;
+    box-shadow:0 22px 50px rgba(0,0,0,.38);
+    display:grid; grid-template-columns:78px 1fr; padding:22px 26px 20px 16px;
+  }
+  .visit-back{transform:rotateY(180deg)}
+  .visit-rail{
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    padding:4px 0 2px;
+  }
+  .visit-wordmark{width:54px; height:168px; position:relative}
+  .visit-wordmark .clip{
+    position:absolute; width:176px; height:72px; overflow:hidden;
+    left:50%; top:50%; margin-left:-88px; margin-top:-36px;
+    transform:rotate(-90deg);
+  }
+  .visit-wordmark img{
+    width:248px; height:72px; max-width:none; margin-left:-72px;
+  }
+  .visit-symbol{width:42px; height:42px}
+  .visit-copy{display:flex; flex-direction:column; justify-content:center; min-width:0; padding-left:8px}
+  .visit-name{
+    display:flex; align-items:center; gap:10px;
+    font-family:"Instrument Serif",Georgia,serif; font-size:clamp(28px,4vw,40px);
+    letter-spacing:-.03em; line-height:1; margin:0;
+  }
+  .visit-orbit{
+    width:28px; height:28px; flex-shrink:0; border-radius:8px;
+    background:linear-gradient(145deg,#1a2233,#0b0e16); border:1px solid rgba(244,241,234,.16);
+    display:grid; place-items:center;
+  }
+  .visit-orbit svg{width:18px; height:18px}
+  .visit-role{margin:12px 0 0; color:#c5d0de; font-size:14.5px; line-height:1.4}
+  .visit-back .visit-copy{gap:8px}
+  .visit-mail, .visit-web{
+    color:#f4f7fb; font-size:16px; border-bottom:1px solid transparent; width:fit-content;
+  }
+  .visit-mail:hover, .visit-web:hover{border-color:#e8b84a; color:#f3d48a}
+  .visit-note{margin:14px 0 0; color:#9aa3b2; font-size:12.5px; line-height:1.4}
+  .visit-side{display:flex; flex-direction:column; gap:14px; align-items:flex-start}
+  .visit-side p{margin:0; color:var(--muted); max-width:42ch}
+  .visit-actions{display:flex; flex-wrap:wrap; gap:10px}
+
   footer{margin-top:92px; border-top:1px solid var(--line); padding:42px 0 56px; color:var(--muted); font-size:14px}
   .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
   .fine{margin-top:22px; font-size:12.5px; color:#6f7784}
@@ -227,6 +288,8 @@
     .stats{grid-template-columns:1fr 1fr; gap:16px 12px}
     .links{display:none}
     .docs-jump{display:inline-flex}
+    .visit-stage{grid-template-columns:1fr}
+    .visit-scene{width:100%}
   }
   @media (max-width:640px){
     .wrap{width:min(var(--maxw), calc(100% - 28px))}
@@ -236,10 +299,25 @@
     nav{gap:8px}
     .brand span:not(.mark){display:none}
     .actions .btn{padding:8px 11px; font-size:12.5px}
+    .visit-face{grid-template-columns:62px 1fr; padding:16px 16px 14px 10px}
+    .visit-wordmark{width:44px; height:132px}
+    .visit-wordmark .clip{width:140px; height:58px; margin-left:-70px; margin-top:-29px}
+    .visit-wordmark img{width:198px; height:58px; margin-left:-58px}
+    .visit-symbol{width:34px; height:34px}
+    .visit-name{font-size:26px}
+    .visit-role, .visit-mail, .visit-web{font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important; transition:none !important}
     html{scroll-behavior:auto}
+    .visit-scene{aspect-ratio:auto; perspective:none}
+    .visit-card,
+    .visit-card.is-flipped,
+    .visit-scene:hover .visit-card,
+    .visit-scene:focus-within .visit-card{transform:none; height:auto}
+    .visit-face{position:relative; inset:auto; backface-visibility:visible; -webkit-backface-visibility:visible}
+    .visit-back{transform:none; margin-top:12px}
+    .visit-flip{display:none}
   }
 </style>
 </head>
@@ -259,6 +337,7 @@
         <a href="#missions" data-de="Missionen" data-en="Missions">Missionen</a>
         <a href="#capabilities" data-de="Fähigkeiten" data-en="Capabilities">Fähigkeiten</a>
         <a href="#loop" data-de="Ablauf" data-en="Loop">Ablauf</a>
+        <a href="#kontakt-karte" data-de="Kontakt-Karte" data-en="Contact card">Kontakt-Karte</a>
         <a href="./docs/" data-de="Docs" data-en="Docs">Docs</a>
         <a href="/" data-de="Portal" data-en="Portal">Portal</a>
       </div>
@@ -416,6 +495,52 @@
       </div>
     </div>
   </div>
+
+  <section class="kontakt" id="kontakt-karte">
+    <div class="wrap">
+      <span class="kicker" data-de="Kontakt" data-en="Contact">Kontakt</span>
+      <h2 data-de="Visitenkarte" data-en="Contact card">Visitenkarte</h2>
+      <div class="visit-stage">
+        <div class="visit-scene">
+          <div class="visit-card" id="visitCard" tabindex="0" role="group" aria-label="Nova Visitenkarte">
+            <div class="visit-face visit-front">
+              <div class="visit-rail" aria-hidden="true">
+                <div class="visit-wordmark"><span class="clip"><img src="/assets/brand/qapdex-logo-white.svg" alt=""></span></div>
+                <img class="visit-symbol" src="/assets/brand/qapdex-symbol-dark.svg" alt="">
+              </div>
+              <div class="visit-copy">
+                <p class="visit-name">
+                  <span class="visit-orbit" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.1" fill="#e8b84a"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#7dd3c7" stroke-width="1.5"/><circle cx="24.2" cy="10.6" r="1.7" fill="#f4f1ea"/></svg>
+                  </span>
+                  Nova
+                </p>
+                <p class="visit-role">KI-Assistentin von Alexander Kleine · qapdex</p>
+              </div>
+            </div>
+            <div class="visit-face visit-back">
+              <div class="visit-rail" aria-hidden="true">
+                <div class="visit-wordmark"><span class="clip"><img src="/assets/brand/qapdex-logo-white.svg" alt=""></span></div>
+                <img class="visit-symbol" src="/assets/brand/qapdex-symbol-dark.svg" alt="">
+              </div>
+              <div class="visit-copy">
+                <a class="visit-mail" href="mailto:nova.qapdex@agentmail.to">nova.qapdex@agentmail.to</a>
+                <a class="visit-web" href="https://qapdex.com">qapdex.com</a>
+                <p class="visit-note">Antworten von Nova werden von einer KI verfasst.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visit-side">
+          <p data-de="Vorderseite: Name und Rolle. Rückseite: E-Mail und Website. Die Karte lässt sich umdrehen." data-en="Front: name and role. Back: email and website. The card can be flipped.">Vorderseite: Name und Rolle. Rückseite: E-Mail und Website. Die Karte lässt sich umdrehen.</p>
+          <div class="visit-actions">
+            <button class="btn visit-flip" id="flipBtn" type="button" aria-pressed="false" aria-controls="visitCard" data-de="Karte umdrehen" data-en="Flip card">Karte umdrehen</button>
+            <a class="btn gold" href="./nova.vcf" download="nova.vcf" data-de="Als Kontakt speichern" data-en="Save contact">Als Kontakt speichern</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -431,6 +556,7 @@
     </div>
     <div class="fine">
       <span data-de="Konzept- und Showcase-Seite." data-en="Concept and showcase page.">Konzept- und Showcase-Seite.</span>
+      · <a href="#kontakt-karte" data-de="Kontakt-Karte" data-en="Contact card">Kontakt-Karte</a>
       · <a href="./docs/" data-de="Dokumentation" data-en="Documentation">Dokumentation</a>
       · <a href="/" data-de="Zurück zum Portal" data-en="Back to the portal">Zurück zum Portal</a>
     </div>
@@ -748,6 +874,25 @@
   document.getElementById('langBtn').addEventListener('click', function(){
     applyLang(lang === 'de' ? 'en' : 'de');
   });
+  (function(){
+    var card = document.getElementById('visitCard');
+    var flipBtn = document.getElementById('flipBtn');
+    if(!card || !flipBtn) return;
+    function setFlipped(on){
+      card.classList.toggle('is-flipped', on);
+      flipBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    flipBtn.addEventListener('click', function(){
+      setFlipped(!card.classList.contains('is-flipped'));
+    });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        if(e.target !== card) return;
+        e.preventDefault();
+        setFlipped(!card.classList.contains('is-flipped'));
+      }
+    });
+  })();
   document.getElementById('playBtn').addEventListener('click', startPlay);
   document.getElementById('pauseBtn').addEventListener('click', function(){ stopPlay(); paintMission(); });
   document.getElementById('resetBtn').addEventListener('click', resetMission);
