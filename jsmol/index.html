@@ -147,6 +147,39 @@
     min-height:320px; display:flex; align-items:center; justify-content:center;
   }
   #viewerWrap.j2d canvas{max-width:100%;height:auto;display:block}
+  .jsmol-search{display:none}
+  @media (max-width:820px){
+    /* Viewer und Werkzeuge bleiben in der Spaltenbreite. Die 480-px-
+       Vorgabe des Applets hat die Seite bei 412 px auf 514 px gedehnt. */
+    section.work{min-width:0; max-width:100%}
+    .toolbar{max-width:100%}
+    .toolbar button{
+      min-height:44px; font-size:15px; padding:8px 12px;
+    }
+    #viewerWrap{
+      width:100%; max-width:100%; min-height:0;
+      display:block; overflow:hidden;
+    }
+    #viewerWrap #mydiv,
+    #viewerWrap #jmolApplet0_appletinfotablediv{
+      width:100% !important; max-width:100%;
+    }
+    #viewerWrap.j2d canvas{width:100%; height:100%; max-width:100%}
+    .jsmol-search{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+      border:3px solid var(--line); background:#fff; padding:8px;
+    }
+    .jsmol-search input,
+    .jsmol-search select,
+    .jsmol-search button{
+      min-height:44px; font:inherit; font-size:16px;
+      border:2px solid var(--line); border-radius:2px; padding:6px 8px;
+      background:#fff; max-width:100%;
+    }
+    .jsmol-search input{flex:1 1 180px; min-width:0}
+    .jsmol-search select{flex:1 1 160px; min-width:0}
+    .jsmol-search button{cursor:pointer; background:var(--paper)}
+  }
   footer{
     border-top:3px solid var(--line); padding:10px 16px;
     font-size:11px; font-family:"IBM Plex Mono",monospace;
@@ -357,10 +390,51 @@
   }
 
   // ---------------------------------------------------------------- JSmol
+  function narrowView() {
+    return window.matchMedia('(max-width:820px)').matches;
+  }
+
+  function viewerSize() {
+    if (!narrowView()) return { width: 480, height: 420 };
+    var wrap = document.getElementById('viewerWrap');
+    var w = Math.max(240, Math.floor((wrap && wrap.clientWidth) || (window.innerWidth - 28)));
+    // Rahmen sitzt am Wrap; das Applet fuellt die Innenbreite quadratisch.
+    w = Math.max(240, w - 6);
+    return { width: w, height: w };
+  }
+
+  function placeSearch() {
+    var ids = ['jmolApplet0_query', 'jmolApplet0_select', 'jmolApplet0_submit'];
+    var host = document.getElementById('jsmolSearch');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'jsmolSearch';
+      host.className = 'jsmol-search';
+      var wrap = document.getElementById('viewerWrap');
+      wrap.insertAdjacentElement('afterend', host);
+    }
+    var mydiv = document.getElementById('mydiv');
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (narrowView()) host.appendChild(el);
+      else mydiv.appendChild(el);
+    });
+  }
+
+  function fitViewer() {
+    var size = viewerSize();
+    if (applet && window.Jmol && Jmol.resizeApplet) {
+      try { Jmol.resizeApplet(applet, [size.width, size.height]); } catch (e) {}
+    }
+    placeSearch();
+  }
+
   function startApplet() {
+    var size = viewerSize();
     var info = {
-      width: 480,
-      height: 420,
+      width: size.width,
+      height: size.height,
       j2sPath: 'j2s',
       use: 'HTML5',
       debug: false,
@@ -374,6 +448,7 @@
       ready = true;
       status(t('ready') + ' — ' + current[lang], 'ok');
       document.getElementById('viewerWrap').classList.add('j2d');
+      fitViewer();
     };
 
     document.getElementById('mydiv').innerHTML =
@@ -523,6 +598,13 @@
     applyI18n();
     wireToolbar();
     startApplet();
+    var fitTimer = null;
+    function scheduleFit() {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(fitViewer, 120);
+    }
+    window.addEventListener('resize', scheduleFit);
+    window.addEventListener('orientationchange', scheduleFit);
   }
 
   if (document.readyState === 'loading')
