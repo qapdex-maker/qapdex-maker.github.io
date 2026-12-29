@@ -778,6 +778,9 @@ llms.txt               links /nova/ and /nova/docs/</pre>
     document.querySelectorAll('[data-de][data-en]').forEach(function(el){
       el.innerHTML = el.getAttribute('data-' + lang);
     });
+    document.querySelectorAll('[data-de-aria-label][data-en-aria-label]').forEach(function(el){
+      el.setAttribute('aria-label', el.getAttribute(lang === 'de' ? 'data-de-aria-label' : 'data-en-aria-label'));
+    });
     var btn = document.getElementById('langBtn');
     btn.textContent = lang === 'de' ? 'EN' : 'DE';
     btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');

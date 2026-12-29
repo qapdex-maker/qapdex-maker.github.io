@@ -530,7 +530,7 @@
       <h2 data-de="Visitenkarte" data-en="Contact card">Visitenkarte</h2>
       <div class="visit-stage">
         <div class="visit-scene">
-          <div class="visit-card" id="visitCard" tabindex="0" role="group" aria-label="Nova Visitenkarte">
+          <div class="visit-card" id="visitCard" tabindex="0" role="group" aria-label="Nova Visitenkarte" data-de-aria-label="Nova Visitenkarte" data-en-aria-label="Nova contact card">
             <div class="visit-face visit-front">
               <div class="visit-rail" aria-hidden="true">
                 <div class="visit-wordmark"><span class="clip"><img src="/assets/brand/qapdex-logo-white.svg" alt=""></span></div>
@@ -543,7 +543,7 @@
                   </span>
                   Nova
                 </p>
-                <p class="visit-role">KI-Assistentin von Alexander Kleine · qapdex</p>
+                <p class="visit-role" data-de="KI-Assistentin von Alexander Kleine · qapdex" data-en="AI assistant to Alexander Kleine · qapdex">KI-Assistentin von Alexander Kleine · qapdex</p>
               </div>
             </div>
             <div class="visit-face visit-back">
@@ -554,7 +554,7 @@
               <div class="visit-copy">
                 <a class="visit-mail" href="mailto:nova.qapdex@agentmail.to">nova.qapdex@agentmail.to</a>
                 <a class="visit-web" href="https://qapdex.com">qapdex.com</a>
-                <p class="visit-note">Antworten von Nova werden von einer KI verfasst.</p>
+                <p class="visit-note" data-de="Antworten von Nova werden von einer KI verfasst." data-en="Replies from Nova are written by an AI.">Antworten von Nova werden von einer KI verfasst.</p>
               </div>
             </div>
           </div>
@@ -580,7 +580,7 @@
         </span>
         Nova
       </div>
-      <div data-de="Nova — Autonomous Teammate · Built by Nova for qapdex-maker.github.io" data-en="Nova — Autonomous Teammate · Built by Nova for qapdex-maker.github.io">Nova — Autonomous Teammate · Built by Nova for qapdex-maker.github.io</div>
+      <div data-de="Nova — Autonomous Teammate · Built by Nova for qapdex.com" data-en="Nova — Autonomous Teammate · Built by Nova for qapdex.com">Nova — Autonomous Teammate · Built by Nova for qapdex.com</div>
     </div>
     <div class="fine">
       <span data-de="Konzept- und Showcase-Seite." data-en="Concept and showcase page.">Konzept- und Showcase-Seite.</span>
@@ -780,6 +780,9 @@
     document.documentElement.classList.toggle('lang-de', lang === 'de');
     document.querySelectorAll('[data-de][data-en]').forEach(function(el){
       el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('[data-de-aria-label][data-en-aria-label]').forEach(function(el){
+      el.setAttribute('aria-label', el.getAttribute(lang === 'de' ? 'data-de-aria-label' : 'data-en-aria-label'));
     });
     var btn = document.getElementById('langBtn');
     btn.textContent = lang === 'de' ? 'EN' : 'DE';
