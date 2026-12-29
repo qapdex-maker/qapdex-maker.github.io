@@ -4,182 +4,234 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>qapdex.com — Portal</title>
-<!-- Kein impliziter /favicon.ico-Request: leeres Inline-Icon, kein Binärasset. -->
-<link rel="icon" href="data:,">
+<meta name="description" content="qapdex.com — Portal für Self-hosted Deployments, Dev-Tools und Dokumentation. Echte Werkzeuge, Experimente und Software — im Browser gebaut, ohne Beiwerk."/>
+<meta name="theme-color" content="#0b1220"/>
+<link rel="canonical" href="https://qapdex.com/"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/favicon-512.png"/>
+<link rel="apple-touch-icon" href="/assets/brand/favicon-180.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="qapdex"/>
+<meta property="og:locale" content="de_DE"/>
+<meta property="og:url" content="https://qapdex.com/"/>
+<meta property="og:title" content="qapdex.com — Portal"/>
+<meta property="og:description" content="Echte Werkzeuge, Experimente und Software — im Browser gebaut, ohne Beiwerk."/>
+<meta property="og:image" content="https://qapdex.com/assets/brand/og-banner.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="qapdex — Echte Werkzeuge, Experimente und Software — im Browser gebaut, ohne Beiwerk."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="qapdex.com — Portal"/>
+<meta name="twitter:description" content="Echte Werkzeuge, Experimente und Software — im Browser gebaut, ohne Beiwerk."/>
+<meta name="twitter:image" content="https://qapdex.com/assets/brand/og-banner.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ============ TOKENS ============ */
+  /* ============ TOKENS — Nachtblau / Koralle / Glass ============ */
   :root{
-    --ink:#0b0b0c;
-    --paper:#f1ede3;
-    --surface:#ffffff;
-    --muted:#5d584e;
-    --accent:#2547ff;       /* eigenes Kobalt, bewusst kein Violet/Indigo-Default */
-    --accent-2:#ffd400;     /* Sekundär-Gelb */
-    --line:#0b0b0c;
-    --shadow:4px 4px 0 var(--ink);
-    --shadow-hover:8px 8px 0 var(--accent);
-    --radius:2px;
+    --nachtblau:#0b1220;
+    --koralle:#ff6b4a;
+    --porzellan:#f4f7fb;
+    --nebelblau:#c5d0de;
+    --papier:#f3eee4;
+    --tinte:#1c1915;
+    --minze:#7dcea0;
+    --ink:var(--porzellan);
+    --paper:var(--nachtblau);
+    --surface:rgba(14,20,36,.52);
+    --muted:var(--nebelblau);
+    --accent:var(--koralle);
+    --accent-2:var(--minze);
+    --accent-ink:#1a0d0a;
+    --line:rgba(255,255,255,.16);
+    --rule:rgba(255,255,255,.22);
+    --shadow:0 18px 48px rgba(0,0,0,.38);
+    --shadow-hover:0 22px 56px rgba(0,0,0,.48);
+    --radius:0;
     --maxw:1200px;
     --glow:0 0 0 rgba(0,0,0,0);
+    --glass:rgba(14,20,36,.48);
+    --glass-strong:rgba(10,16,28,.62);
+    --hairline:1px solid rgba(255,255,255,.16);
+    --sheen:inset 0 1px 0 rgba(255,255,255,.18);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Manrope",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
   }
-  /* IGNITE — warme, energetische Stimmung; per Toggle zuschaltbar */
+  /* IGNITE — wärmere Koralle, per Toggle zuschaltbar */
   html.ignite{
-    --accent:#ff4d00;
-    --accent-2:#ffb000;
-    --shadow-hover:8px 8px 0 var(--accent);
-    --glow:0 0 22px rgba(255,77,0,.55);
+    --accent:#ff8a62;
+    --accent-2:#f0c36a;
+    --glow:0 0 28px rgba(255,107,74,.42);
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-family:var(--sans);
     color:var(--ink);
-    background-color:var(--paper);
-    background-image:radial-gradient(rgba(11,11,12,.07) 1px, transparent 1px);
-    background-size:22px 22px;
+    background:
+      radial-gradient(ellipse 52% 42% at 10% 6%, rgba(56,189,248,.22), transparent 62%),
+      radial-gradient(ellipse 46% 40% at 90% 10%, rgba(99,102,241,.24), transparent 64%),
+      radial-gradient(ellipse 42% 36% at 74% 82%, rgba(255,107,74,.16), transparent 62%),
+      radial-gradient(ellipse 38% 32% at 16% 86%, rgba(125,206,160,.12), transparent 60%),
+      var(--nachtblau);
     line-height:1.55;
     min-height:100vh;
     display:flex;flex-direction:column;
     overflow-x:hidden;
   }
 
-  h1,h2,h3,.display{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em}
+  h1,h2,h3,.display{font-family:var(--serif);letter-spacing:-.03em;line-height:1.05;font-weight:650}
+  .mono{font-family:var(--mono);letter-spacing:.04em}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;width:100%;padding:0 22px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  /* ============ NEO-BRUTALIST CARD ============ */
+  /* ============ GLASS CARD ============ */
   .neo{
-    background:var(--surface);
-    border:3px solid var(--line);
+    background:var(--glass);
+    border:var(--hairline);
     border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    box-shadow:var(--sheen), var(--shadow);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
   }
-  .neo:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
-  .neo:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .neo:hover{transform:translateY(-2px);box-shadow:var(--sheen), var(--shadow-hover);border-color:rgba(255,107,74,.45)}
+  .neo:active{transform:translateY(0)}
 
   /* ============ TOPBAR ============ */
   header.bar{
     position:sticky;top:0;z-index:50;
-    background:var(--paper);
-    border-bottom:3px solid var(--line);
-    box-shadow:0 4px 0 rgba(11,11,12,.08);
+    background:var(--glass);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border-bottom:var(--hairline);
+    box-shadow:var(--sheen);
   }
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .brand{font-family:"Space Grotesk";font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
-  .brand .mark{width:26px;height:26px;background:var(--accent);border:3px solid var(--line);box-shadow:2px 2px 0 var(--ink);transform:rotate(0)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;padding-top:8px;padding-bottom:8px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{display:block;height:32px;width:auto}
   nav.links{display:none;gap:22px}
-  nav.links a{font-weight:600;font-size:14px;border-bottom:3px solid transparent;padding-bottom:2px}
-  nav.links a:hover{border-color:var(--accent)}
-  .bar-actions{display:flex;align-items:center;gap:10px}
+  nav.links a{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;color:var(--muted)}
+  nav.links a:hover{border-color:var(--accent);color:var(--accent)}
+  .bar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .btn{
-    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;text-transform:uppercase;
-    border:3px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:var(--radius);
-    box-shadow:var(--shadow);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;
+    font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 12px;border-radius:var(--radius);
+    cursor:pointer;transition:background .12s ease,border-color .12s ease,color .12s ease;
     display:inline-flex;align-items:center;gap:8px;
   }
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
-  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-  .btn.accent{background:var(--accent);color:#fff;border-color:var(--line)}
-  .btn.ignite-on{background:var(--accent);color:#fff}
-  .toggle-dot{width:9px;height:9px;background:var(--ink);border:2px solid var(--ink);display:inline-block}
-  html.ignite .toggle-dot{background:var(--accent-2);box-shadow:var(--glow)}
-  .btn.lang{font-family:"IBM Plex Mono",monospace}
-  html.lang-en .btn.lang{background:var(--accent);color:#fff}
-  html.lang-de .btn.lang{background:var(--accent);color:#fff}
+  .btn:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28)}
+  .btn:active{background:rgba(255,255,255,.06)}
+  .btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn.accent:hover{filter:brightness(.96);background:var(--accent);color:var(--accent-ink)}
+  .btn.ignite-on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:var(--glow)}
+  .toggle-dot{width:8px;height:8px;background:var(--muted);display:inline-block;transform:rotate(45deg)}
+  html.ignite .toggle-dot{background:var(--accent-ink);box-shadow:var(--glow)}
+  .btn.lang{font-family:var(--mono)}
+  html.lang-en .btn.lang{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  html.lang-de .btn.lang{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
   /* ============ HERO ============ */
   .hero{padding:54px 0 30px}
   .hero .wrap{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
-  .tag{display:inline-block;font-family:"IBM Plex Mono";font-size:12px;font-weight:600;text-transform:uppercase;
-       background:var(--accent-2);border:3px solid var(--line);padding:4px 10px;margin-bottom:18px;box-shadow:var(--shadow)}
-  .hero h1{font-size:clamp(40px,8vw,76px);font-weight:700;text-transform:uppercase}
-  .hero h1 .hl{background:var(--accent);color:#fff;padding:0 10px;box-shadow:var(--shadow)}
-  .hero p.lead{font-size:18px;color:var(--muted);max-width:54ch;margin:20px 0 26px}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero-visual{position:relative;aspect-ratio:1/1;border:3px solid var(--line);box-shadow:var(--shadow);background:var(--surface);padding:18px}
-  .grid4{position:absolute;inset:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
-  .grid4 > div{border:3px solid var(--line);box-shadow:var(--shadow)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+       color:var(--accent);border:1px solid rgba(255,107,74,.45);padding:5px 10px;margin-bottom:18px}
+  .hero h1{font-size:clamp(40px,7vw,72px);font-weight:500;font-style:italic;line-height:.95}
+  .hero h1 .hl{font-style:normal;font-weight:650;color:var(--accent)}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:54ch;margin:20px 0 26px}
+  .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-visual{position:relative;aspect-ratio:1/1;border:var(--hairline);box-shadow:var(--sheen), var(--shadow);background:var(--glass);padding:18px;
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+  .grid4{position:absolute;inset:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+  .grid4 > div{border:var(--hairline);box-shadow:var(--sheen)}
   .g-a{background:var(--accent);animation:pulse 2.6s ease-in-out infinite}
-  .g-b{background:var(--accent-2)}
-  .g-c{background:var(--ink)}
-  .g-d{background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk";font-weight:700;font-size:30px}
+  .g-b{background:rgba(255,255,255,.10)}
+  .g-c{background:rgba(11,18,32,.85)}
+  .g-d{background:rgba(244,247,251,.08);display:flex;align-items:center;justify-content:center}
+  .g-d img{width:42%;height:auto}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
   html.ignite .g-a{box-shadow:var(--glow)}
 
   /* ============ FEATURED (sofort sichtbar) ============ */
   .featured{padding:18px 0 8px}
-  .feat{display:grid;grid-template-columns:1fr;gap:0;border:3px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
-  .feat .left{padding:26px;border-right:3px solid var(--line);display:flex;flex-direction:column;gap:12px;justify-content:center}
-  .feat .right{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--paper)}
-  .feat .kicker{font-family:"IBM Plex Mono";font-size:12px;font-weight:600;text-transform:uppercase;color:var(--accent)}
-  .feat h2{font-size:clamp(30px,5vw,46px);text-transform:uppercase}
+  .feat{display:grid;grid-template-columns:1fr;gap:0;border:var(--hairline);box-shadow:var(--sheen), var(--shadow);background:var(--glass);
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+  .feat .left{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .feat .right{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:rgba(255,255,255,.03)}
+  .feat .kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .feat h2{font-size:clamp(30px,5vw,46px);font-weight:650}
   .feat p{color:var(--muted);max-width:50ch}
-  .pill{display:inline-block;font-family:"IBM Plex Mono";font-size:11px;font-weight:600;text-transform:uppercase;border:2px solid var(--line);padding:3px 8px;background:var(--accent-2)}
-  .feat .right .meta{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(125,206,160,.45);padding:4px 8px;color:var(--minze);align-self:flex-start}
+  .feat .right .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
 
   /* ============ PAGES BROWSER (insite scroll) ============ */
   .browser-sec{padding:40px 0 10px}
   .browser-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-  .browser-head h2{font-size:clamp(26px,4vw,38px);text-transform:uppercase}
-  .browser-head .sub{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);text-transform:uppercase}
+  .browser-head h2{font-size:clamp(26px,4vw,38px);font-weight:650}
+  .browser-head .sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .chip{font-family:"IBM Plex Mono";font-size:12px;font-weight:600;text-transform:uppercase;border:3px solid var(--line);background:var(--surface);padding:6px 12px;cursor:pointer;box-shadow:var(--shadow);transition:transform .1s,box-shadow .1s}
-  .chip:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
-  .chip.active{background:var(--accent);color:#fff}
-  .browser-shell{border:3px solid var(--line);box-shadow:var(--shadow);background:var(--surface);position:relative}
-  .browser-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--line);padding:10px 14px;background:var(--paper)}
-  .browser-bar .title{font-family:"IBM Plex Mono";font-size:12px;font-weight:600;text-transform:uppercase}
+  .chip{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);background:var(--glass);padding:7px 12px;cursor:pointer;color:var(--ink);transition:background .1s,border-color .1s}
+  .chip:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28)}
+  .chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .browser-shell{border:var(--hairline);box-shadow:var(--sheen), var(--shadow);background:var(--glass);position:relative;
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+  .browser-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 14px;background:rgba(255,255,255,.03)}
+  .browser-bar .title{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .arrows{display:flex;gap:8px}
-  .arrow{width:34px;height:34px;border:3px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk"}
-  .arrow:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+  .arrow{width:34px;height:34px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--ink)}
+  .arrow:hover{background:rgba(255,255,255,.10);border-color:var(--accent);color:var(--accent)}
   .scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 16px 22px;scrollbar-width:thin}
-  .scroller::-webkit-scrollbar{height:10px}
-  .scroller::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper)}
-  .scroller::-webkit-scrollbar-track{background:var(--paper)}
+  .scroller::-webkit-scrollbar{height:8px}
+  .scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)}
+  .scroller::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
   .pcard{flex:0 0 290px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:18px;min-height:200px}
   .pcard .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .pcard .ico{width:42px;height:42px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk";font-weight:700;font-size:18px;background:var(--paper)}
-  .pcard .cat{font-family:"IBM Plex Mono";font-size:10px;font-weight:600;text-transform:uppercase;border:2px solid var(--line);padding:3px 7px;background:var(--accent-2);white-space:nowrap}
-  .pcard h3{font-size:22px;text-transform:uppercase;margin-top:4px}
+  .pcard .ico{width:42px;height:42px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:650;font-size:18px;background:rgba(255,255,255,.06)}
+  .pcard .cat{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;color:var(--muted);white-space:nowrap}
+  .pcard h3{font-size:22px;margin-top:4px}
   .pcard p{font-size:13px;color:var(--muted);flex:1}
-  .pcard .foot{display:flex;align-items:center;justify-content:space-between;font-family:"IBM Plex Mono";font-size:11px;text-transform:uppercase}
-  .pcard .status-live{color:var(--accent)}
+  .pcard .foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .pcard .status-live{color:var(--minze)}
   .pcard .status-soon{color:var(--muted)}
-  .pcard.soon{background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 10px,#efe9da 10px,#efe9da 20px)}
-  .pcard.soon .ico{background:var(--paper);color:var(--muted)}
+  .pcard.soon{background:repeating-linear-gradient(45deg,rgba(14,20,36,.52),rgba(14,20,36,.52) 10px,rgba(255,255,255,.04) 10px,rgba(255,255,255,.04) 20px)}
+  .pcard.soon .ico{background:rgba(255,255,255,.04);color:var(--muted)}
 
   /* ============ ADD-HINT ============ */
   .hint{padding:26px 0 10px}
-  .hint .box{padding:18px 20px;border:3px dashed var(--line);background:var(--surface)}
-  .hint code{font-family:"IBM Plex Mono";font-size:12px;background:var(--paper);border:2px solid var(--line);padding:2px 6px}
+  .hint .box{padding:18px 20px;border:1px dashed var(--rule);background:var(--glass)}
+  .hint code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:2px 6px}
 
   /* ============ FOOTER ============ */
-  footer{margin-top:auto;border-top:3px solid var(--line);background:var(--ink);color:var(--paper);padding:34px 0}
+  footer{margin-top:auto;border-top:1px solid var(--rule);background:rgba(8,12,22,.72);color:var(--porzellan);padding:34px 0}
   footer .wrap{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-  footer .fbrand{font-family:"Space Grotesk";font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:-.03em}
+  footer .fbrand img{display:block;height:28px;width:auto}
   footer .flinks{display:flex;gap:20px;flex-wrap:wrap}
-  footer a{font-family:"IBM Plex Mono";font-size:12px;text-transform:uppercase;border-bottom:2px solid transparent}
-  footer a:hover{border-color:var(--accent-2)}
-  footer .copy{font-family:"IBM Plex Mono";font-size:11px;color:#9b958a}
+  footer a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid transparent;color:var(--muted)}
+  footer a:hover{border-color:var(--accent);color:var(--accent)}
+  footer .copy{font-family:var(--mono);font-size:11px;color:var(--nebelblau)}
 
   /* ============ MICRO-INTERACTIONS ============ */
-  .trail{position:fixed;top:0;left:0;width:14px;height:14px;background:var(--accent);border:2px solid var(--line);
-         pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s linear, background .2s;mix-blend-mode:normal}
+  .trail{position:fixed;top:0;left:0;width:12px;height:12px;background:var(--accent);
+         pointer-events:none;z-index:9999;transform:translate(-50%,-50%) rotate(45deg);transition:transform .08s linear, background .2s;mix-blend-mode:normal}
   .scanlines{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0;transition:opacity .4s;
-    background:repeating-linear-gradient(to bottom, rgba(0,0,0,.05) 0 1px, transparent 1px 3px)}
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px)}
   html.ignite .scanlines{opacity:1}
-  html.ignite .neo:hover, html.ignite .feat:hover{box-shadow:var(--shadow-hover), var(--glow)}
+  html.ignite .neo:hover, html.ignite .feat:hover{box-shadow:var(--sheen), var(--shadow-hover), var(--glow)}
 
   @media (min-width:860px){
     nav.links{display:flex}
     .hero .wrap{grid-template-columns:1.1fr .9fr}
     .feat{grid-template-columns:1.4fr 1fr}
+  }
+  @media (max-width:859px){
+    .feat .left{border-right:0;border-bottom:1px solid var(--line)}
+    .bar .wrap{flex-wrap:wrap}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -187,15 +239,15 @@
   }
 
   /* ============ v2 PREVIEW ANNOUNCEMENT ============ */
-  .preview-bar{background:var(--accent-2);border-bottom:3px solid var(--line);position:relative;z-index:55}
+  .preview-bar{background:rgba(255,107,74,.12);border-bottom:1px solid rgba(255,107,74,.35);position:relative;z-index:55}
   .preview-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
-  .preview-dot{width:10px;height:10px;border:2px solid var(--line);background:var(--accent);border-radius:50%;flex:0 0 auto;animation:pulse 1.6s ease-in-out infinite}
-  .preview-text{margin:0;font-size:13px;line-height:1.35}
-  .preview-text strong{text-transform:uppercase}
-  .preview-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;text-transform:uppercase;background:var(--ink);color:var(--paper);border:3px solid var(--line);padding:8px 12px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
-  .preview-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent);background:var(--accent);color:#fff}
-  .preview-btn{background:var(--accent-2);color:var(--ink)}
-  .preview-btn:hover{background:var(--accent);color:#fff}
+  .preview-dot{width:8px;height:8px;background:var(--accent);transform:rotate(45deg);flex:0 0 auto;animation:pulse 1.6s ease-in-out infinite}
+  .preview-text{margin:0;font-size:13px;line-height:1.35;color:var(--porzellan)}
+  .preview-text strong{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .preview-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);padding:8px 12px;text-decoration:none;white-space:nowrap}
+  .preview-cta:hover{filter:brightness(.96)}
+  .preview-btn{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .preview-btn:hover{background:rgba(255,255,255,.10);color:var(--ink)}
   @media (max-width:760px){
     .preview-bar .wrap{flex-wrap:wrap;gap:8px}
     .preview-text{font-size:12px}
@@ -220,7 +272,7 @@
 <!-- TOPBAR -->
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Nach oben"><span class="mark"></span></a>
+    <a class="brand" href="#top" aria-label="qapdex — nach oben"><img src="/assets/brand/qapdex-logo-dark.svg" alt="qapdex" width="148" height="43"></a>
     <nav class="links">
       <a href="#top" data-de="Home" data-en="Home">Home</a>
       <a href="#featured" data-de="Featured" data-en="Featured">Featured</a>
@@ -243,7 +295,7 @@
       <div>
         <span class="tag">Portal · v1</span>
         <h1 data-de="Alle deine Seiten.<br><span class=&quot;hl&quot;>Ein Portal.</span>" data-en="All your pages.<br><span class=&quot;hl&quot;>One portal.</span>">Alle deine Seiten.<br><span class="hl">Ein Portal.</span></h1>
-        <p class="lead" data-de="Deine Self-hosted Deployment, Dev-Tools und Docs — strukturiert, durchsuchbar und jederzeit erweiterbar. Neu dazu kommende Projekte erscheinen hier automatisch." data-en="Your self-hosted deployments, dev tools and docs — structured, searchable, and endlessly extensible. New projects appear here automatically.">Deine Self-hosted Deployment, Dev-Tools und Docs — strukturiert, durchsuchbar und jederzeit erweiterbar. Neu dazu kommende Projekte erscheinen hier automatisch.</p>
+        <p class="lead" data-de="Deine Self-hosted Deployments, Dev-Tools und Docs — strukturiert, durchsuchbar und jederzeit erweiterbar. Neu dazu kommende Projekte erscheinen hier automatisch." data-en="Your self-hosted deployments, dev tools and docs — structured, searchable, and endlessly extensible. New projects appear here automatically.">Deine Self-hosted Deployments, Dev-Tools und Docs — strukturiert, durchsuchbar und jederzeit erweiterbar. Neu dazu kommende Projekte erscheinen hier automatisch.</p>
         <div class="cta">
           <a class="btn accent" href="#pages" data-de="Seiten erkunden" data-en="Explore pages">Seiten erkunden</a>
           <a class="btn" href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="Auf GitHub" data-en="On GitHub">Auf GitHub</a>
@@ -253,7 +305,7 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="grid4">
           <div class="g-a"></div><div class="g-b"></div>
-          <div class="g-c"></div><div class="g-d">Q</div>
+          <div class="g-c"></div><div class="g-d"><img src="/assets/brand/qapdex-symbol-dark.svg" alt=""></div>
         </div>
       </div>
     </div>
@@ -300,7 +352,7 @@
 
       <div class="browser-shell neo">
         <div class="browser-bar">
-          <span class="title">qapdex-maker.github.io / pages</span>
+          <span class="title">qapdex.com / pages</span>
           <div class="arrows">
             <button class="arrow" id="prev" aria-label="zurück" data-de="zurück" data-en="back">‹</button>
             <button class="arrow" id="next" aria-label="weiter" data-de="weiter" data-en="next">›</button>
@@ -315,7 +367,7 @@
   <section class="hint" id="add">
     <div class="wrap">
       <div class="box">
-        <strong data-de="Erweitern:" data-en="Extend:">Erweitern:</strong> <span data-de="Neue Deployment kommen mit der Zeit dazu. Einfach ein Objekt in das " data-en="New deployments join over time. Just add an object to the ">Neue Deployment kommen mit der Zeit dazu. Einfach ein Objekt in das </span><code>pages</code><span data-de="-Array (unten im Script) einfügen — Kategorie + Status (" data-en="-array (in the script below) — category + status (">-Array (unten im Script) einfügen — Kategorie + Status (</span><code>live</code><span data-de=" / " data-en=" / "> / </span><code>soon</code><span data-de=") reichen. Die Filter-Chips und der Insite-Scroller aktualisieren sich automatisch." data-en=") is enough. Filter chips and the insite scroller update automatically.">) reichen. Die Filter-Chips und der Insite-Scroller aktualisieren sich automatisch.</span>
+        <strong data-de="Erweitern:" data-en="Extend:">Erweitern:</strong> <span data-de="Neue Deployments kommen mit der Zeit dazu. Einfach ein Objekt in das " data-en="New deployments join over time. Just add an object to the ">Neue Deployments kommen mit der Zeit dazu. Einfach ein Objekt in das </span><code>pages</code><span data-de="-Array (unten im Script) einfügen — Kategorie + Status (" data-en="-array (in the script below) — category + status (">-Array (unten im Script) einfügen — Kategorie + Status (</span><code>live</code><span data-de=" / " data-en=" / "> / </span><code>soon</code><span data-de=") reichen. Die Filter-Chips und der Insite-Scroller aktualisieren sich automatisch." data-en=") is enough. Filter chips and the insite scroller update automatically.">) reichen. Die Filter-Chips und der Insite-Scroller aktualisieren sich automatisch.</span>
       </div>
     </div>
   </section>
@@ -323,7 +375,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="fbrand">qapdex.com</div>
+    <div class="fbrand"><img src="/assets/brand/qapdex-logo-dark.svg" alt="qapdex" width="132" height="38"></div>
     <div class="flinks">
       <a href="https://github.com/qapdex-maker" target="_blank" rel="noopener" data-de="GitHub" data-en="GitHub">GitHub</a>
       <a href="/v2/" data-de="v2 Index" data-en="v2 index">v2 Index</a>
@@ -331,7 +383,7 @@
       <a href="#add" data-de="Erweitern" data-en="Extend">Erweitern</a>
       <a href="#top" data-de="Nach oben" data-en="Back to top">Nach oben</a>
     </div>
-    <div class="copy" data-de="© 2026 qapdex-maker — strukturiertes Portal für Self-hosted Deployment." data-en="© 2026 qapdex-maker — structured portal for self-hosted deployments.">© 2026 qapdex-maker — strukturiertes Portal für Self-hosted Deployment.</div>
+    <div class="copy" data-de="© 2026 qapdex.com — strukturiertes Portal für Self-hosted Deployments." data-en="© 2026 qapdex.com — structured portal for self-hosted deployments.">© 2026 qapdex.com — strukturiertes Portal für Self-hosted Deployments.</div>
   </div>
 </footer>
 
@@ -474,10 +526,10 @@
   document.getElementById('prev').addEventListener('click',function(){scroller.scrollBy({left:-step,behavior:'smooth'});});
   document.getElementById('next').addEventListener('click',function(){scroller.scrollBy({left:step,behavior:'smooth'});});
 
-  // Cursor-Trail (Neo-Punkt)
+  // Cursor-Trail (Koralle-Raute)
   var trail=document.getElementById('trail');
   window.addEventListener('mousemove',function(e){
-    trail.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)';
+    trail.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%) rotate(45deg)';
   });
 
   // ===== INIT SPRACHE =====
