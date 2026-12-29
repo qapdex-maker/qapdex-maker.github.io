@@ -534,12 +534,11 @@
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
-  html.theme-v1 .brand img, html.theme-v1 .fbrand img, html.theme-v1 .g-d img{display:none}
-  html.theme-v1 .brand::before{
-    content:"";
-    width:26px;height:26px;background:var(--accent);border:3px solid var(--line);
-    box-shadow:2px 2px 0 var(--ink);display:block;
-  }
+  html.theme-v1 .brand img.logo-dark,
+  html.theme-v1 .brand img.logo-chrome,
+  html.theme-v1 .fbrand img,
+  html.theme-v1 .g-d img{display:none}
+  html.theme-v1 .brand img.logo-light{display:block}
   html.theme-v1 .fbrand::after{
     content:"qapdex.com";
     font-family:var(--serif);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:-.03em;color:var(--paper);
@@ -589,6 +588,19 @@
   html.theme-v1 .pcard.soon{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#efe9da 10px,#efe9da 20px)}
   @media (max-width:859px){
     html.theme-v1 .feat .left{border-right:0;border-bottom:3px solid var(--line)}
+  }
+  @media (max-width:520px){
+    html.theme-v1 header.bar .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
+    html.theme-v1 .bar-actions{gap:6px;flex-wrap:nowrap}
+    html.theme-v1 header.bar .btn{
+      font-size:11px;
+      padding:6px 8px;
+      border-width:2px;
+      box-shadow:2px 2px 0 var(--ink);
+      gap:4px;
+    }
+    html.theme-v1 header.bar .theme-btn{min-width:0}
+    html.theme-v1 header.bar .toggle-dot{width:7px;height:7px}
   }
   .brand img.logo-light, .fbrand img.logo-light, .g-d img.logo-light,
   .brand img.logo-chrome, .fbrand img.logo-chrome, .g-d img.logo-chrome{display:none}
