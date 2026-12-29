@@ -8,12 +8,12 @@
   var theme = 'nachtblau';
   try {
     var saved = localStorage.getItem('qpd_portal_theme');
-    if (saved === 'papier' || saved === 'glas' || saved === 'chrom' || saved === 'nachtblau') theme = saved;
+    if (saved === 'papier' || saved === 'glas' || saved === 'chrom' || saved === 'v1' || saved === 'nachtblau') theme = saved;
     if (localStorage.getItem('qpd_ignite') === '1') document.documentElement.classList.add('ignite');
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.classList.add('theme-' + theme);
-  var themeColor = theme === 'papier' ? '#f3eee4' : theme === 'chrom' ? '#050505' : '#0b1220';
+  var themeColor = theme === 'papier' ? '#f3eee4' : theme === 'chrom' ? '#050505' : theme === 'v1' ? '#f1ede3' : '#0b1220';
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', themeColor);
 })();
@@ -43,7 +43,7 @@
 <meta name="twitter:image" content="https://qapdex.com/assets/brand/og-banner.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ============ TOKENS — Nachtblau / Koralle / Glass ============ */
   :root{
@@ -372,12 +372,12 @@
     z-index:0;
     pointer-events:none;
     background:
-      radial-gradient(circle 78vw at -4% 4%, rgba(255,107,74,.98), transparent 58%),
-      radial-gradient(circle 70vw at 104% -2%, rgba(45,212,191,.92), transparent 56%),
-      radial-gradient(circle 64vw at 92% 62%, rgba(240,195,106,.86), transparent 58%),
-      radial-gradient(circle 58vw at 0% 72%, rgba(56,189,248,.80), transparent 55%),
-      radial-gradient(circle 46vw at 48% 38%, rgba(255,107,74,.28), transparent 62%);
-    filter:blur(22px);
+      radial-gradient(circle 78vw at -4% 4%, rgba(255,107,74,.62), transparent 64%),
+      radial-gradient(circle 70vw at 104% -2%, rgba(45,212,191,.52), transparent 64%),
+      radial-gradient(circle 86vw at 96% 82%, rgba(240,195,106,.28), transparent 74%),
+      radial-gradient(circle 80vw at 2% 88%, rgba(56,189,248,.24), transparent 76%),
+      radial-gradient(circle 52vw at 48% 42%, rgba(255,107,74,.12), transparent 70%);
+    filter:blur(48px);
   }
   html.theme-glas body > *:not(.trail):not(.ignite-fx){position:relative;z-index:1}
   html.theme-glas .preview-bar,
@@ -461,6 +461,147 @@
   }
   html.theme-chrom .preview-bar{background:#101010;border-bottom:1px solid #4a4a4a}
   html.theme-chrom .trail{background:#f2f2f2}
+
+  /* V1 — original neo-brutalist portal, before the qapdex rebrand */
+  html.theme-v1{
+    --ink:#0b0b0c;
+    --paper:#f1ede3;
+    --surface:#ffffff;
+    --muted:#5d584e;
+    --accent:#2547ff;
+    --accent-2:#ffd400;
+    --accent-ink:#ffffff;
+    --minze:#2547ff;
+    --line:#0b0b0c;
+    --rule:#0b0b0c;
+    --glass:#ffffff;
+    --glass-strong:#ffffff;
+    --shadow:4px 4px 0 #0b0b0c;
+    --shadow-hover:8px 8px 0 #2547ff;
+    --radius:2px;
+    --hairline:3px solid #0b0b0c;
+    --sheen:none;
+    --hover:#ffffff;
+    --footer:#0b0b0c;
+    --page-bg:#f1ede3;
+    --panel:#f1ede3;
+    --tile-b:#ffd400;
+    --tile-c:#0b0b0c;
+    --tile-d:#ffffff;
+    --scroll-thumb:#0b0b0c;
+    --serif:"Space Grotesk",system-ui,sans-serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --ignite-edge:#ff4d00;
+    --ignite-glow:rgba(255,77,0,.55);
+    --ignite-spark:#ff4d00;
+    --ignite-spark-2:rgba(255,176,0,.75);
+  }
+  html.theme-v1.ignite{
+    --accent:#ff4d00;
+    --accent-2:#ffb000;
+    --shadow-hover:8px 8px 0 var(--accent);
+    --glow:0 0 22px rgba(255,77,0,.55);
+  }
+  html.theme-v1 body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(11,11,12,.07) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  html.theme-v1 h1, html.theme-v1 h2, html.theme-v1 h3, html.theme-v1 .display{
+    font-family:var(--serif);letter-spacing:-.02em;font-weight:700;text-transform:uppercase;
+  }
+  html.theme-v1 .hero h1{font-style:normal;font-weight:700;font-size:clamp(40px,8vw,76px)}
+  html.theme-v1 .hero h1 .hl{
+    font-style:normal;background:var(--accent);color:#fff;padding:0 10px;box-shadow:var(--shadow);
+  }
+  html.theme-v1 .neo, html.theme-v1 .feat, html.theme-v1 .hero-visual, html.theme-v1 .browser-shell, html.theme-v1 .hint .box{
+    background:var(--surface);
+    border:3px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  html.theme-v1 .neo:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+  html.theme-v1 .neo:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  html.theme-v1 header.bar{
+    background:var(--paper);
+    border-bottom:3px solid var(--line);
+    box-shadow:0 4px 0 rgba(11,11,12,.08);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  html.theme-v1 .brand img.logo-dark,
+  html.theme-v1 .brand img.logo-chrome,
+  html.theme-v1 .fbrand img,
+  html.theme-v1 .g-d img{display:none}
+  html.theme-v1 .brand img.logo-light{display:block}
+  html.theme-v1 .fbrand::after{
+    content:"qapdex.com";
+    font-family:var(--serif);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:-.03em;color:var(--paper);
+  }
+  html.theme-v1 .g-d::after{
+    content:"Q";
+    font-family:var(--serif);font-weight:700;font-size:30px;color:var(--ink);
+  }
+  html.theme-v1 nav.links a{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+  html.theme-v1 .btn, html.theme-v1 .chip, html.theme-v1 .arrow{
+    border:3px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    box-shadow:var(--shadow);
+    border-radius:var(--radius);
+  }
+  html.theme-v1 .btn{font-weight:600;font-size:13px;letter-spacing:0;padding:9px 14px}
+  html.theme-v1 .btn:hover, html.theme-v1 .chip:hover, html.theme-v1 .arrow:hover{
+    transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);border-color:var(--accent);background:var(--surface);color:var(--ink);
+  }
+  html.theme-v1 .btn.accent, html.theme-v1 .btn.lang, html.theme-v1 .btn.ignite-on, html.theme-v1 .chip.active{
+    background:var(--accent);color:#fff;border-color:var(--line);
+  }
+  html.theme-v1 .toggle-dot{width:9px;height:9px;background:var(--ink);border:2px solid var(--ink);transform:none}
+  html.theme-v1.ignite .toggle-dot{background:var(--accent-2)}
+  html.theme-v1 .tag{
+    background:var(--accent-2);color:var(--ink);border:3px solid var(--line);box-shadow:var(--shadow);font-weight:600;
+  }
+  html.theme-v1 .pill, html.theme-v1 .pcard .cat{background:var(--accent-2);color:var(--ink);border:2px solid var(--line)}
+  html.theme-v1 .pcard .status-live{color:var(--accent)}
+  html.theme-v1 .feat .left{border-right:3px solid var(--line)}
+  html.theme-v1 .feat .right, html.theme-v1 .browser-bar{background:var(--paper)}
+  html.theme-v1 .browser-bar{border-bottom:3px solid var(--line)}
+  html.theme-v1 .grid4 > div{border:3px solid var(--line);box-shadow:var(--shadow)}
+  html.theme-v1 .hint .box{border-style:dashed;box-shadow:none}
+  html.theme-v1 .hint code{background:var(--paper);border:2px solid var(--line)}
+  html.theme-v1 footer{background:var(--ink);color:var(--paper);border-top:3px solid var(--line)}
+  html.theme-v1 footer a{color:var(--paper)}
+  html.theme-v1 footer a:hover{border-color:var(--accent-2);color:var(--paper)}
+  html.theme-v1 footer .copy{color:#9b958a}
+  html.theme-v1 .preview-bar{background:var(--accent-2);border-bottom:3px solid var(--line)}
+  html.theme-v1 .preview-text, html.theme-v1 .preview-text strong{color:var(--ink)}
+  html.theme-v1 .preview-dot{width:10px;height:10px;border:2px solid var(--line);border-radius:50%;transform:none;background:var(--accent)}
+  html.theme-v1 .preview-cta{background:var(--ink);color:var(--paper);border:3px solid var(--line);box-shadow:3px 3px 0 var(--ink)}
+  html.theme-v1 .preview-btn{background:var(--accent-2);color:var(--ink)}
+  html.theme-v1 .trail{width:14px;height:14px;border:2px solid var(--line);transform:translate(-50%,-50%);background:var(--accent)}
+  html.theme-v1 .pcard.soon{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#efe9da 10px,#efe9da 20px)}
+  @media (max-width:859px){
+    html.theme-v1 .feat .left{border-right:0;border-bottom:3px solid var(--line)}
+  }
+  @media (max-width:520px){
+    html.theme-v1 header.bar .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
+    html.theme-v1 .bar-actions{gap:6px;flex-wrap:nowrap}
+    html.theme-v1 header.bar .btn{
+      font-size:11px;
+      padding:6px 8px;
+      border-width:2px;
+      box-shadow:2px 2px 0 var(--ink);
+      gap:4px;
+    }
+    html.theme-v1 header.bar .theme-btn{min-width:0}
+    html.theme-v1 header.bar .toggle-dot{width:7px;height:7px}
+  }
   .brand img.logo-light, .fbrand img.logo-light, .g-d img.logo-light,
   .brand img.logo-chrome, .fbrand img.logo-chrome, .g-d img.logo-chrome{display:none}
 
@@ -645,12 +786,13 @@
 <script>
   // ===== THEME (Nachtblau / Papier / Glas / Chrom, vor dem ersten Paint gesetzt) =====
   (function(){
-    var order=['nachtblau','papier','glas','chrom'];
+    var order=['nachtblau','papier','glas','chrom','v1'];
     var labels={
       nachtblau:{de:'Nachtblau',en:'Night blue'},
       papier:{de:'Papier',en:'Paper'},
       glas:{de:'Glas',en:'Glass'},
-      chrom:{de:'Chrom',en:'Chrome'}
+      chrom:{de:'Chrom',en:'Chrome'},
+      v1:{de:'V1',en:'V1'}
     };
     var btn=document.getElementById('themeBtn');
     function current(){
@@ -667,11 +809,11 @@
     btn.addEventListener('click',function(){
       var next=order[(order.indexOf(current())+1)%order.length];
       document.documentElement.setAttribute('data-theme',next);
-      document.documentElement.classList.remove('theme-nachtblau','theme-papier','theme-glas','theme-chrom');
+      document.documentElement.classList.remove('theme-nachtblau','theme-papier','theme-glas','theme-chrom','theme-v1');
       document.documentElement.classList.add('theme-'+next);
       try{localStorage.setItem('qpd_portal_theme',next);}catch(e){}
       var meta=document.querySelector('meta[name="theme-color"]');
-      if(meta)meta.setAttribute('content',next==='papier'?'#f3eee4':next==='chrom'?'#050505':'#0b1220');
+      if(meta)meta.setAttribute('content',next==='papier'?'#f3eee4':next==='chrom'?'#050505':next==='v1'?'#f1ede3':'#0b1220');
       paint();
     });
     paint();
