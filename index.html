@@ -826,6 +826,9 @@
     var raf=0;
     var timers=[];
     var TOP_PAD=68;
+    var IDLE_FRAME_MS=27; // ~37fps cap when settled for light mobile power use
+    var lastDraw=0;
+    var cachedView=null, layoutAge=99;
     function clearTimers(){
       timers.forEach(function(id){clearTimeout(id);});
       timers=[];
@@ -836,6 +839,7 @@
     function stopFx(){
       if(raf)cancelAnimationFrame(raf);
       raf=0;
+      lastDraw=0;
       clearTimers();
       document.documentElement.classList.remove('ignite-flicker','ignite-settling');
       if(fx){
@@ -884,8 +888,14 @@
         core: hexRgb('#fff3b8')
       };
     }
-    function layout(){
-      var scale=window.innerWidth<520?0.6:0.7;
+    function layout(force){
+      if(!force && cachedView && layoutAge < 15){
+        layoutAge++;
+        fx.hidden=false;
+        return cachedView;
+      }
+      layoutAge=0;
+      var scale=window.innerWidth<520?0.55:0.65;
       var header=document.querySelector('header.bar');
       var box=header.getBoundingClientRect();
       var cssW=box.width, cssH=box.height+TOP_PAD;
@@ -904,7 +914,7 @@
       // Coral diamond in qapdex-logo-*.svg (viewBox 248x72) centered at x=30/248, y=36/72
       var dX = lr.left - box.left + lr.width * (30 / 248);
       var dY = (lr.top - box.top + TOP_PAD) + lr.height * 0.54;
-      return {
+      cachedView={
         scale: scale,
         cssW: cssW,
         cssH: cssH,
@@ -913,7 +923,9 @@
         diamondX: dX * scale,
         diamondY: dY * scale
       };
+      return cachedView;
     }
+    window.addEventListener('resize', function(){ cachedView=null; layoutAge=99; });
     function ensureGL(){
       if(mode==='2d')return false;
       if(gl&&glProg)return true;
@@ -927,7 +939,11 @@
       gl.compileShader(vs);
       var fs=gl.createShader(gl.FRAGMENT_SHADER);
       gl.shaderSource(fs,[
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+        'precision highp float;',
+        '#else',
         'precision mediump float;',
+        '#endif',
         'uniform vec2 u_res;',
         'uniform float u_time;',
         'uniform float u_baseY;',
@@ -935,10 +951,10 @@
         'uniform vec2 u_diamond;',
         'uniform float u_scale;',
         'uniform float u_spread;',
-        'uniform float u_burn;',
+        'uniform float u_burst;',
+        'uniform float u_persist;',
         'uniform float u_catch;',
         'uniform float u_idle;',
-        'uniform float u_recede;',
         'uniform vec3 u_cool;',
         'uniform vec3 u_mid;',
         'uniform vec3 u_hot;',
@@ -946,7 +962,8 @@
         '',
         'const mat2 ROT = mat2(0.80, 0.60, -0.60, 0.80);',
         'float hash(vec2 p){',
-        '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
+        '  vec2 q = mod(p, 256.0);',
+        '  vec3 p3 = fract(vec3(q.xyx) * 0.1031);',
         '  p3 += dot(p3, p3.yzx + 33.33);',
         '  return fract((p3.x + p3.y) * p3.z);',
         '}',
@@ -988,76 +1005,106 @@
         '  vec2 diam = u_diamond / s;',
         '  float baseY = u_baseY / s;',
         '  float hdrH = u_headerH / s;',
-        '  float t = u_time;',
+        '  float t = mod(u_time, 600.0);',
         '',
         '  float heat = 0.0;',
         '  float coreMask = 0.0;',
         '',
-        '  // --- 1. GASOLINE SHEET WHOOSH (rises UP from header bottom edge) ---',
-        '  if(u_burn > 0.005){',
-        '    float maxDist = max(diam.x, (u_res.x / s) - diam.x) + 20.0;',
-        '    float front = u_spread * maxDist;',
-        '    float dx = css.x - diam.x;',
-        '    float dist = abs(dx);',
-        '    float frontJit = (fbm3(vec2(css.y * 0.055, t * 6.0)) - 0.5) * 24.0;',
-        '    float inFront = 1.0 - smoothstep(front - 24.0 + frontJit, front + 8.0 + frontJit, dist);',
-        '    // Recede cleanly from outer edges back toward the diamond during burn-down',
-        '    float normDist = clamp(dist / max(maxDist, 1.0), 0.0, 1.0);',
-        '    float recedeMask = clamp(1.0 - u_recede * (0.35 + 1.85 * normDist), 0.0, 1.0);',
-        '    float localBurn = u_burn * inFront * recedeMask;',
+        '  float maxDist = max(diam.x, (u_res.x / s) - diam.x) + 24.0;',
+        '  float front = u_spread * maxDist;',
+        '  float dx = css.x - diam.x;',
+        '  float dist = abs(dx);',
+        '  float frontJit = (fbm3(vec2(css.y * 0.055, t * 5.2)) - 0.5) * 24.0;',
+        '  float inFront = u_spread >= 0.999 ? 1.0 : (1.0 - smoothstep(front - 24.0 + frontJit, front + 8.0 + frontJit, dist));',
+        '  float up = baseY - css.y;',
         '',
-        '    if(localBurn > 0.008){',
-        '      float up = baseY - css.y;',
-        '      if(up > -2.0){',
-        '        // Bright rolling leading-edge wave where gasoline vapor catches',
-        '        float waveRing = exp(-pow((dist - front + 12.0) / 38.0, 2.0)) * smoothstep(0.04, 0.16, u_spread) * (1.0 - smoothstep(0.86, 1.0, u_spread));',
+        '  // --- 1. GASOLINE SHEET WHOOSH (burst peak, settles into persistent band) ---',
+        '  if(u_burst > 0.005 && up > -2.0){',
+        '    float localBurst = u_burst * inFront;',
+        '    if(localBurst > 0.008){',
+        '      float waveRing = exp(-pow((dist - front + 12.0) / 38.0, 2.0)) * smoothstep(0.04, 0.16, u_spread) * (1.0 - smoothstep(0.86, 1.0, u_spread));',
+        '      float hMacro = fbm3(vec2(css.x * 0.015, -t * 2.8));',
+        '      float hTongue = fbm3(vec2(css.x * 0.048 + 7.3, -t * 5.6));',
+        '      float tongueBoost = pow(clamp(hTongue, 0.0, 1.0), 1.35);',
+        '      float sheetH = (hdrH * 0.72 + 68.0 * hMacro + 64.0 * tongueBoost + 46.0 * waveRing) * pow(localBurst, 0.72);',
+        '      sheetH = min(sheetH, hdrH + 48.0);',
+        '      float h = clamp(up / max(sheetH, 1.0), 0.0, 1.45);',
         '',
-        '        // Dramatic organic height variation: tall surging tongues + deep readable troughs',
-        '        float hMacro = fbm3(vec2(css.x * 0.015, -t * 2.8));',
-        '        float hTongue = fbm3(vec2(css.x * 0.048 + 7.3, -t * 5.6));',
-        '        float tongueBoost = pow(clamp(hTongue, 0.0, 1.0), 1.35);',
-        '        float sheetH = (hdrH * 0.72 + 68.0 * hMacro + 64.0 * tongueBoost + 46.0 * waveRing) * pow(localBurn, 0.78);',
-        '        // Allow tips to lick ~34px into the announcement bar without washing it out',
-        '        sheetH = min(sheetH, hdrH + 48.0);',
-        '        float h = clamp(up / max(sheetH, 1.0), 0.0, 1.45);',
+        '      vec2 p = vec2(css.x * 0.042, up * 0.024 - t * 6.2);',
+        '      p.x -= sign(dx) * waveRing * h * 0.9;',
+        '      vec2 warp1 = vec2(',
+        '        fbm3(p * 0.85 + vec2(0.0, -t * 2.5)) - 0.5,',
+        '        fbm3(p * 0.85 + vec2(5.2, 1.3 - t * 2.9)) - 0.5',
+        '      );',
+        '      vec2 wp = p + warp1 * (0.72 + 1.75 * h);',
+        '      float turb = fbm(wp);',
+        '      float ridge = 1.0 - abs(turb * 2.0 - 1.0);',
+        '      float fine = fbm3(wp * 2.2 + vec2(1.4, -t * 4.0));',
+        '      float n = turb * 0.54 + ridge * 0.26 + fine * 0.20;',
         '',
-        '        // Two-stage domain-warped upward-scrolling turbulent fire',
-        '        vec2 p = vec2(css.x * 0.042, up * 0.024 - t * 6.2);',
-        '        p.x -= sign(dx) * waveRing * h * 0.9;',
-        '        vec2 warp1 = vec2(',
-        '          fbm3(p * 0.85 + vec2(0.0, -t * 2.5)) - 0.5,',
-        '          fbm3(p * 0.85 + vec2(5.2, 1.3 - t * 2.9)) - 0.5',
-        '        );',
-        '        vec2 wp = p + warp1 * (0.72 + 1.75 * h);',
-        '        float turb = fbm(wp);',
-        '        float ridge = 1.0 - abs(turb * 2.0 - 1.0);',
-        '        float fine = fbm3(wp * 2.2 + vec2(1.4, -t * 4.0));',
-        '        float n = turb * 0.54 + ridge * 0.26 + fine * 0.20;',
-        '',
-        '        float baseFade = smoothstep(-2.0, 4.0, up);',
-        '        float topSoft = 1.0 - smoothstep(hdrH + 10.0, hdrH + 56.0, up);',
-        '        float falloff = pow(clamp(1.0 - h, 0.0, 1.0), 1.05);',
-        '        float density = falloff * (0.94 + 0.36 * waveRing) + (n - 0.50) * (0.82 + 1.28 * h) - h * 0.34;',
-        '        float sh = smoothstep(0.18, 0.82, density) * baseFade * topSoft * localBurn;',
-        '',
-        '        // Detached curling flame wisps licking above the main tongues',
-        '        float wisp = smoothstep(0.60, 0.85, n) * smoothstep(1.38, 0.40, h) * smoothstep(0.28, 0.70, h) * topSoft * localBurn * 0.68;',
-        '        sh = clamp(max(sh, wisp), 0.0, 1.0);',
-        '',
-        '        heat = max(heat, sh);',
-        '        float filament = smoothstep(0.52, 0.86, ridge * 0.62 + turb * 0.38);',
-        '        coreMask = max(coreMask, sh * filament * smoothstep(0.60, 0.0, h) * (0.78 + 0.65 * waveRing));',
-        '      }',
+        '      float baseFade = smoothstep(-2.0, 4.0, up);',
+        '      float topSoft = 1.0 - smoothstep(hdrH + 10.0, hdrH + 56.0, up);',
+        '      float falloff = pow(clamp(1.0 - h, 0.0, 1.0), 1.05);',
+        '      float density = falloff * (0.94 + 0.36 * waveRing) + (n - 0.50) * (0.82 + 1.28 * h) - h * 0.34;',
+        '      float sh = smoothstep(0.18, 0.82, density) * baseFade * topSoft * localBurst;',
+        '      float wisp = smoothstep(0.60, 0.85, n) * smoothstep(1.38, 0.40, h) * smoothstep(0.28, 0.70, h) * topSoft * localBurst * 0.68;',
+        '      sh = clamp(max(sh, wisp), 0.0, 1.0);',
+        '      heat = max(heat, sh);',
+        '      float filament = smoothstep(0.52, 0.86, ridge * 0.62 + turb * 0.38);',
+        '      coreMask = max(coreMask, sh * filament * smoothstep(0.60, 0.0, h) * (0.78 + 0.65 * waveRing));',
         '    }',
         '  }',
         '',
-        '  // --- 2. DIAMOND CATCH + PERSISTENT SETTLED FLAME ---',
+        '  // --- 2. PERSISTENT SMOLDERING FLAME BAND (header bottom edge, stays while Ignite is on) ---',
+        '  if(u_persist > 0.005 && up > -2.0 && up < 84.0){',
+        '    float localP = u_persist * inFront;',
+        '    if(localP > 0.008){',
+        '      // Visible irregular tongues (~14-30px) with genuine dark gaps + occasional taller licks (~36-46px)',
+        '      float gapWave = fbm3(vec2(css.x * 0.022, -t * 1.15));',
+        '      float tongueWave = fbm3(vec2(css.x * 0.062 + 6.1, -t * 2.95));',
+        '      float lickField = fbm3(vec2(css.x * 0.018 + 13.7, -t * 1.40));',
+        '      float tallLick = pow(smoothstep(0.46, 0.80, lickField), 1.8) * 34.0;',
+        '      // Distinct clusters separated by low smoldering gaps',
+        '      float cluster = smoothstep(0.28, 0.66, gapWave);',
+        '      float bandH = (15.0 + 26.0 * cluster + 24.0 * pow(tongueWave, 1.25) + tallLick) * localP;',
+        '      float hP = clamp(up / max(bandH, 1.0), 0.0, 1.45);',
+        '',
+        '      // Organic upward-curling turbulence (calmer than burst peak)',
+        '      vec2 pp = vec2(css.x * 0.052, up * 0.036 - t * 4.1);',
+        '      vec2 pwarp = vec2(',
+        '        fbm3(pp * 0.92 + vec2(0.0, -t * 1.7)) - 0.5,',
+        '        fbm3(pp * 0.92 + vec2(4.3, 2.7 - t * 2.0)) - 0.5',
+        '      );',
+        '      vec2 pwp = pp + pwarp * (0.62 + 1.45 * hP);',
+        '      float pturb = fbm(pwp);',
+        '      float pridge = 1.0 - abs(pturb * 2.0 - 1.0);',
+        '      float pn = pturb * 0.60 + pridge * 0.40;',
+        '',
+        '      float baseFadeP = smoothstep(-2.0, 3.0, up);',
+        '      float falloffP = pow(clamp(1.0 - hP, 0.0, 1.0), 1.08);',
+        '      // Crisp licking tongues with natural gaps between clusters',
+        '      float pDens = falloffP * (0.78 + 0.34 * cluster) + (pn - 0.48) * (0.86 + 1.18 * hP) - hP * 0.30;',
+        '      float pFlame = smoothstep(0.18, 0.78, pDens) * baseFadeP * localP * 0.86;',
+        '',
+        '      // Occasional detached wispy tips curling above the smoldering band',
+        '      float pWisp = smoothstep(0.60, 0.86, pn) * smoothstep(1.36, 0.44, hP) * smoothstep(0.30, 0.70, hP) * localP * 0.52;',
+        '      // Warm smoldering ember-glow bed along the bottom edge',
+        '      float emberVar = 0.40 + 0.60 * fbm3(vec2(css.x * 0.042, t * 1.6));',
+        '      float emberBed = smoothstep(11.0, 0.0, up) * baseFadeP * emberVar * 0.46 * localP;',
+        '',
+        '      float pHeat = clamp(max(max(pFlame, pWisp), emberBed), 0.0, 0.92);',
+        '      heat = max(heat, pHeat);',
+        '      float pFil = smoothstep(0.54, 0.86, pridge * 0.62 + pturb * 0.38);',
+        '      coreMask = max(coreMask, pFlame * pFil * smoothstep(0.54, 0.0, hP) * 0.74);',
+        '    }',
+        '  }',
+        '',
+        '  // --- 3. DIAMOND CATCH + PERSISTENT SETTLED LOGO FLAME ---',
         '  float dStrength = max(u_catch, u_idle);',
         '  if(dStrength > 0.005){',
         '    float catchBoost = u_catch * 1.15;',
         '    float sway = (fbm3(vec2(t * 3.1, 1.7)) - 0.5) * 8.5;',
         '    float flicker = 0.85 + 0.30 * fbm3(vec2(t * 6.4, 7.3));',
-        '    // Settled flame ~28-32px tall rising organically from coral diamond',
         '    float fH = (31.0 + 19.0 * catchBoost) * flicker * dStrength;',
         '    float fW = (10.0 + 4.8 * catchBoost) * (0.90 + 0.18 * flicker);',
         '',
@@ -1083,7 +1130,6 @@
         '      float dDens = radial * 0.80 + (dn - 0.47) * (0.68 + 0.98 * hD);',
         '      float df = smoothstep(0.16, 0.74, dDens) * baseRound * tipTaper * dStrength;',
         '',
-        '      // Subtle warm ember halo behind the coral diamond',
         '      float distD = length(vec2((css.x - diam.x) * 0.88, (css.y - (diam.y - 5.0)) * 0.78));',
         '      float halo = exp(-distD * distD / (210.0 + 280.0 * catchBoost)) * 0.34 * dStrength;',
         '',
@@ -1125,10 +1171,10 @@
         u_diamond: gl.getUniformLocation(glProg,'u_diamond'),
         u_scale: gl.getUniformLocation(glProg,'u_scale'),
         u_spread: gl.getUniformLocation(glProg,'u_spread'),
-        u_burn: gl.getUniformLocation(glProg,'u_burn'),
+        u_burst: gl.getUniformLocation(glProg,'u_burst'),
+        u_persist: gl.getUniformLocation(glProg,'u_persist'),
         u_catch: gl.getUniformLocation(glProg,'u_catch'),
         u_idle: gl.getUniformLocation(glProg,'u_idle'),
-        u_recede: gl.getUniformLocation(glProg,'u_recede'),
         u_cool: gl.getUniformLocation(glProg,'u_cool'),
         u_mid: gl.getUniformLocation(glProg,'u_mid'),
         u_hot: gl.getUniformLocation(glProg,'u_hot'),
@@ -1147,16 +1193,16 @@
       gl.enableVertexAttribArray(glLocs.a);
       gl.vertexAttribPointer(glLocs.a,2,gl.FLOAT,false,0,0);
       gl.uniform2f(glLocs.u_res, fx.width, fx.height);
-      gl.uniform1f(glLocs.u_time, state.time);
+      gl.uniform1f(glLocs.u_time, state.time % 1000);
       gl.uniform1f(glLocs.u_baseY, view.baseY);
       gl.uniform1f(glLocs.u_headerH, view.headerH);
       gl.uniform2f(glLocs.u_diamond, view.diamondX, view.diamondY);
       gl.uniform1f(glLocs.u_scale, view.scale);
       gl.uniform1f(glLocs.u_spread, state.spread);
-      gl.uniform1f(glLocs.u_burn, state.burn);
+      gl.uniform1f(glLocs.u_burst, state.burst);
+      gl.uniform1f(glLocs.u_persist, state.persist);
       gl.uniform1f(glLocs.u_catch, state.catchFlame);
       gl.uniform1f(glLocs.u_idle, state.idle);
-      gl.uniform1f(glLocs.u_recede, state.recede);
       gl.uniform3fv(glLocs.u_cool, pal.cool);
       gl.uniform3fv(glLocs.u_mid, pal.mid);
       gl.uniform3fv(glLocs.u_hot, pal.hot);
@@ -1172,24 +1218,27 @@
       var pal=palette();
       ctx.setTransform(1,0,0,1,0,0);
       ctx.clearRect(0,0,fx.width,fx.height);
-      var s=view.scale, t=state.time;
-      if(state.burn>0.02){
+      var s=view.scale, t=state.time % 1000;
+      var bandStrength=Math.max(state.burst, state.persist*0.75);
+      if(bandStrength>0.02){
         var maxD=Math.max(view.diamondX, fx.width-view.diamondX);
         var front=state.spread*maxD;
         var x0=Math.max(0, view.diamondX-front);
         var x1=Math.min(fx.width, view.diamondX+front);
-        var step=Math.max(6, 12*s);
+        var step=Math.max(6, 11*s);
         for(var x=x0; x<=x1; x+=step){
-          var h=(view.headerH*0.75 + Math.sin(x*0.09+t*7)*18*s + Math.cos(x*0.17-t*11)*12*s)*state.burn;
-          var g=ctx.createLinearGradient(x, view.baseY, x, view.baseY-Math.max(8,h));
-          g.addColorStop(0, rgbStr(pal.hot, 0.8*state.burn));
-          g.addColorStop(0.5, rgbStr(pal.mid, 0.65*state.burn));
+          var burstH=(view.headerH*0.75 + Math.sin(x*0.09+t*7)*18*s + Math.cos(x*0.17-t*11)*12*s)*state.burst;
+          var persistH=(16*s + Math.sin(x*0.07+t*3.2)*7*s + Math.cos(x*0.15-t*5.4)*5*s)*state.persist;
+          var h=Math.max(burstH, persistH);
+          var g=ctx.createLinearGradient(x, view.baseY, x, view.baseY-Math.max(6,h));
+          g.addColorStop(0, rgbStr(pal.hot, 0.78*bandStrength));
+          g.addColorStop(0.5, rgbStr(pal.mid, 0.62*bandStrength));
           g.addColorStop(1, rgbStr(pal.cool, 0));
           ctx.fillStyle=g;
           ctx.beginPath();
           ctx.moveTo(x-step*0.9, view.baseY);
-          ctx.quadraticCurveTo(x+Math.sin(t*8+x)*4*s, view.baseY-h*0.6, x, view.baseY-h);
-          ctx.quadraticCurveTo(x-Math.cos(t*7+x)*4*s, view.baseY-h*0.6, x+step*0.9, view.baseY);
+          ctx.quadraticCurveTo(x+Math.sin(t*6+x)*3*s, view.baseY-h*0.6, x, view.baseY-h);
+          ctx.quadraticCurveTo(x-Math.cos(t*5+x)*3*s, view.baseY-h*0.6, x+step*0.9, view.baseY);
           ctx.fill();
         }
       }
@@ -1214,29 +1263,34 @@
     function fireState(now){
       var t=(now-fireStart)/1000;
       if(firePhase==='burst'){
-        // 0..0.09s: match catches sharply at coral diamond
+        // 0..0.08s: match catches sharply at coral diamond
         // 0.08..0.33s: gasoline whoosh races outward along header
-        // 0.25..0.40s: peak flare across header
-        // 0.40..1.18s: rapid burn-down retreating back to diamond
+        // 0.25..0.38s: peak flare across header
+        // 0.38..1.22s: settles smoothly DOWN into persistent smoldering band (never to zero)
         var catchFlame = t < 0.08 ? (0.45 + 0.55 * (t / 0.08)) : Math.max(0, 1.0 - (t - 0.08) / 0.32);
         var uS = Math.min(1, Math.max(0, (t - 0.08) / 0.25));
         var spread = t < 0.08 ? 0.04 * (t / 0.08) : 0.04 + 0.96 * (uS * (1.75 - 0.75 * uS));
-        var burn;
-        if(t < 0.08) burn = 0.16 * (t / 0.08);
-        else if(t < 0.25) burn = 0.16 + 0.84 * ((t - 0.08) / 0.17);
-        else if(t < 0.38) burn = 1.0;
-        else burn = Math.max(0, Math.pow(Math.max(0, 1.0 - (t - 0.38) / 0.78), 1.55));
-        var recede = t < 0.44 ? 0 : Math.min(1, (t - 0.44) / 0.66);
-        var idle = t < 0.48 ? 0 : Math.min(1, (t - 0.48) / 0.38);
-        if(t >= 1.18){ firePhase='idle'; }
-        return {time:t, spread:spread, burn:burn, catchFlame:catchFlame, idle:idle, recede:recede};
+        var burstAmt;
+        if(t < 0.08) burstAmt = 0.16 * (t / 0.08);
+        else if(t < 0.25) burstAmt = 0.16 + 0.84 * ((t - 0.08) / 0.17);
+        else if(t < 0.38) burstAmt = 1.0;
+        else burstAmt = Math.max(0, Math.pow(Math.max(0, 1.0 - (t - 0.38) / 0.84), 1.55));
+        var persist = t < 0.10 ? 0 : Math.min(1, (t - 0.10) / 0.35);
+        var idle = t < 0.45 ? 0 : Math.min(1, (t - 0.45) / 0.40);
+        if(t >= 1.24){ firePhase='idle'; }
+        return {time:t, spread:spread, burst:burstAmt, persist:persist, catchFlame:catchFlame, idle:idle};
       }
-      return {time:t, spread:0, burn:0, catchFlame:0, idle:1, recede:0};
+      return {time:t, spread:1, burst:0, persist:1, catchFlame:0, idle:1};
     }
     function tick(){
       if(!on||reduce||document.hidden){ raf=0; return; }
       var now=performance.now();
-      var view=layout();
+      if(firePhase==='idle' && lastDraw && (now - lastDraw) < IDLE_FRAME_MS){
+        raf=requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw=now;
+      var view=layout(false);
       var state=fireState(now);
       if(ensureGL()) drawGL(view, state);
       else draw2D(view, state);
@@ -1246,6 +1300,9 @@
       if(reduce||!fx)return;
       firePhase=phase;
       fireStart=performance.now();
+      lastDraw=0;
+      cachedView=null;
+      layoutAge=99;
       if(!raf)raf=requestAnimationFrame(tick);
     }
     function burst(){
@@ -1255,7 +1312,7 @@
       root.classList.add('ignite-flicker');
       later(function(){root.classList.remove('ignite-flicker');},220);
       later(function(){root.classList.add('ignite-settling');},280);
-      later(function(){root.classList.remove('ignite-settling');},1200);
+      later(function(){root.classList.remove('ignite-settling');},1240);
       startFire('burst');
     }
     paint();
