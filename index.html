@@ -195,8 +195,9 @@
     -webkit-backdrop-filter:blur(20px) saturate(160%);
     border-bottom:var(--hairline);
     box-shadow:var(--sheen);
+    overflow:visible;
   }
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;padding-top:8px;padding-bottom:8px}
+  .bar .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;padding-top:8px;padding-bottom:8px}
   .brand{display:flex;align-items:center;gap:10px}
   .brand img{display:block;height:32px;width:auto}
   nav.links{display:none;gap:22px}
@@ -308,7 +309,7 @@
     box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 55%, transparent), 0 0 26px color-mix(in srgb, var(--ignite-edge) 34%, transparent);
   }
   html.ignite .neo:hover, html.ignite .feat:hover{box-shadow:var(--sheen), var(--shadow-hover), var(--glow)}
-  .ignite-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;mix-blend-mode:plus-lighter}
+  .ignite-fx{position:absolute;left:0;top:0;width:100%;height:calc(100% + 28px);pointer-events:none;z-index:0;mix-blend-mode:normal}
   .ignite-fx[hidden]{display:none}
   html.ignite-flicker .brand,
   html.ignite-flicker #igniteBtn{
@@ -646,10 +647,10 @@
   </div>
 </div>
 <div class="trail" id="trail"></div>
-<canvas class="ignite-fx" id="igniteFx" hidden aria-hidden="true"></canvas>
 
 <!-- TOPBAR -->
 <header class="bar">
+  <canvas class="ignite-fx" id="igniteFx" hidden aria-hidden="true"></canvas>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="qapdex — nach oben">
       <img class="logo-dark" src="/assets/brand/qapdex-logo-dark.svg" alt="qapdex" width="148" height="43">
@@ -857,15 +858,19 @@
     function palette(){
       var root=document.documentElement;
       var cs=getComputedStyle(root);
-      var cool=hexRgb(cs.getPropertyValue('--ignite-spark').trim()||'#ff6b4a');
-      var mid=hexRgb((cs.getPropertyValue('--ignite-spark-2').trim()||'#f0c36a').slice(0,7));
-      var hot=root.classList.contains('theme-chrom')?[1,1,1]:[1,0.96,0.78];
-      if(root.classList.contains('theme-chrom')){ mid=[0.82,0.82,0.84]; cool=[0.62,0.64,0.68]; }
-      return {hot:hot, mid:mid, cool:cool};
+      var cool=hexRgb('#8a1a0a');
+      var mid=hexRgb('#ff5a1f');
+      var hot=hexRgb('#ffb23a');
+      var core=hexRgb('#ffe08a');
+      if(root.classList.contains('theme-chrom')){ cool=[0.45,0.47,0.5]; mid=[0.72,0.74,0.76]; hot=[0.9,0.91,0.93]; core=[1,1,1]; }
+      if(root.classList.contains('theme-v1')){ cool=hexRgb('#8a2208'); mid=hexRgb('#ff4d00'); hot=hexRgb('#ffb000'); core=hexRgb('#ffe2a0'); }
+      return {cool:cool, mid:mid, hot:hot, core:core};
     }
     function layout(){
-      var scale=window.innerWidth<520?0.42:0.55;
-      var cssW=window.innerWidth, cssH=window.innerHeight;
+      var scale=window.innerWidth<520?0.62:0.7;
+      var header=document.querySelector('header.bar');
+      var box=header.getBoundingClientRect();
+      var cssW=box.width, cssH=box.height+28;
       var nextW=Math.max(2, Math.round(cssW*scale));
       var nextH=Math.max(2, Math.round(cssH*scale));
       if(fx.width!==nextW || fx.height!==nextH){
@@ -875,16 +880,16 @@
       fx.style.width=cssW+'px';
       fx.style.height=cssH+'px';
       fx.hidden=false;
-      var header=document.querySelector('header.bar');
       var logo=document.querySelector('.brand');
       var lr=(logo||btn).getBoundingClientRect();
       var br=btn.getBoundingClientRect();
+      function local(r){ return [(r.left-box.left)*scale, (r.top-box.top)*scale, r.width*scale, r.height*scale]; }
       return {
         scale:scale, cssW:cssW, cssH:cssH,
-        header:(header?header.getBoundingClientRect().bottom:68)*scale,
-        origin:(lr.left+Math.min(16, lr.width/2))*scale,
-        logo:[lr.left*scale, lr.top*scale, lr.width*scale, lr.height*scale],
-        button:[br.left*scale, br.top*scale, br.width*scale, br.height*scale]
+        header:box.height*scale,
+        origin:(lr.left-box.left+Math.min(16, lr.width/2))*scale,
+        logo:local(lr),
+        button:local(br)
       };
     }
     function ensureGL(){
@@ -902,36 +907,50 @@
         'precision mediump float;',
         'uniform vec2 u_res;uniform float u_time;uniform float u_header;uniform float u_origin;',
         'uniform float u_spread;uniform float u_burn;uniform float u_idle;',
-        'uniform vec3 u_hot;uniform vec3 u_mid;uniform vec3 u_cool;',
-        'uniform vec4 u_logo;uniform vec4 u_btn;',
+        'uniform vec3 u_hot;uniform vec3 u_mid;uniform vec3 u_cool;uniform vec3 u_core;',
+        'uniform vec4 u_logo;uniform vec4 u_btn;uniform float u_scale;',
         'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
         'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);float a=hash(i);float b=hash(i+vec2(1.0,0.0));float c=hash(i+vec2(0.0,1.0));float d=hash(i+vec2(1.0,1.0));vec2 u=f*f*(3.0-2.0*f);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}',
-        'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.07+vec2(1.7,9.2);a*=0.5;}return v;}',
+        'float fbm(vec2 p){float v=0.0;float a=0.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.11+vec2(1.7,9.2);a*=0.5;}return v;}',
+        'float ridged(vec2 p){return 1.0-abs(fbm(p)*2.0-1.0);}',
         'float flame(vec2 px,float base,float height,float x0,float x1){',
         ' if(px.x<x0||px.x>x1||height<1.0)return 0.0;',
-        ' float up=base-px.y; if(up<-2.0||up>height*1.15)return 0.0;',
-        ' float y=clamp(up/height,0.0,1.2);',
-        ' float sway=fbm(vec2(px.x*0.035, u_time*1.4))*10.0-5.0;',
-        ' float n=fbm(vec2((px.x+sway)*0.07, y*2.4 - u_time*2.8));',
-        ' float tongue=smoothstep(0.18,0.62, n + (1.0-y)*0.55);',
-        ' float tip=1.0-smoothstep(0.62,1.05, y + (0.5-n)*0.45);',
-        ' float baseFade=smoothstep(-2.0, 4.0, up);',
-        ' float edge=smoothstep(0.0,12.0,px.x-x0)*smoothstep(0.0,12.0,x1-px.x);',
-        ' return clamp(tongue*tip*baseFade*edge,0.0,1.0);',
+        ' float up=base-px.y;',
+        ' if(up<-6.0*u_scale||up>height)return 0.0;',
+        ' vec2 q=vec2(px.x*0.085, up*0.018 - u_time*1.75);',
+        ' q+=0.35*vec2(fbm(q+u_time*0.15), fbm(q+4.2));',
+        ' float n=ridged(q*vec2(1.0,2.6));',
+        ' float slot=px.x/(11.0*u_scale);',
+        ' float id=floor(slot);',
+        ' float local=fract(slot);',
+        ' float hVar=hash(vec2(id, 2.3));',
+        ' float tongueH=height*(0.42+0.58*hVar);',
+        ' float gap=smoothstep(0.10,0.28,local)*smoothstep(0.10,0.28,1.0-local);',
+        ' float y=clamp(up/max(tongueH,1.0),0.0,1.0);',
+        ' float tip=1.0-smoothstep(0.48,1.0, y+(0.5-n)*0.7);',
+        ' float body=smoothstep(0.0,0.1,y)*tip*gap*(0.55+0.45*n);',
+        ' if(up>tongueH) body=0.0;',
+        ' float edge=smoothstep(0.0,8.0,px.x-x0)*smoothstep(0.0,8.0,x1-px.x);',
+        ' return clamp(body*edge*(0.35+0.65*n),0.0,1.0);',
         '}',
         'void main(){',
         ' vec2 px=vec2(gl_FragCoord.x,u_res.y-gl_FragCoord.y);',
-        ' if(px.x>u_btn.x&&px.x<u_btn.x+u_btn.z&&px.y>u_btn.y&&px.y<u_btn.y+u_btn.w){gl_FragColor=vec4(0.0);return;}',
         ' float front=u_spread*max(u_origin,u_res.x-u_origin);',
-        ' float sheetH=(42.0+48.0*fbm(vec2(px.x*0.028, u_time*1.1)))*u_burn;',
-        ' float sheet=flame(px,u_header+4.0, sheetH, u_origin-front, u_origin+front);',
-        ' float idle=flame(px,u_logo.y+u_logo.w*0.95, 28.0*u_idle, u_logo.x-1.0, u_logo.x+18.0);',
-        ' float heat=max(sheet,idle);',
-        ' if(px.x>u_logo.x+16.0&&px.x<u_logo.x+u_logo.z&&px.y>u_logo.y&&px.y<u_logo.y+u_logo.w) heat*=0.35;',
-        ' vec3 col=mix(u_cool,u_mid,smoothstep(0.18,0.5,heat));',
-        ' col=mix(col,u_hot,smoothstep(0.62,0.95,heat)*(1.0-smoothstep(u_header-18.0,u_header+8.0,px.y)));',
-        ' float alpha=smoothstep(0.05,0.28,heat)*0.92;',
-        ' gl_FragColor=vec4(col*alpha,alpha);',
+        ' float dist=abs(px.x-u_origin);',
+        ' float sheetH=(40.0+50.0*ridged(vec2(px.x*0.045, u_time*0.8)))*u_scale*u_burn;',
+        ' float sheet=flame(px,u_header+2.0, sheetH, u_origin-front, u_origin+front);',
+        ' float lead=1.0-smoothstep(0.0, 14.0*u_scale, abs(dist-front));',
+        ' sheet=max(sheet, sheet*0.0+lead*u_burn*step(u_header-sheetH, px.y)*step(px.y, u_header+8.0*u_scale)*0.85);',
+        ' float idleH=(18.0+8.0*ridged(vec2(u_time*1.7, 2.0)))*u_scale*u_idle;',
+        ' float idle=flame(px, u_logo.y+u_logo.w*0.78, idleH, u_logo.x, u_logo.x+16.0*u_scale);',
+        ' if(px.x>u_logo.x && px.x<u_logo.x+u_logo.z && px.y>u_logo.y && px.y<u_logo.y+u_logo.w) sheet*=0.28;',
+        ' float heat=max(sheet, idle);',
+        ' vec3 col=mix(u_cool,u_mid,smoothstep(0.12,0.42,heat));',
+        ' col=mix(col,u_hot,smoothstep(0.48,0.78,heat));',
+        ' float core=smoothstep(0.86,0.98,heat)*(1.0-smoothstep(0.0,0.28, (u_header-px.y)/max(sheetH,1.0)));',
+        ' col=mix(col,u_core,core);',
+        ' float alpha=heat;',
+        ' gl_FragColor=vec4(col*alpha, alpha);',
         '}'
       ].join('\n'));
       gl.compileShader(fs);
@@ -969,6 +988,8 @@
       gl.uniform3fv(u('u_hot'), pal.hot);
       gl.uniform3fv(u('u_mid'), pal.mid);
       gl.uniform3fv(u('u_cool'), pal.cool);
+      gl.uniform3fv(u('u_core'), pal.core);
+      gl.uniform1f(u('u_scale'), view.scale);
       gl.uniform4fv(u('u_logo'), view.logo);
       gl.uniform4fv(u('u_btn'), view.button);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -995,7 +1016,7 @@
       var pal=palette();
       ctx.setTransform(1,0,0,1,0,0);
       ctx.clearRect(0,0,fx.width,fx.height);
-      ctx.globalCompositeOperation='lighter';
+      ctx.globalCompositeOperation='source-over';
       spawnParticles(view, state);
       for(var i=particles.length-1;i>=0;i--){
         var p=particles[i];
@@ -1007,7 +1028,7 @@
         if(p.age>p.life || p.y<view.header-90*state.burn){ particles.splice(i,1); continue; }
         if(p.x>view.button[0]&&p.x<view.button[0]+view.button[2]&&p.y>view.button[1]&&p.y<view.button[1]+view.button[3]) continue;
         var k=1-p.age/p.life;
-        var col=k>0.66?pal.hot:k>0.33?pal.mid:pal.cool;
+        var col=k>0.82?pal.core:k>0.55?pal.hot:k>0.28?pal.mid:pal.cool;
         var overLogo=p.x>view.logo[0]&&p.x<view.logo[0]+view.logo[2]&&p.y>view.logo[1]&&p.y<view.logo[1]+view.logo[3];
         ctx.globalAlpha=(overLogo?0.35:0.8)*k*state.burn;
         ctx.fillStyle='rgb('+Math.round(col[0]*255)+','+Math.round(col[1]*255)+','+Math.round(col[2]*255)+')';
@@ -1030,10 +1051,11 @@
     function fireState(now){
       var t=(now-fireStart)/1000;
       if(firePhase==='burst'){
-        var spread=Math.min(1, Math.max(0,(t-0.05)/0.25));
-        var burn=t<0.35?1:Math.max(0, 1-(t-0.35)/0.95);
-        var idle=t<0.9?0:Math.min(1,(t-0.9)/0.3);
-        if(t>=1.25){ firePhase='idle'; fireStart=now; }
+        var catchGrow=Math.min(1, Math.max(0, t/0.12));
+        var spread=t<0.12 ? 0.035*catchGrow : Math.min(1, (t-0.12)/0.22);
+        var burn=t<0.12 ? 0.35+0.45*catchGrow : (t<0.4 ? 0.8+0.2*((t-0.12)/0.28) : Math.max(0, 1-(t-0.4)/0.8));
+        var idle=t<1.0 ? 0 : Math.min(1, (t-1.0)/0.2);
+        if(t>=1.2){ firePhase='idle'; fireStart=now; }
         return {time:t, spread:spread, burn:burn, idle:idle};
       }
       return {time:t, spread:0, burn:0, idle:1};
@@ -1064,6 +1086,7 @@
       startFire('burst');
     }
     paint();
+    if(!reduce)ensureGL();
     if(on)startFire('idle');
     document.addEventListener('visibilitychange', function(){
       if(document.hidden){
