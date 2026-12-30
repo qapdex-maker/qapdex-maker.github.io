@@ -304,31 +304,26 @@
   /* ============ MICRO-INTERACTIONS ============ */
   .trail{position:fixed;top:0;left:0;width:12px;height:12px;background:var(--accent);
          pointer-events:none;z-index:9999;transform:translate(-50%,-50%) rotate(45deg);transition:transform .08s linear, background .2s;mix-blend-mode:normal}
-  html.ignite .neo, html.ignite .feat, html.ignite .browser-shell, html.ignite .hint .box{
-    box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 45%, transparent), 0 0 22px color-mix(in srgb, var(--ignite-edge) 28%, transparent);
+  html.ignite .neo, html.ignite .feat, html.ignite .browser-shell, html.ignite .hint .box, html.ignite .hero-visual{
+    box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 55%, transparent), 0 0 26px color-mix(in srgb, var(--ignite-edge) 34%, transparent);
   }
   html.ignite .neo:hover, html.ignite .feat:hover{box-shadow:var(--sheen), var(--shadow-hover), var(--glow)}
-  .ignite-fx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+  .ignite-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
   .ignite-fx[hidden]{display:none}
-  .ignite-wave{
-    position:absolute;left:var(--ix);top:var(--iy);width:24px;height:24px;margin:-12px 0 0 -12px;
-    border-radius:50%;border:2px solid var(--ignite-edge);
-    box-shadow:0 0 24px var(--ignite-glow), 0 0 60px var(--ignite-spark-2);
-    animation:ignite-wave .9s ease-out forwards;
+  html.ignite-flicker .brand,
+  html.ignite-flicker #igniteBtn{
+    animation:ignite-flicker .32s steps(1,end);
   }
-  .ignite-spark{
-    position:absolute;left:var(--ix);top:var(--iy);width:14px;height:14px;margin:-7px 0 0 -7px;
-    background:var(--ignite-spark);transform:rotate(45deg);
-    box-shadow:0 0 18px var(--ignite-spark), 0 0 36px var(--ignite-spark-2);
-    animation:ignite-spark .7s ease-out forwards;
+  @keyframes ignite-flicker{
+    0%, 22%, 48%, 74%, 100%{opacity:1;filter:none}
+    12%, 36%, 62%{opacity:.28;filter:brightness(2.1)}
   }
-  @keyframes ignite-wave{to{transform:scale(48);opacity:0}}
-  @keyframes ignite-spark{0%{transform:rotate(45deg) scale(.4);opacity:1}100%{transform:rotate(225deg) scale(1.8);opacity:0}}
-  .ignite-lit{animation:ignite-edge .7s ease both;animation-delay:var(--ignite-delay,0ms)}
-  @keyframes ignite-edge{
-    0%{box-shadow:var(--sheen), var(--shadow)}
-    40%{box-shadow:0 0 0 1px var(--ignite-edge), 0 0 28px var(--ignite-glow)}
-    100%{box-shadow:var(--sheen), var(--shadow), 0 0 0 1px color-mix(in srgb, var(--ignite-edge) 45%, transparent), 0 0 22px color-mix(in srgb, var(--ignite-edge) 28%, transparent)}
+  html.ignite-settling .neo,
+  html.ignite-settling .feat,
+  html.ignite-settling .browser-shell,
+  html.ignite-settling .hint .box,
+  html.ignite-settling .hero-visual{
+    box-shadow:var(--sheen), var(--shadow), 0 0 0 1px var(--ignite-edge), 0 0 34px var(--ignite-glow);
   }
   html.theme-nachtblau, html:not([data-theme]){
     --page-bg:
@@ -618,7 +613,8 @@
     *{animation:none!important;transition:none!important}
     .trail{display:none}
     .ignite-fx{display:none}
-    .ignite-lit{animation:none}
+    html.ignite-flicker .brand,
+    html.ignite-flicker #igniteBtn{animation:none}
   }
 
   /* ============ v2 PREVIEW ANNOUNCEMENT ============ */
@@ -650,7 +646,7 @@
   </div>
 </div>
 <div class="trail" id="trail"></div>
-<div class="ignite-fx" id="igniteFx" hidden aria-hidden="true"></div>
+<canvas class="ignite-fx" id="igniteFx" hidden aria-hidden="true"></canvas>
 
 <!-- TOPBAR -->
 <header class="bar">
@@ -826,24 +822,94 @@
     var on=document.documentElement.classList.contains('ignite');
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function paint(){btn.classList.toggle('ignite-on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
+    var raf=0;
+    function stopFx(){
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;
+      document.documentElement.classList.remove('ignite-flicker','ignite-settling');
+      if(fx){fx.hidden=true;}
+    }
+    function origin(){
+      var logo=document.querySelector('.brand');
+      var r=(logo||btn).getBoundingClientRect();
+      return {x:r.left+Math.min(18,r.width/2), y:r.top+r.height/2};
+    }
     function burst(){
-      if(reduce||!fx)return;
-      var r=btn.getBoundingClientRect();
-      fx.style.setProperty('--ix',(r.left+r.width/2)+'px');
-      fx.style.setProperty('--iy',(r.top+r.height/2)+'px');
+      if(reduce||!fx||!fx.getContext)return;
+      stopFx();
+      var root=document.documentElement;
+      root.classList.add('ignite-flicker');
+      setTimeout(function(){root.classList.remove('ignite-flicker');},340);
+      setTimeout(function(){root.classList.add('ignite-settling');},480);
+      setTimeout(function(){root.classList.remove('ignite-settling');},1200);
+      var cs=getComputedStyle(root);
+      var c1=cs.getPropertyValue('--ignite-spark').trim()||'#ff6b4a';
+      var c2=cs.getPropertyValue('--ignite-edge').trim()||'#f0c36a';
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var w=window.innerWidth, h=window.innerHeight;
+      fx.width=Math.round(w*dpr); fx.height=Math.round(h*dpr);
+      fx.style.width=w+'px'; fx.style.height=h+'px';
+      var ctx=fx.getContext('2d');
+      ctx.setTransform(dpr,0,0,dpr,0,0);
       fx.hidden=false;
-      fx.innerHTML='<span class="ignite-wave"></span><span class="ignite-spark"></span>';
-      var cards=document.querySelectorAll('.feat, .pcard, .browser-shell, .hint .box, .hero-visual');
-      cards.forEach(function(el,i){
-        el.style.setProperty('--ignite-delay',(i*45)+'ms');
-        el.classList.remove('ignite-lit');
-        void el.offsetWidth;
-        el.classList.add('ignite-lit');
-      });
-      setTimeout(function(){
-        fx.hidden=true;fx.innerHTML='';
-        cards.forEach(function(el){el.classList.remove('ignite-lit');});
-      },1200);
+      var o=origin();
+      var count=window.innerWidth<520?40:56;
+      var parts=[];
+      for(var i=0;i<count;i++){
+        parts.push({
+          x:o.x+(Math.random()*22-11),
+          y:o.y+(Math.random()*12-2),
+          vx:(Math.random()*3.2-1.6),
+          vy:-(1.4+Math.random()*2.4),
+          r:2.6+Math.random()*3.2,
+          life:0.95+Math.random()*0.4,
+          born:0.24+Math.random()*0.18,
+          hot:Math.random()>.4
+        });
+      }
+      var start=performance.now();
+      var prev=start;
+      function frame(now){
+        var t=(now-start)/1000;
+        var dt=Math.min(0.033,(now-prev)/1000);
+        prev=now;
+        ctx.clearRect(0,0,w,h);
+        if(t>0.16 && t<0.58){
+          var p=Math.min(1,(t-0.16)/0.34);
+          var radius=26+p*Math.max(w,h)*0.55;
+          var g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,radius);
+          g.addColorStop(0,'rgba(255,255,255,'+(0.95*(1-p*0.35))+')');
+          g.addColorStop(0.12,c1);
+          g.addColorStop(0.42,c2);
+          g.addColorStop(1,'rgba(0,0,0,0)');
+          ctx.globalAlpha=Math.max(0,1-p*p);
+          ctx.fillStyle=g;
+          ctx.beginPath();
+          ctx.arc(o.x,o.y,radius,0,Math.PI*2);
+          ctx.fill();
+          ctx.globalAlpha=1;
+        }
+        for(var i=0;i<parts.length;i++){
+          var e=parts[i];
+          if(t<e.born)continue;
+          var age=t-e.born;
+          e.x+=e.vx*dt*60;
+          e.y+=e.vy*dt*60;
+          e.vy-=0.35*dt;
+          e.vx+=Math.sin((t+i)*7)*0.15*dt*60;
+          var a=Math.max(0,1-age/e.life);
+          if(a<=0)continue;
+          ctx.globalAlpha=Math.min(1,a*1.15);
+          ctx.fillStyle=e.hot?c1:c2;
+          ctx.beginPath();
+          ctx.arc(e.x,e.y,e.r*(0.55+a*0.7),0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.globalAlpha=1;
+        if(t<1.5){raf=requestAnimationFrame(frame);}
+        else{stopFx();}
+      }
+      raf=requestAnimationFrame(frame);
     }
     paint();
     btn.addEventListener('click',function(){
@@ -852,6 +918,7 @@
       localStorage.setItem('qpd_ignite',on?'1':'0');
       paint();
       if(on)burst();
+      else stopFx();
     });
   })();
 
